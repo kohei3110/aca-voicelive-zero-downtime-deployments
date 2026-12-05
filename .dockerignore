@@ -1,0 +1,8 @@
+.azure
+.git
+__pycache__
+*.pyc
+.venv
+infra
+tests
+!tests/oom_worker.py

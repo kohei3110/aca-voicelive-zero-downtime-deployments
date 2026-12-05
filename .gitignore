@@ -1,0 +1,16 @@
+# Local Azure state and potentially sensitive deployment parameters.
+.azure/
+*.parameters.json
+*-parameters.json
+.env
+.env.*
+!.env.example
+
+# Python-generated files and virtual environments.
+__pycache__/
+*.py[cod]
+.venv/
+
+# Captured conversation audio.
+*.wav
+*.pcm
