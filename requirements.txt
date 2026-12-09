@@ -1,3 +1,6 @@
 aiohttp==3.11.16
 azure-identity==1.23.0
 azure-storage-blob==12.19.0
+azure-appconfiguration-provider==2.5.1
+azure-appconfiguration==1.10.1
+featuremanagement==2.3.0

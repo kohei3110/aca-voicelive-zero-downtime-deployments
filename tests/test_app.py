@@ -11,6 +11,24 @@ import app
 
 
 class HistoryTests(unittest.IsolatedAsyncioTestCase):
+    def test_voice_settings_default_to_english(self):
+        with patch.dict(os.environ, {}, clear=True):
+            settings = app.voice_session_settings()
+        self.assertEqual(settings["input_audio_transcription"]["language"], "en-US")
+        self.assertEqual(settings["voice"]["name"], "en-US-AvaNeural")
+        self.assertEqual(settings["instructions"], "Respond briefly and accurately. Remember the user's statements.")
+
+    def test_voice_settings_support_japanese(self):
+        with patch.dict(os.environ, {
+            "VOICE_LANGUAGE": "ja-JP",
+            "VOICE_NAME": "ja-JP-NanamiNeural",
+            "VOICE_INSTRUCTIONS": "日本語で回答してください。",
+        }, clear=True):
+            settings = app.voice_session_settings()
+        self.assertEqual(settings["input_audio_transcription"]["language"], "ja-JP")
+        self.assertEqual(settings["voice"]["name"], "ja-JP-NanamiNeural")
+        self.assertEqual(settings["instructions"], "日本語で回答してください。")
+
     def test_audio_requires_valid_base64_pcm16(self):
         self.assertEqual(app.decode_pcm_audio("AQACAA=="), b"\x01\x00\x02\x00")
         for invalid in ("not-base64", "", "AQID"):

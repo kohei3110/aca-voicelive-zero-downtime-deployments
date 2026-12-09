@@ -4,5 +4,10 @@ __pycache__
 *.pyc
 .venv
 infra
+docs
+.env
+.env.*
+*.parameters.json
+*-parameters.json
 tests
 !tests/oom_worker.py

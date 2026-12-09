@@ -1,74 +1,134 @@
 # ACA + Voice Live 無停止リリース検証
 
-## 構成と対象
+Azure Container Apps（ACA）で Voice Live アプリをリリースする際の、リビジョン切替・切り戻し・会話の再接続を検証するサンプルです。
 
-推奨する基本構成は、BFF と Voice Live 中継 API をそれぞれ ACA の Multiple リビジョンモードで運用し、会話状態を外部化する方式。両アプリのリビジョン切替は別操作のため、組み合わせの後方互換性が必要。
+> [!WARNING]
+> このリポジトリには、専用の検証環境で実行する Azure 操作テストが含まれます。実行すると ACA のトラフィックやリビジョン状態が変わる場合があります。本番環境では実行しないでください。
+>
+> 検証用 Azure リソースは削除されずに残っており、継続課金が発生する可能性があります。利用中のリソースやリソースグループを確認してから、管理者と削除要否を判断してください。
 
-アプリケーション側の設計・実装の注意点は [無停止デプロイに向けたアプリケーション実装の注意点](application-zero-downtime.md) を参照。
+## デモ動画
 
-今回の検証では Japan East の専用リソースグループ `rg-aca-voicelive-poc-japaneast-20261205` に、2 ACA、Blob Storage、AI Services、ACR、Log Analytics とマネージド ID を作成した。組織ポリシーにより Storage のパブリックアクセスが無効化されたため、VNet、Blob Private Endpoint、Private DNS、VNet 統合 ACA 環境も追加した。最初の非 VNet 統合環境とその 2 アプリも残っている。
+- [構成とリビジョン切替](docs/demo/architecture.mp4): 構成、切替、再接続、検証範囲の解説。
+- [ローカル接続デモ](docs/demo/local-demo.mp4): BFF の接続と履歴読み込みの実行結果。中継 API と Blob はモックです。
+- [日本語音声・新リリースの検証](docs/demo/azure-japanese-release.mp4): 日本語音声で会話し、新しい relay リビジョンへの切替後、明示的に再接続して履歴を復元した結果。両イメージのアプリコードは同じで、リリース識別ラベルが異なります。
+- [英語音声・front 切替の検証](docs/demo/azure-audio-demo.mp4): 実際の英語音声入出力と front 切替後の履歴復元。relay は切り替えていません。
 
-## 実機で確認したこと
+## 関連ドキュメント
 
-- Voice Live `gpt-realtime-2.1-mini` への実接続で音声チャンクを受信。テキストの会話履歴を Blob に保存し、接続し直した新しい Voice Live セッションへ 2 件を再投入して、以前の発言を回答に利用できた。
-- BFF と中継 API の v1 をそれぞれ 100% に固定してから v2 を作成。v2 が Ready になるまで v1 の WebSocket は応答した。
-- BFF の `candidate` ラベル URL は v2 に到達し、通常 URL は v1 に到達した。ラベル付き v2 の通常 URL 向けトラフィックは 0% だった。
-- 中継 API、BFF の順に通常 URL を v2 へ 100% 切替し、新規接続先を確認。切替中も元の v1 接続はアプリケーションレベルの ping に応答した。
-- 両アプリを v1 に切り戻し、新規接続先と元の接続の応答を確認した。
-- 再び v2 へ切り替えてから、元の接続先だった中継 API の v1 を非アクティブ化すると接続は切断された。同じ会話 ID で明示的に再接続すると v2 が 2 件の履歴を復元し、以前の発言を回答に利用できた。
-- 別の会話で BFF の v1 を停止した場合も接続が切断され、同じ会話 ID で v2 へ接続し直して 2 件の履歴を復元できた。両 v1 は停止試験後に再有効化した。
+アプリケーションの設計・実装については、[無停止デプロイに向けたアプリケーション実装の注意点](application-zero-downtime.md)を参照してください。
 
-### 追加の音声・再接続・負荷・OOM 試験
+App Configuration を組み合わせた顧客別の機能公開、要約機能だけの停止、リビジョンの切り戻しは、
+[会話要約の段階公開デモ](feature-demo.md)を参照してください。既存の音声アプリとは別の BFF / relay を使い、
+実際の Voice Live と専用 Blob コンテナを利用します。
 
-- 音声入力は mono 24 kHz PCM16 の合成 WAV を送信し、Voice Live が `My synthetic test word is cobalt remember it.` と文字起こしした。応答音声 16 チャンク、355,200 bytes（7.4 秒）を受信して WAV に保存し、`afplay` が正常終了した。
-- 今回のモデル直接接続、API `2025-10-01`、`azure-speech` の組み合わせでは `turn_detection: null` がエラーとなり、`azure_semantic_vad` を使用した。単発音声を送る検証 API では 700 ms の無音を末尾に付け、VAD のターン確定後に明示的に応答を生成するよう修正した。
-- 再接続プローブで relay v2、front v2 をそれぞれ切断し、v6 へ再接続。指数バックオフ付きプローブが同一会話 ID の履歴 2 件を復元し、以前の合成語 `cobalt` を回答した。
-- 音声ラウンドトリップを 1、2、4 並列で実施し、全 7 要求が成功。バッチ所要時間はそれぞれ 5.72 秒、7.01 秒、7.11 秒。全応答で入力文字起こしと音声出力を確認した。
-- ACA の分離 Job に 0.5 GiB のメモリ上限を設定し、768 MiB を確保する試験を実施。ログは 496 MiB 確保まで記録し、その後 exit code 137 で終了、Job は `Failed` となった。メモリ制限による強制終了と整合するが、`OOMKilled` の明示的な記録は取得していない。実アプリの OOM 閾値ではない。
-- 負荷試験中、front と relay は各 1 レプリカで ready、コンテナ再起動数 0。分単位の Azure Monitor サンプルでは working set は front 約 140–147 MiB、relay 約 140–155 MiB。短時間の負荷ピークを完全に捕捉した保証はなく、この試験でスケールアウトは発生しなかった。
+## 検証構成
 
-これらは少数の合成データと短時間の試験であり、すべての接続の維持や本番負荷での無停止を保証するものではない。v1/v2 は同じコンテナイメージ、v3〜v6 は音声機能の検証と修正を含むイメージで作成した。
+BFF と Voice Live 中継 API をそれぞれ ACA の **Multiple リビジョンモード**で動かし、会話履歴を Blob Storage に保存します。リビジョンの切替はアプリごとに行うため、BFF と中継 API のバージョン間で互換性を保つ必要があります。
 
-現在は両アプリとも v6 が通常トラフィック 100%、v2 は 0% でロールバック用に有効保持。front の `candidate` ラベルも v2 を指す。v1 と中間検証版 v3〜v5 は非アクティブ化した。各アプリで v2 と v6 の `minReplicas: 1` が稼働するため、計 4 レプリカ相当の最低容量を維持する。
+検証環境は Japan East の専用リソースグループに作成しました。ACA、Blob Storage、AI Services、ACR、Log Analytics、マネージド ID に加え、組織ポリシーへの対応として VNet、Blob Private Endpoint、Private DNS を使用しています。環境固有のデプロイパラメータや詳細な操作記録は、機密情報保護のため公開リポジトリに含めていません。
+
+## 検証結果
+
+**新規接続の切替と切り戻し、旧リビジョン停止後の会話復元を確認しました。既存の Voice Live 接続を新リビジョンへ移動できるわけではありません。** 接続が切れた場合は、新しい接続を作り、保存済みの会話履歴から復元します。
+
+| 項目 | 結果 |
+| --- | --- |
+| リビジョン切替 | v1 の WebSocket 接続を維持したまま v2 を Ready にし、通常 URL の新規接続を切替・切り戻しできた |
+| ラベル | `candidate` ラベル経由で v2 を確認。通常 URL のトラフィックとは独立していた |
+| 会話復元 | 旧リビジョン停止後、新しい Voice Live セッションで Blob の履歴を復元し、以前の発言を回答に利用できた |
+| 音声 | 合成 WAV の文字起こしと音声応答を確認。応答は 16 チャンク、355,200 bytes（約 7.4 秒） |
+| 負荷 | 1・2・4 並列の合計 7 要求が成功。スケールアウトは発生しなかった |
+| メモリ上限 | 0.5 GiB 制限の分離 ACA Job が exit code 137 で終了。`OOMKilled` の明示的記録や、実アプリの OOM 閾値は確認していない |
+
+結果は少数の合成データによる短時間の検証であり、本番規模の容量や、すべての接続の維持を保証するものではありません。音声の詳細、試験条件、未検証事項は [アプリ実装の注意点](application-zero-downtime.md#11-この-poc-での確認範囲) を参照してください。
+
+2026-12-07 の日本語音声検証では、新しいイメージから relay のリビジョンを作成し、既存接続が応答する状態でトラフィックを切り替えました。接続を手動で閉じて再接続すると履歴 2 件を復元し、以前に伝えた「青色」を回答しました。障害時の自動再接続は検証していません。
+
+## ファイル構成
+
+| パス | 内容 |
+| --- | --- |
+| `app.py` | 検証用 BFF と Voice Live 中継 API |
+| `infra/main.bicep` | リソースグループと基本リソースを作成するサブスクリプションスコープのテンプレート |
+| `infra/resources.bicep` | ACA 環境、Storage、AI Services、ACR、ID など |
+| `infra/private-network.bicep` | VNet、Private Endpoint、Private DNS、VNet 統合 ACA 環境 |
+| `infra/apps.bicep` | BFF と中継 API の Container Apps |
+| `infra/oom-job.bicep` | メモリ上限を確認する分離 ACA Job |
+| `tests/test_app.py` | アプリのローカル単体テスト |
+| `tests/live_probe.py` | 合成会話、再接続、会話履歴の復元 |
+| `tests/live_audio_probe.py` | WAV 入力、文字起こし、音声応答の保存・再生 |
+| `tests/load_probe.py` | 最大 4 並列の音声負荷試験 |
+| `tests/revision_probe.py` | トラフィック切替、ラベル、切り戻し、旧リビジョン停止 |
+| `tests/front_drain_probe.py` | BFF の旧リビジョン停止と再接続 |
+| `tests/auto_reconnect_probe.py` | リビジョン停止後の制限付き自動再接続 |
+| `tests/oom_worker.py` | OOM 検証 Job が使用するメモリ確保処理 |
+
+## テスト
+
+### ローカル単体テスト
+
+Python 3 と `requirements.txt` の依存関係をインストールし、リポジトリのルートから実行します。
+
+```bash
+python3 -m pip install -r requirements.txt
+python3 -m unittest discover -s tests -v
+```
+
+### Azure 上の音声・再接続テスト
+
+Azure CLI で対象サブスクリプションにログインし、音声入力には mono、24 kHz、16-bit PCM の WAV を用意してください。テストトークンはソースコードやコマンド引数に直接記載せず、アクセスを制限したパラメータファイルで管理します。以下の `<...>` は検証環境に合わせて置き換えてください。
+
+中継 API の言語と音声は `VOICE_LANGUAGE`、`VOICE_NAME`、`VOICE_INSTRUCTIONS` で設定できます。未指定時は英語です。日本語の検証ではそれぞれ `ja-JP`、`ja-JP-NanamiNeural`、日本語で回答する指示を設定しました。以下の `live_audio_probe.py` は英語の合成語 `cobalt` を確認するため、日本語音声にはそのまま使用できません。
+
+```bash
+python3 tests/live_probe.py \
+  --url 'https://<front-fqdn>' \
+  --token-file '<protected-parameters.json>'
+
+python3 tests/live_audio_probe.py \
+  --url 'https://<front-fqdn>' \
+  --token-file '<protected-parameters.json>' \
+  --input '<input.wav>' \
+  --output '<response.wav>'
+
+python3 tests/load_probe.py \
+  --url 'https://<front-fqdn>' \
+  --token-file '<protected-parameters.json>' \
+  --input '<input.wav>'
+```
+
+音声の再生も行う場合は `live_audio_probe.py` に `--play` を追加します。このオプションは macOS の `afplay` を使用します。
+
+### リビジョン操作テスト
+
+`revision_probe.py`、`front_drain_probe.py`、`auto_reconnect_probe.py` は Azure 上のトラフィックやリビジョンを変更・停止します。専用 PoC のリソースグループ、アプリ名、URL を指定し、処理内容を確認してから実行してください。名前に `v1` / `v2` を使うテストもあるため、対象環境のリビジョン名が一致することも事前に確認します。**本番環境や共有環境では実行しないでください。**
+
+テストごとの引数は次のコマンドで確認できます。
+
+```bash
+python3 tests/revision_probe.py --help
+python3 tests/front_drain_probe.py --help
+python3 tests/auto_reconnect_probe.py --help
+```
 
 ## 運用上の注意
 
-- 0% は新規トラフィックの切替であり、既存接続の移動や終了を意味しない。旧リビジョンを 0% のまま維持し、旧版ごとの接続数・経過時間・異常率を監視してから停止する。スケールインや障害による切断もあるので再接続が必要。
-- 再接続は既存セッションの移行ではなく、新しい Voice Live セッションの作成と履歴の再投入。サンプルは応答完了したテキストのみを保存し、途中の音声、未完了ターン、ツール実行、重複送信や並行更新を扱わない。試験クライアントには bounded retry を実装したが、本番クライアントの再接続・重複排除設計は別途必要。
-- `minReplicas: 1` は各アクティブリビジョンの最低数であり、旧版のスケール数に相当する処理容量を保証しない。今回の最大 4 並列は短い合成音声による単一レプリカ試験で、スケールアウトや実アプリの OOM は検証していない。0.5 GiB の隔離 ACA Job で exit 137 を観測したが、`OOMKilled` は確認していない。
-- ラベル URL はアクセス制御ではない。社内限定確認には認証・認可やネットワーク制御を別途設ける。`candidate` ラベルと通常 URL のトラフィック分割は独立している。
-- 既定の終了猶予は 30 秒で設定可能だが、長い会話を確実に完了させる仕組みではない。停止時の drain と明示的な再接続を設計する。
-- 旧版の保持時間は一律の推奨値ではなく、最大会話時間、監視期間、コスト、切り戻し要件から決める。旧版・新版が同時稼働する間は容量と料金が増える。
-- 今回は BFF の認証を共有テストトークンに簡略化し、中継 API は内部 ingress に依存している。本番用のユーザー別認可、会話 ID の所有権確認、暗号化、保存期間管理、監査・機密情報保護は別途必要。
-- BFF と中継 API の切替は原子的ではない。互換性のある中継 API を先に展開し、BFF を切替後、各旧版の会話終了を確認する。切り戻し時の組み合わせも事前に試験する。
+- 通常トラフィックを 0% にしても、既存 WebSocket の接続先は変わりません。旧リビジョン停止時の切断を想定し、再接続と会話復元を実装します。
+- `minReplicas: 1` は最低レプリカ数であり、切替後の負荷を処理できる容量の保証ではありません。会話数、音声バッファ、メモリを実測して計画します。
+- ACA の終了猶予時間だけでは、長時間の会話完了を保証できません。停止通知、drain、状態保存をアプリ側で設計します。
+- BFF と中継 API の切替は原子的ではありません。両者のバージョン間と、切り戻し時の互換性を確認します。
+- ラベル URL はアクセス制御ではありません。候補リビジョンの確認にも認証・認可を別途適用します。
+- この PoC はテストトークンを使い、ユーザー単位の認可や会話 ID の所有者確認を実装していません。本番利用前に認証、認可、データ保持、ログの機密情報対策を実装してください。
 
-## 自動化と導入順
+## 検証環境の状態
 
-1. 会話状態の永続化と互換性、接続数の可視化、クライアントの指数バックオフ付き再接続・重複防止を実装する。
-2. CI/CD でイメージをビルドし、旧版の通常 URL 向けトラフィックを固定、新版を 0% で展開、Ready とラベル URL の疎通を検証する。ラベル URL の利用は別途認可する。
-3. レプリカ・メモリ余力とエラー率を確認しながら中継 API、BFF を段階的に移行する。各段階で監視し、閾値超過時は旧版に切り戻す。
-4. 旧版の接続がなくなり、保持期間とロールバック条件を満たした後に非アクティブ化する。無期限に待たず、期限時の通知・再接続方針を定める。
+**最終確認: 2026-12-05**。両アプリは v6 が通常トラフィック 100%、v2 が 0% の有効なロールバック先でした。front の `candidate` ラベルは v2 を指し、v1 と中間検証版 v3〜v5 は非アクティブでした。各アプリで v2 と v6 の `minReplicas: 1` が稼働していました。以降の環境変更はこの README には反映されていない可能性があります。
 
-GitHub Actions の実行、監視ゲート、期限ベースの drain、自動ロールバックおよび本番負荷試験は未実装・未検証。Deployment Labels モードや外部ゲートウェイでの Blue/Green も今回の対象外。
+検証用リソースは削除していません。ACA のレプリカ、ACR、ログ、Private Endpoint などに料金が発生する可能性があります。削除する場合は、対象リソースグループがこの PoC 専用であることと、必要なデータが残っていないことを確認してから実施してください。
 
-## サンプル
+## 参考資料
 
-- `app.py`: 検証専用の BFF・中継 API。
-- `infra/main.bicep`, `infra/resources.bicep`: 基盤、`infra/private-network.bicep`: Private Endpoint と VNet 統合環境、`infra/apps.bicep`: ACA。
-- `tests/live_probe.py`: 合成会話、音声チャンク、明示的再接続と履歴復元。
-- `tests/live_audio_probe.py`: 合成 WAV を送り、文字起こし・音声応答を確認して WAV を保存・再生する。
-- `tests/auto_reconnect_probe.py`: 専用 PoC のリビジョンを切り替えて停止し、bounded retry と履歴復元を確認する。
-- `tests/load_probe.py`: 実 Voice Live への 1/2/4 並列の音声負荷試験。
-- `tests/oom_worker.py`, `infra/oom-job.bicep`: 分離 ACA Job でのメモリ上限試験。実アプリの停止試験ではない。
-- `tests/revision_probe.py`: 専用 PoC のトラフィック変更・ラベル・切戻し・旧リビジョン停止を実行する。既存環境の状態を変更し、v1/v2 という名前を使うため、本番や既存リビジョンには実行しない。
-- `tests/front_drain_probe.py`: 専用 PoC で BFF の旧リビジョン停止と再接続を検証する。トラフィックとリビジョン状態を変更する。
-
-テストトークンはソースに含めず、アクセス制限した ARM パラメータファイルの `parameters.testToken.value` に保存する。実行例:
-
-```bash
-python3 tests/live_probe.py --url 'https://<front-fqdn>' --token-file '<protected-parameters.json>'
-```
-
-検証環境は削除していない。Container Apps の常時稼働レプリカ、ACR、ログ、Private Endpoint、Azure 管理のロードバランサー・Public IP などに継続課金が発生する。
-
-参考: [ACA リビジョン](https://learn.microsoft.com/azure/container-apps/revisions)、[カスタム VNet](https://learn.microsoft.com/azure/container-apps/custom-virtual-networks)、[Voice Live](https://learn.microsoft.com/azure/ai-services/speech-service/voice-live)。
+- [ACA のリビジョン](https://learn.microsoft.com/azure/container-apps/revisions)
+- [ACA のカスタム VNet](https://learn.microsoft.com/azure/container-apps/custom-virtual-networks)
+- [Voice Live](https://learn.microsoft.com/azure/ai-services/speech-service/voice-live)
