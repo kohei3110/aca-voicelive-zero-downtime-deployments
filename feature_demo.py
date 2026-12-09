@@ -57,7 +57,7 @@ def same_origin(request):
 
 @web.middleware
 async def demo_auth(request, handler):
-    if request.path not in ("/", "/health"):
+    if request.path not in ("/", "/health", "/ready"):
         if not same_origin(request):
             return api_error(403, "invalid_origin", "Cross-origin demo access is not allowed")
         if not authenticated(request):

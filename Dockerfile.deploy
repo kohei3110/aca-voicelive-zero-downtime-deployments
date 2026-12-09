@@ -1,0 +1,8 @@
+FROM mcr.microsoft.com/azure-cli:2.84.0
+WORKDIR /app
+COPY requirements.txt .
+RUN python3 -m venv /opt/deployer \
+    && /opt/deployer/bin/pip install --no-cache-dir -r requirements.txt
+COPY deploy_backend.py retire_revision.py revision_drain.py ./
+ENV PYTHONUNBUFFERED=1
+ENTRYPOINT ["/opt/deployer/bin/python", "/app/deploy_backend.py"]

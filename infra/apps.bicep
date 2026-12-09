@@ -54,13 +54,14 @@ resource relay 'Microsoft.App/containerApps@2024-03-01' = {
             { name: 'APP_MODE', value: 'relay' }
             { name: 'AZURE_CLIENT_ID', value: identityClientId }
             { name: 'STORAGE_URL', value: storageUrl }
+            { name: 'DRAIN_STORAGE_URL', value: storageUrl }
             { name: 'VOICE_ENDPOINT', value: voiceEndpoint }
             { name: 'VOICE_MODEL', value: voiceModel }
           ]
           probes: [
             {
               type: 'Readiness'
-              httpGet: { path: '/health', port: 8080 }
+              httpGet: { path: '/ready', port: 8080 }
               initialDelaySeconds: 2
               periodSeconds: 10
             }
@@ -115,13 +116,15 @@ resource front 'Microsoft.App/containerApps@2024-03-01' = {
           }
           env: [
             { name: 'APP_MODE', value: 'front' }
+            { name: 'AZURE_CLIENT_ID', value: identityClientId }
             { name: 'RELAY_URL', value: relayUrl }
+            { name: 'DRAIN_STORAGE_URL', value: storageUrl }
             { name: 'TEST_TOKEN', secretRef: 'test-token' }
           ]
           probes: [
             {
               type: 'Readiness'
-              httpGet: { path: '/health', port: 8080 }
+              httpGet: { path: '/ready', port: 8080 }
               initialDelaySeconds: 2
               periodSeconds: 10
             }

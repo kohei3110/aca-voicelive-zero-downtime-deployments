@@ -53,6 +53,14 @@ resource conversations 'Microsoft.Storage/storageAccounts/blobServices/container
   }
 }
 
+resource drains 'Microsoft.Storage/storageAccounts/blobServices/containers@2023-05-01' = {
+  parent: blobService
+  name: 'revision-drains'
+  properties: {
+    publicAccess: 'None'
+  }
+}
+
 resource voice 'Microsoft.CognitiveServices/accounts@2023-05-01' = {
   name: voiceName
   location: location

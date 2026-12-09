@@ -32,6 +32,24 @@ resource conversations 'Microsoft.Storage/storageAccounts/blobServices/container
   }
 }
 
+resource drains 'Microsoft.Storage/storageAccounts/blobServices/containers@2023-05-01' = {
+  parent: blobService
+  name: 'revision-drains'
+  properties: {
+    publicAccess: 'None'
+  }
+}
+
+module drainRoles './drain-roles.bicep' = {
+  name: 'feature-demo-drain-roles'
+  params: {
+    storageName: storage.name
+    containerName: drains.name
+    frontPrincipalId: frontIdentity.properties.principalId
+    relayPrincipalId: relayIdentity.properties.principalId
+  }
+}
+
 resource voice 'Microsoft.CognitiveServices/accounts@2023-05-01' existing = {
   name: voiceName
 }

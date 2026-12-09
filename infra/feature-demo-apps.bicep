@@ -66,6 +66,7 @@ resource relay 'Microsoft.App/containerApps@2024-03-01' = {
             { name: 'FEATURE_DEMO_ENABLED', value: 'true' }
             { name: 'AZURE_CLIENT_ID', value: relayIdentityClientId }
             { name: 'STORAGE_URL', value: storageUrl }
+            { name: 'DRAIN_STORAGE_URL', value: storageUrl }
             { name: 'CONVERSATION_CONTAINER', value: 'feature-demo-conversations' }
             { name: 'VOICE_ENDPOINT', value: voiceEndpoint }
             { name: 'VOICE_MODEL', value: voiceModel }
@@ -77,7 +78,7 @@ resource relay 'Microsoft.App/containerApps@2024-03-01' = {
           probes: [
             {
               type: 'Readiness'
-              httpGet: { path: '/health', port: 8080 }
+              httpGet: { path: '/ready', port: 8080 }
               initialDelaySeconds: 2
               periodSeconds: 5
             }
@@ -142,6 +143,7 @@ resource front 'Microsoft.App/containerApps@2024-03-01' = {
             { name: 'FEATURE_DEMO_ENABLED', value: 'true' }
             { name: 'AZURE_CLIENT_ID', value: frontIdentityClientId }
             { name: 'RELAY_URL', value: relayUrl }
+            { name: 'DRAIN_STORAGE_URL', value: storageUrl }
             { name: 'APPCONFIG_ENDPOINT', value: appConfigEndpoint }
             { name: 'FEATURE_REFRESH_SECONDS', value: '5' }
             { name: 'TEST_TOKEN', secretRef: 'test-token' }
@@ -149,7 +151,7 @@ resource front 'Microsoft.App/containerApps@2024-03-01' = {
           probes: [
             {
               type: 'Readiness'
-              httpGet: { path: '/health', port: 8080 }
+              httpGet: { path: '/ready', port: 8080 }
               initialDelaySeconds: 5
               periodSeconds: 5
             }

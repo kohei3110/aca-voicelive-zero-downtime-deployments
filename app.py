@@ -6,13 +6,16 @@ import json
 import logging
 import os
 import re
+import uuid
 from contextlib import asynccontextmanager, suppress
 from urllib.parse import urlencode
 
 from aiohttp import ClientError, ClientSession, WSMessage, WSMsgType, web
-from azure.core.exceptions import ResourceNotFoundError
+from azure.core.exceptions import AzureError, ResourceNotFoundError
 from azure.identity.aio import DefaultAzureCredential, ManagedIdentityCredential
 from azure.storage.blob.aio import BlobServiceClient
+
+from revision_drain import RevisionDrain
 
 logging.basicConfig(level=logging.INFO)
 LOG = logging.getLogger("voice-poc")
@@ -26,6 +29,47 @@ VAD_SILENCE_TAIL_MS = 700
 
 async def health(_request):
     return web.json_response({"status": "ok", "revision": os.getenv("CONTAINER_APP_REVISION", "local")})
+
+
+async def readiness(request):
+    drain = request.app.get("drain")
+    if drain:
+        try:
+            status = await drain.status()
+        except (AzureError, ValueError, asyncio.TimeoutError):
+            LOG.exception("Could not read revision drain state")
+            raise web.HTTPServiceUnavailable(text="Drain state unavailable")
+        if status["draining"]:
+            raise web.HTTPServiceUnavailable(text="Revision is draining")
+    return await health(request)
+
+
+@web.middleware
+async def drain_requests(request, handler):
+    drain = request.app.get("drain")
+    tracked = request.path.startswith((
+        "/ws/", "/api/demo/ws/", "/api/demo/summary/", "/internal/summary/",
+    ))
+    if not drain or not tracked:
+        return await handler(request)
+    session_id = str(uuid.uuid4())
+    try:
+        admitted = await drain.enter(session_id)
+    except (AzureError, ValueError, asyncio.TimeoutError):
+        LOG.exception("Could not register request in revision drain state")
+        raise web.HTTPServiceUnavailable(text="Drain state unavailable")
+    if not admitted:
+        raise web.HTTPServiceUnavailable(
+            text="Revision is draining; reconnect to the application URL",
+            headers={"Retry-After": "5"},
+        )
+    try:
+        return await handler(request)
+    finally:
+        try:
+            await drain.leave(session_id)
+        except (AzureError, ValueError, asyncio.TimeoutError):
+            LOG.exception("Could not unregister request; revision retirement must remain blocked")
 
 
 async def pipe(source, destination):
@@ -348,18 +392,35 @@ async def relay_socket(request):
 
 async def setup(app):
     app["http"] = ClientSession()
-    if os.environ["APP_MODE"] == "relay":
+    drain_url = os.getenv("DRAIN_STORAGE_URL")
+    if os.environ["APP_MODE"] == "relay" or drain_url:
         app["credential"] = (
             ManagedIdentityCredential(client_id=os.environ["AZURE_CLIENT_ID"])
             if os.getenv("IDENTITY_ENDPOINT")
             else DefaultAzureCredential(managed_identity_client_id=os.getenv("AZURE_CLIENT_ID"))
         )
-        app["storage"] = BlobServiceClient(os.environ["STORAGE_URL"], credential=app["credential"])
+        if os.environ["APP_MODE"] == "relay":
+            app["storage"] = BlobServiceClient(os.environ["STORAGE_URL"], credential=app["credential"])
+        if drain_url:
+            app["drain_storage"] = BlobServiceClient(drain_url, credential=app["credential"])
+            try:
+                app["drain"] = RevisionDrain(
+                    app["drain_storage"], os.environ["CONTAINER_APP_REVISION"],
+                    os.getenv("DRAIN_CONTAINER", "revision-drains"),
+                )
+                await app["drain"].initialize()
+            except (AzureError, ValueError, KeyError, asyncio.TimeoutError):
+                LOG.exception("Revision drain initialization failed")
+                await cleanup(app)
+                raise
 
 
 async def cleanup(app):
     if "storage" in app:
         await app["storage"].close()
+    if "drain_storage" in app:
+        await app["drain_storage"].close()
+    if "credential" in app:
         await app["credential"].close()
     await app["http"].close()
 
@@ -367,6 +428,7 @@ async def cleanup(app):
 def create_app():
     app = web.Application()
     app.router.add_get("/health", health)
+    app.router.add_get("/ready", readiness)
     mode = os.environ["APP_MODE"]
     demo_enabled = os.getenv("FEATURE_DEMO_ENABLED") == "true"
     if mode == "front":
@@ -385,6 +447,7 @@ def create_app():
             configure_front(app, proxy_socket)
         else:
             configure_relay(app, summarize_history, load_history)
+    app.middlewares.append(drain_requests)
     return app
 
 

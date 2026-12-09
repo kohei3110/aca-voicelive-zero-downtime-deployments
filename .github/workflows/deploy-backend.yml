@@ -1,0 +1,142 @@
+name: Deploy backend
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - app.py
+      - feature_demo.py
+      - revision_drain.py
+      - retire_revision.py
+      - deploy_backend.py
+      - run_deployment_job.py
+      - requirements.txt
+      - Dockerfile
+      - Dockerfile.deploy
+      - .github/workflows/deploy-backend.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: feature-demo-backend-deployment
+  cancel-in-progress: false
+
+jobs:
+  test:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+
+  publish:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: azure-feature-demo
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      REGISTRY_NAME: ${{ vars.AZURE_REGISTRY_NAME }}
+      REGISTRY_SERVER: ${{ vars.AZURE_REGISTRY_SERVER }}
+      AZURE_DEFAULTS_GROUP: ''
+    outputs:
+      backend-image: ${{ env.REGISTRY_SERVER }}/voice-backend@${{ steps.backend.outputs.digest }}
+      controller-image: ${{ env.REGISTRY_SERVER }}/voice-deployer@${{ steps.controller.outputs.digest }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$AZURE_SUBSCRIPTION_ID"
+          test -n "$REGISTRY_NAME"
+          test -n "$REGISTRY_SERVER"
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Login to registry
+        run: az acr login --name "$REGISTRY_NAME" --subscription "$AZURE_SUBSCRIPTION_ID"
+      - uses: docker/setup-buildx-action@v3
+      - name: Build backend
+        id: backend
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile
+          platforms: linux/amd64
+          push: true
+          tags: ${{ env.REGISTRY_SERVER }}/voice-backend:${{ github.sha }}-${{ github.run_attempt }}
+          build-args: |
+            RELEASE_VERSION=${{ github.sha }}
+            DEMO_RELEASE=cd-${{ github.sha }}
+      - name: Build deployment controller
+        id: controller
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile.deploy
+          platforms: linux/amd64
+          push: true
+          tags: ${{ env.REGISTRY_SERVER }}/voice-deployer:${{ github.sha }}-${{ github.run_attempt }}
+  deploy:
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment: azure-feature-demo
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+      DEPLOYMENT_JOB: ${{ vars.AZURE_DEPLOYMENT_JOB }}
+      RELEASE: cd-${{ github.run_id }}
+      BACKEND_IMAGE: ${{ needs.publish.outputs.backend-image }}
+      CONTROLLER_IMAGE: ${{ needs.publish.outputs.controller-image }}
+      AZURE_DEFAULTS_GROUP: ''
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate configuration
+        run: |
+          set -euo pipefail
+          test -n "$AZURE_SUBSCRIPTION_ID"
+          test -n "$RESOURCE_GROUP"
+          test -n "$DEPLOYMENT_JOB"
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Run private deployment and wait for retirement
+        run: |
+          python run_deployment_job.py \
+            --subscription "$AZURE_SUBSCRIPTION_ID" \
+            --group "$RESOURCE_GROUP" --job "$DEPLOYMENT_JOB" \
+            --image "$BACKEND_IMAGE" \
+            --controller-image "$CONTROLLER_IMAGE" \
+            --release "$RELEASE"
+      - name: Preserve execution ID
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: deployment-execution-${{ github.run_id }}-${{ github.run_attempt }}
+          path: deployment-execution.json
+          if-no-files-found: warn
