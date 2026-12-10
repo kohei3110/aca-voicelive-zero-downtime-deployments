@@ -6,8 +6,7 @@ param storageName string
 param controllerImage string
 param backendAppName string = 'voice-feature-relay'
 param jobName string = 'voice-feature-deploy'
-param githubRepository string = 'kohei3110/aca-voicelive-zero-downtime-deployments'
-param githubEnvironment string = 'azure-feature-demo'
+param githubSubject string
 
 resource githubIdentity 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' = {
   name: '${jobName}-github'
@@ -19,7 +18,7 @@ resource federation 'Microsoft.ManagedIdentity/userAssignedIdentities/federatedI
   name: 'github-environment'
   properties: {
     issuer: 'https://token.actions.githubusercontent.com'
-    subject: 'repo:${githubRepository}:environment:${githubEnvironment}'
+    subject: githubSubject
     audiences: ['api://AzureADTokenExchange']
   }
 }

@@ -14,6 +14,21 @@ GitHub Actions の hosted runner でテストとイメージ作成を実行し�
 
 Readiness はアプリ起動と drain 状態の確認で、Voice Live の応答品質や新旧 API の互換性を保証しません。互換性のない更新や DB スキーマの破壊的変更は対象外です。
 
+## 有効化済み環境の確認結果
+
+2026 年 12 月 10 日、既存 Japan East 環境で有効化し、[実際の GitHub Actions 実行](https://github.com/kohei3110/aca-voicelive-zero-downtime-deployments/actions/runs/48434993508)が成功しました。OIDC ログイン、ACR への両イメージの build/push、private-network Job の実行、旧版の終了待ちと停止まで、手元の退役コマンドに置き換えずに実行しています。
+
+| 項目 | 実測結果 |
+| --- | --- |
+| 専用 Job | `voice-feature-deploy`、実行 `voice-feature-deploy-qwvtqoi` が成功 |
+| 更新先 | `voice-feature-relay--cd-48434993508` が通常トラフィック 100% |
+| 既存会話 | 更新前から開いた同じ WebSocket が drain 開始後も合言葉を記憶し、Voice Live の音声応答を 5 チャンク返した |
+| 新規会話 | 新版に到達し、音声応答を 16 チャンク返した |
+| 停止タイミング | 旧版は `draining=true, active=1` で稼働を継続。クライアントを閉じ、`active=0` になってから停止 |
+| 対象外の設定 | front のイメージ・配信先、配信中の HTML、テナント A/B/C の機能フラグ判定は変更なし |
+
+初回は OIDC subject の不一致で失敗し、実際の subject に修正して **Re-run failed jobs** で成功しました。合成テキスト入力と実際の Voice Live 音声チャンクによる短時間の確認であり、連続マイク入力・端末再生・本番負荷の無中断を保証するものではありません。
+
 ## 初回セットアップ
 
 **以下は管理者が別途承認して実施する手順です。コードの追加だけでは Azure や GitHub の設定は変わりません。** 権限付与と Job 作成には対応する管理権限が必要です。既存アプリの両版に drain 対応コード、同じ `DRAIN_STORAGE_URL`、`/ready`、`minReplicas >= 1` が必要です。通常トラフィックは `latestRevision` ではなく、対応済みのリビジョン名へ明示的に 100% 固定してください。
@@ -26,6 +41,7 @@ GROUP='<resource-group>'
 REGISTRY='<acr-name>'
 ENVIRONMENT_ID='<existing-vnet-connected-aca-environment-resource-id>'
 STORAGE='<existing-private-storage-name>'
+GITHUB_SUBJECT='<exact OIDC sub for this repository and Environment>'
 
 az acr build --subscription "$SUBSCRIPTION" --resource-group "$GROUP" --registry "$REGISTRY" \
   --image voice-deployer:bootstrap --file Dockerfile.deploy .
@@ -39,10 +55,11 @@ az deployment group what-if --subscription "$SUBSCRIPTION" \
   --resource-group "$GROUP" --template-file infra/deployment-job.bicep \
   --parameters environmentId="$ENVIRONMENT_ID" registryName="$REGISTRY" \
   registryServer="$REGISTRY_SERVER" storageName="$STORAGE" \
+  githubSubject="$GITHUB_SUBJECT" \
   controllerImage="$REGISTRY_SERVER/voice-deployer@$CONTROLLER_DIGEST"
 ```
 
-プレビューと権限を確認・承認してから、同じパラメータで `az deployment group create` を実行します。既定の対象は `voice-feature-relay`、Job 名は `voice-feature-deploy` です。別リポジトリや GitHub Environment を使う場合は `githubRepository` / `githubEnvironment` も指定し、workflow の Environment 名を一致させます。既存ネットワーク、Storage、アプリ自体はこの Bicep では作成しません。
+プレビューと権限を確認・承認してから、同じパラメータで `az deployment group create` を実行します。既定の対象は `voice-feature-relay`、Job 名は `voice-feature-deploy` です。`githubSubject` は実際の GitHub OIDC token の `sub` に厳密に一致させます。所有者・リポジトリ ID や subject のカスタマイズが含まれる場合があるため、名前だけから推測しません。このリポジトリの実測値は `repo:kohei3110@38392404/aca-voicelive-zero-downtime-deployments@1484516074:environment:azure-feature-demo` でした。別 Environment を使う場合は workflow の Environment 名も一致させます。既存ネットワーク、Storage、アプリ自体はこの Bicep では作成しません。
 
 追加リソースは専用 Job、2 個の user-assigned managed identity、GitHub OIDC の federated credential、2 個のカスタムロール定義と 5 個のロール割当です。
 
