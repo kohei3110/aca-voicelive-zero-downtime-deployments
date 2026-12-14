@@ -64,6 +64,20 @@ class ReleaseAccessTests(unittest.IsolatedAsyncioTestCase):
         response = await client.get("/api/demo/state/tenant-a")
         self.assertTrue((await response.json())["summary_available"])
 
+    async def test_browser_login_preserves_same_origin_and_rejects_other_origins(self):
+        client = await self.client_for("stg")
+        page = await client.get("/login")
+        self.assertEqual(page.headers["Referrer-Policy"], "same-origin")
+        for origin in ("null", "https://example.invalid"):
+            response = await client.post("/login", headers={"Origin": origin}, data={"token": INTERNAL})
+            self.assertEqual(response.status, 403)
+            self.assertEqual((await response.json())["error"], "invalid_origin")
+        origin = str(client.make_url("/").origin())
+        response = await client.post("/login", headers={"Origin": origin}, data={"token": INTERNAL},
+                                     allow_redirects=False)
+        self.assertEqual(response.status, 303)
+        self.assertEqual(response.headers["Referrer-Policy"], "no-referrer")
+
     async def test_prod_flag_is_independent_from_access_entitlement_and_conversation_owner(self):
         client = await self.client_for("prod")
         with patch.dict(os.environ, {"TEST_TOKEN": "relay-only"}):

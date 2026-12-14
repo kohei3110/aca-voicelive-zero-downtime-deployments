@@ -79,7 +79,7 @@ async def demo_auth(request, handler):
     response = await handler(request)
     response.headers["Cache-Control"] = "no-store"
     response.headers["X-Content-Type-Options"] = "nosniff"
-    response.headers["Referrer-Policy"] = "no-referrer"
+    response.headers.setdefault("Referrer-Policy", "no-referrer")
     response.headers["X-Frame-Options"] = "DENY"
     return response
 
@@ -289,7 +289,8 @@ async def release_login(request):
         if request.app["release_environment"] == "stg" and not user.internal:
             return api_error(403, "internal_only", "Staging is restricted to internal users")
         return set_login_cookie(request, web.Response(status=303, headers={"Location": "/"}), token)
-    return web.Response(content_type="text/html", text="""<!doctype html>
+    # A no-referrer policy makes browsers send Origin: null on form submission.
+    return web.Response(headers={"Referrer-Policy": "same-origin"}, content_type="text/html", text="""<!doctype html>
 <html lang="ja"><meta charset="utf-8"><title>Voice Live</title>
 <form method="post"><label>デモトークン <input type="password" name="token" required></label>
 <button>ログイン</button></form></html>""")
