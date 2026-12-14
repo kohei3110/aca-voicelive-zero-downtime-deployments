@@ -49,6 +49,7 @@ async def drain_requests(request, handler):
     drain = request.app.get("drain")
     tracked = request.path.startswith((
         "/ws/", "/api/demo/ws/", "/api/demo/summary/", "/internal/summary/",
+        "/api/demo/review/", "/internal/review/",
     ))
     if not drain or not tracked:
         return await handler(request)

@@ -15,6 +15,7 @@ from azure.core.exceptions import AzureError
 
 LOG = logging.getLogger(__name__)
 FLAG_KEY = "VoiceDemo:SummaryRollout"
+REVIEW_FLAG_KEY = "VoiceDemo:ReviewRollout"
 TOKEN_PATTERN = re.compile(r"[A-Za-z0-9_-]{32,128}")
 
 
@@ -74,15 +75,16 @@ class Audience:
             raise ValueError("Invalid summary rollout policy")
         return cls(**value)
 
-    def enabled_for(self, user):
+    def enabled_for(self, user, key=FLAG_KEY):
         if user.internal:
             return self.internal
-        bucket = int.from_bytes(hashlib.sha256(f"{FLAG_KEY}:{user.id}".encode()).digest()[:8])
+        bucket = int.from_bytes(hashlib.sha256(f"{key}:{user.id}".encode()).digest()[:8])
         return bucket * 100 < self.external_percent * 2**64
 
 
 class ReleaseFlags:
-    def __init__(self, credential):
+    def __init__(self, credential, key=FLAG_KEY):
+        self.key = key
         self.interval = int(os.getenv("FEATURE_REFRESH_SECONDS", "5"))
         if self.interval < 1:
             raise ValueError("FEATURE_REFRESH_SECONDS must be at least one")
@@ -95,19 +97,19 @@ class ReleaseFlags:
     async def refresh(self):
         try:
             async with asyncio.timeout(self.interval):
-                setting = await self.client.get_configuration_setting(key=FLAG_KEY)
+                setting = await self.client.get_configuration_setting(key=self.key)
                 if setting is None:
                     raise ValueError("Summary rollout policy is missing")
                 audience = Audience.parse(setting.value)
         except (AzureError, TimeoutError, ValueError, TypeError) as error:
             self.audience = None
             self.last_error = {"type": type(error).__name__, "at": utc_now()}
-            LOG.error("Summary rollout unavailable; feature disabled (%s)", type(error).__name__)
+            LOG.error("Rollout %s unavailable; feature disabled (%s)", self.key, type(error).__name__)
         else:
             if self.audience != audience:
                 self.applied_at = utc_now()
-                LOG.info("Summary rollout updated: internal=%s external_percent=%s",
-                         audience.internal, audience.external_percent)
+                LOG.info("Rollout %s updated: internal=%s external_percent=%s",
+                         self.key, audience.internal, audience.external_percent)
             self.audience = audience
             self.expires = time.monotonic() + 2 * self.interval
             self.last_error = None
@@ -122,4 +124,4 @@ class ReleaseFlags:
         return self.audience is not None and time.monotonic() < self.expires
 
     def enabled_for(self, user):
-        return self.available and self.audience.enabled_for(user)
+        return self.available and self.audience.enabled_for(user, self.key)

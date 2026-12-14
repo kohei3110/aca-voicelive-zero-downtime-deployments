@@ -16,7 +16,7 @@ from azure.core.exceptions import AzureError
 from azure.identity.aio import DefaultAzureCredential, ManagedIdentityCredential
 from featuremanagement import FeatureManager, TargetingContext, TargetingFilter
 
-from release_access import ReleaseFlags, identify, load_users, utc_now
+from release_access import REVIEW_FLAG_KEY, ReleaseFlags, identify, load_users, utc_now
 
 LOG = logging.getLogger("voice-poc.feature-demo")
 SUMMARY_FLAG = "VoiceDemo.Summary"
@@ -179,13 +179,17 @@ async def setup_front(application):
     if "release_users" in application:
         try:
             flags = ReleaseFlags(credential)
+            review_flags = ReleaseFlags(credential, REVIEW_FLAG_KEY)
         except (ValueError, KeyError):
             await credential.close()
             raise
         application["release_flags"] = flags
+        application["review_flags"] = review_flags
         application["demo_credential"] = credential
         await flags.refresh()
+        await review_flags.refresh()
         application["demo_refresh_task"] = asyncio.create_task(flags.run())
+        application["review_refresh_task"] = asyncio.create_task(review_flags.run())
         return
     release = os.environ["DEMO_RELEASE"]
     interval = int(os.getenv("FEATURE_REFRESH_SECONDS", "5"))
@@ -221,6 +225,12 @@ async def setup_front(application):
 
 
 async def cleanup_front(application):
+    review_task = application.get("review_refresh_task")
+    if review_task:
+        review_task.cancel()
+        with suppress(asyncio.CancelledError):
+            await review_task
+        await application["review_flags"].client.close()
     task = application.get("demo_refresh_task")
     if task:
         task.cancel()
@@ -238,6 +248,8 @@ def feature_state(request, tenant_id):
         flags = request.app["release_flags"]
         tenant = TENANTS[tenant_id]
         enabled = flags.enabled_for(request["release_user"])
+        review_flags = request.app["review_flags"]
+        review_enabled = review_flags.enabled_for(request["release_user"])
         return {
             "tenant_id": tenant_id, "tenant_name": tenant["name"], "entitled": tenant["entitled"],
             "release": os.getenv("CONTAINER_APP_REVISION", "local").split("--", 1)[-1],
@@ -245,6 +257,8 @@ def feature_state(request, tenant_id):
             "summary_implemented": True,
             "summary_flag": enabled, "summary_available": enabled and tenant["entitled"],
             "summary_failure": False, "app_failure": False,
+            "review_flag": review_enabled, "review_available": review_enabled,
+            "review_configuration_ready": review_flags.available,
             "configuration_ready": flags.available,
             "configuration_applied_at": flags.applied_at, "last_refresh_error": flags.last_error,
             "refresh_interval_seconds": flags.interval, "flags": {SUMMARY_FLAG: enabled},
@@ -366,6 +380,25 @@ def configure_front(application, proxy_socket):
             return api_error(502, "summary_upstream_error", "Summary generation failed; check server logs")
         return web.json_response({**body, "tenant_id": tenant_id, "revision": current["revision"]})
 
+    async def review(request):
+        if "release_user" not in request:
+            return api_error(404, "not_available", "Conversation review is not available")
+        session_id = conversation_id(request)
+        if not request.app["review_flags"].enabled_for(request["release_user"]):
+            return api_error(403, "feature_disabled", "Conversation review is unavailable")
+        try:
+            async with asyncio.timeout(15), request.app["http"].get(
+                f'{os.environ["RELAY_URL"].rstrip("/")}/internal/review/{session_id}',
+                headers={"Authorization": f'Bearer {os.environ["TEST_TOKEN"]}'},
+            ) as response:
+                body = await response.json()
+                if response.status != 200:
+                    return web.json_response(body, status=response.status)
+        except (ClientError, asyncio.TimeoutError, ValueError):
+            LOG.exception("Conversation review relay failed")
+            return api_error(502, "review_upstream_error", "Could not retrieve conversation review")
+        return web.json_response({**body, "revision": os.getenv("CONTAINER_APP_REVISION", "local")})
+
     application.middlewares.append(demo_auth)
     application.router.add_get("/", index)
     application.router.add_post("/api/demo/login", login)
@@ -374,12 +407,13 @@ def configure_front(application, proxy_socket):
     application.router.add_get("/api/demo/probe/{tenant_id}", probe)
     application.router.add_get("/api/demo/ws/{tenant_id}/{session_id}", socket)
     application.router.add_post("/api/demo/summary/{tenant_id}/{session_id}", summary)
+    application.router.add_get("/api/demo/review/{tenant_id}/{session_id}", review)
     application.on_startup.append(setup_front)
     application.on_cleanup.append(cleanup_front)
 
 
 def configure_relay(application, summarize_history, load_history):
-    async def summary(request):
+    async def history_for(request):
         session_id = request.match_info["session_id"]
         # A tenant prefix plus canonical UUID is the only supported demo blob name.
         valid = any(
@@ -396,8 +430,11 @@ def configure_relay(application, summarize_history, load_history):
         blob = application["storage"].get_blob_client(
             os.environ["CONVERSATION_CONTAINER"], f"{session_id}.json"
         )
+        return await load_history(blob)
+
+    async def summary(request):
         try:
-            history = await load_history(blob)
+            history = await history_for(request)
             if not history:
                 return api_error(404, "no_conversation", "Complete a conversation before generating its summary")
             async with asyncio.timeout(90):
@@ -410,5 +447,18 @@ def configure_relay(application, summarize_history, load_history):
             "relay_revision": os.getenv("CONTAINER_APP_REVISION", "local"),
         })
 
+    async def review(request):
+        try:
+            history = await history_for(request)
+        except (AzureError, asyncio.TimeoutError):
+            LOG.exception("Conversation review storage read failed")
+            return api_error(502, "review_storage_error", "Could not retrieve conversation history")
+        messages = [entry["text"] for entry in history
+                    if entry.get("role") == "user" and isinstance(entry.get("text"), str)]
+        if not messages:
+            return api_error(404, "no_conversation", "Complete a conversation before reviewing it")
+        return web.json_response({"user_message_count": len(messages), "last_user_message": messages[-1]})
+
     application.middlewares.append(demo_auth)
     application.router.add_post("/internal/summary/{session_id}", summary)
+    application.router.add_get("/internal/review/{session_id}", review)

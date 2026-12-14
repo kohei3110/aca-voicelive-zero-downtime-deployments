@@ -27,6 +27,10 @@ OIDC の federated credential は対応する GitHub Environment の実際の `s
 | Stg | `{"internal":true,"external_percent":0}` |
 | Prod | `{"internal":false,"external_percent":0}` |
 
+会話の振り返りは別のキー `VoiceDemo:ReviewRollout`（ラベルなし、JSON 文字列）で制御します。Stg の社内限定検証では `{"internal":true,"external_percent":0}`、機能を停止するときは `{"internal":false,"external_percent":0}` にします。会話を終了すると、認証済みユーザー自身の保存済み履歴から発言回数と最後の発言を表示します。Flag を取得できない場合はこの機能だけを OFF にします。Stg の社外拒否と会話所有者の認可は Flag と別に実施します。
+
+デモでは、旧 front を 100% にして会話を開始し、準備済みの新版 front を 100% に切り替えます。開いていた WebSocket は旧版に接続されたままですが、接続維持は保証されません。画面を再読み込みし、新版の「会話の振り返り」を試します。Portal の App Configuration で上記キーを ON / OFF にし、再配備せず表示が変わることを確認します。旧 front へ戻す前に、その版のログイン・会話動作と接続先 relay を確認してください。
+
 デプロイは Flag を変更しません。Prod 昇格後、承認された担当者が `internal` を変更して社内確認し、承認された段階で `external_percent` を増やします。同じユーザー ID は固定のバケットに割り当てられ、割合を上げても既存対象が除外されません。Flag が ON でも要約の契約認可は別に必要です。取得失敗、設定不正、キャッシュ期限切れ時は要約だけを OFF にします。反映は通常、設定ポーリング間隔（既定 5 秒）と画面の再取得間隔に依存します。
 
 Flag 変更は App Configuration Data Owner を与えた担当者に限定し、リリース記録と `AACAudit` を関連付けます。トラフィック変更は Azure Activity Log と Actions の実行記録を確認します。承認者、緊急権限、監査保存期間、公開割合・観測時間・判定閾値は運用前に定めてください。エラー率、遅延、WebSocket の切断・再接続、会話・要約の成功率をそれぞれ確認してから拡大します。

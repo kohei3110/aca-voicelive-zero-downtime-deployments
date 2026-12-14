@@ -7,13 +7,13 @@ import uuid
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, Mock, patch
 
-from aiohttp import web
+from aiohttp import ClientSession, web
 from aiohttp.test_utils import TestClient, TestServer
 from azure.core.exceptions import AzureError
 
 import feature_demo
 import promote_release
-from release_access import Audience, ReleaseFlags, User
+from release_access import REVIEW_FLAG_KEY, Audience, ReleaseFlags, User
 
 INTERNAL, EXTERNAL = "a" * 32, "b" * 32
 USERS = json.dumps([
@@ -33,6 +33,9 @@ class ReleaseAccessTests(unittest.IsolatedAsyncioTestCase):
             applied_at=None, last_error=None, interval=5,
         )
         application["release_flags"] = flags
+        application["review_flags"] = Mock(
+            enabled_for=Audience(True, 0).enabled_for, available=True,
+        )
         with patch.dict(os.environ, {
             "RELEASE_ENVIRONMENT": environment, "RELEASE_USERS": USERS, "TEST_TOKEN": "relay-only",
         }):
@@ -94,8 +97,72 @@ class ReleaseAccessTests(unittest.IsolatedAsyncioTestCase):
         response = await client.post(f"/api/demo/summary/tenant-c/{uuid.uuid4()}", headers=self.bearer(INTERNAL))
         self.assertEqual(response.status, 403)
 
+    async def test_review_is_flag_gated_and_uses_owned_conversation(self):
+        requests = []
+
+        async def relay(request):
+            requests.append((request.match_info["session_id"], request.headers.get("Authorization")))
+            return web.json_response({"user_message_count": 2, "last_user_message": "Synthetic"})
+
+        upstream = web.Application()
+        upstream.router.add_get("/internal/review/{session_id}", relay)
+        server = TestServer(upstream)
+        await server.start_server()
+        self.addAsyncCleanup(server.close)
+        client = await self.client_for("prod")
+        http = ClientSession()
+        self.addAsyncCleanup(http.close)
+        client.server.app["http"] = http
+        session_id = str(uuid.uuid4())
+        path = f"/api/demo/review/tenant-a/{session_id}"
+        with patch.dict(os.environ, {"TEST_TOKEN": "relay-only", "RELAY_URL": str(server.make_url(""))}):
+            denied = await client.get(path, headers=self.bearer(EXTERNAL))
+            self.assertEqual(denied.status, 403)
+            self.assertFalse(requests)
+            allowed = await client.get(path, headers=self.bearer(INTERNAL))
+            self.assertEqual(allowed.status, 200)
+            self.assertEqual((await allowed.json())["user_message_count"], 2)
+            owner_id = uuid.uuid5(uuid.NAMESPACE_URL, f"voice-demo:employee:{session_id}")
+            self.assertEqual(requests, [(f"tenant-a-{owner_id}", "Bearer relay-only")])
+            client.server.app["review_flags"] = Mock(enabled_for=lambda user: False, available=True)
+            disabled = await client.get(path, headers=self.bearer(INTERNAL))
+            self.assertEqual(disabled.status, 403)
+            self.assertEqual(len(requests), 1)
+
+    async def test_review_relay_uses_persisted_history_and_requires_auth(self):
+        history = [
+            {"role": "user", "text": "first"},
+            {"role": "assistant", "text": "reply"},
+            {"role": "user", "text": "last"},
+        ]
+        application = web.Application()
+        application["storage"] = Mock()
+        feature_demo.configure_relay(application, AsyncMock(), AsyncMock(return_value=history))
+        client = TestClient(TestServer(application))
+        await client.start_server()
+        self.addAsyncCleanup(client.close)
+        path = f"/internal/review/tenant-a-{uuid.uuid4()}"
+        with patch.dict(os.environ, {"TEST_TOKEN": "relay-only", "CONVERSATION_CONTAINER": "conversations"}):
+            self.assertEqual((await client.get(path)).status, 401)
+            response = await client.get(path, headers=self.bearer("relay-only"))
+            self.assertEqual(await response.json(), {"user_message_count": 2, "last_user_message": "last"})
+
 
 class ReleaseFlagTests(unittest.IsolatedAsyncioTestCase):
+    async def test_review_flag_failure_does_not_change_summary_flag(self):
+        with patch.dict(os.environ, {"APPCONFIG_ENDPOINT": "https://flags.example"}), patch(
+            "release_access.AzureAppConfigurationClient"
+        ) as client:
+            client.return_value.get_configuration_setting = AsyncMock(side_effect=[
+                SimpleNamespace(value='{"internal":true,"external_percent":0}'), AzureError("offline"),
+            ])
+            summary = ReleaseFlags(Mock())
+            review = ReleaseFlags(Mock(), REVIEW_FLAG_KEY)
+            await summary.refresh()
+            await review.refresh()
+            self.assertTrue(summary.enabled_for(User("employee", True)))
+            self.assertFalse(review.enabled_for(User("employee", True)))
+
     def test_external_rollout_is_deterministic_and_monotonic(self):
         users = [User(str(index), False) for index in range(500)]
         cohorts = [{user.id for user in users if Audience(True, percent).enabled_for(user)}

@@ -192,6 +192,12 @@
           <button id="summarize" class="primary" disabled>要約を生成</button>
           <small id="summarySource"></small>
         </section>
+        <section class="card" id="reviewCard" hidden>
+          <div class="card-head"><h2>会話の振り返り</h2><span class="badge">新機能</span></div>
+          <p id="reviewStatus" class="muted">公開状態を取得しています。</p>
+          <button id="reviewButton" disabled>会話を振り返る</button>
+          <p id="reviewResult" class="muted" role="status">会話を終了してから確認できます。</p>
+        </section>
       </div>
       <div class="stack">
         <section class="card">
@@ -240,7 +246,7 @@
 </main>
 <script>
   const $ = id => document.getElementById(id);
-  let tenant = "tenant-a", current = null, socket = null, busy = false, summaryBusy = false;
+  let tenant = "tenant-a", current = null, socket = null, busy = false, summaryBusy = false, reviewBusy = false;
   let loggedIn = false, pollTimer = null, measurement = null, recorder = null, playback = null;
   const sessions = new Map(), transcripts = new Map();
   const sessionId = () => {
@@ -279,7 +285,8 @@
     $("send").disabled = !connected || busy;
     $("record").disabled = !connected || (busy && !recorder);
     $("summarize").disabled = !current?.summary_available || !!socket || !transcripts.get(tenant)?.length || summaryBusy;
-    document.querySelectorAll("[data-tenant]").forEach(button => button.disabled = !!socket || summaryBusy);
+    $("reviewButton").disabled = !current?.review_available || !!socket || !transcripts.get(tenant)?.length || reviewBusy;
+    document.querySelectorAll("[data-tenant]").forEach(button => button.disabled = !!socket || summaryBusy || reviewBusy);
   }
   function renderState(value) {
     if (measurement && value.summary_flag !== measurement.initial) {
@@ -289,6 +296,10 @@
       measurement = null;
     }
     current = value;
+    $("reviewCard").hidden = !("review_flag" in value);
+    $("reviewStatus").textContent = !value.review_configuration_ready ? "設定未取得：機能 OFF"
+      : value.review_flag ? "公開フラグ：ON" : "公開フラグ：OFF";
+    if (!value.review_available) $("reviewResult").textContent = "現在、この機能は利用できません。";
     $("release").textContent = value.release;
     $("revision").textContent = value.revision;
     $("entitlement").textContent = value.entitled ? "契約あり" : "契約なし";
@@ -325,6 +336,7 @@
       }
     } catch (error) {
       current = null;
+      $("reviewCard").hidden = true;
       updateButtons();
       $("statusError").textContent = `設定の取得に失敗しました：${error.message}`;
     }
@@ -391,6 +403,7 @@
     document.querySelectorAll("[data-tenant]").forEach(item => item.setAttribute("aria-pressed", String(item === button)));
     $("summary").textContent = "会話を終了してから要約を生成します。";
     $("summarySource").textContent = "";
+    $("reviewResult").textContent = "会話を終了してから確認できます。";
     renderMessages();
     updateButtons();
     await poll();
@@ -444,6 +457,7 @@
     renderMessages();
     $("summary").textContent = "新しい会話を開始してください。";
     $("summarySource").textContent = "";
+    $("reviewResult").textContent = "会話を終了してから確認できます。";
     updateButtons();
   };
   $("messageForm").onsubmit = ev => {
@@ -472,6 +486,18 @@
       $("summary").className = "summary danger";
       event(`要約エラー：${error.message}`, true);
     } finally { summaryBusy = false; updateButtons(); }
+  };
+  $("reviewButton").onclick = async () => {
+    reviewBusy = true;
+    updateButtons();
+    try {
+      const value = await api(`/api/demo/review/${tenant}/${sessionId()}`);
+      $("reviewResult").textContent = `発言 ${value.user_message_count} 回。最後の発言：${value.last_user_message}`;
+      event("保存済みの会話を振り返りました");
+    } catch (error) {
+      $("reviewResult").textContent = `振り返りを取得できません：${error.message}`;
+      event(`振り返りエラー：${error.message}`, true);
+    } finally { reviewBusy = false; updateButtons(); }
   };
   $("measure").onclick = () => {
     if (!current) return;
