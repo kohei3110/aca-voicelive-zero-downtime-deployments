@@ -18,7 +18,7 @@ Azure Container Apps（ACA）上の Voice Live 音声アプリで、会話中の
 
 - [会話要約を段階的に公開する](feature-demo.md) — App Configuration で誰に要約を公開するか、問題が起きたら何を戻すか。Azure で試すときは、元の音声アプリとは別の BFF と relay を使い、Voice Live と専用の Blob コンテナに接続します。
 - [無停止デプロイに向けたアプリケーション実装の注意点](application-zero-downtime.md) — 旧版を止めるタイミング、切断後の再接続と履歴の復元など、アプリ側で考えておくこと。
-- [CI/CD の設定と復旧](docs/cicd.md) — GitHub Actions と ACA Job による relay の更新、初回セットアップ、失敗時の再開手順。
+- [Stg → Prod のリリース運用](docs/cicd.md) — 同一 digest の昇格、認証付きスモークテスト、機能公開とコードの切り戻し。
 
 ## ファイル構成
 
@@ -28,7 +28,8 @@ Azure Container Apps（ACA）上の Voice Live 音声アプリで、会話中の
 | `feature_demo.py` | 会話要約の段階公開デモ |
 | `revision_drain.py` | 旧リビジョンの受付停止と接続・処理数の管理 |
 | `retire_revision.py` | トラフィック切替、会話の終了待ち、旧リビジョンの停止 |
-| `deploy_backend.py` / `run_deployment_job.py` | relay の更新処理と ACA Job の起動 |
+| `promote_release.py` | Stg / Prod の front・relay の候補検証とトラフィック切替 |
+| `deploy_backend.py` / `run_deployment_job.py` | 旧デモ用の relay 更新処理と ACA Job の起動 |
 | `infra/` | Azure リソースの Bicep 定義。基本リソースの入口は `main.bicep` |
 | `.github/workflows/` | テストとデプロイの GitHub Actions |
 | `tests/` | ローカル単体テストと Azure 上で動かすテストスクリプト |
@@ -86,7 +87,7 @@ python3 tests/auto_reconnect_probe.py --help
 
 新しいイメージを配備するだけでは、旧版の会話終了待ちと停止は実行されません。手動では次の手順を使います。
 
-GitHub Actions で自動化する場合は、[CI/CD の設定と復旧](docs/cicd.md)を参照してください。自動化の対象は feature-demo の **relay のみ**で、front と機能フラグは変更しません。利用前に ACA Job・権限・GitHub Environment のセットアップが必要です。
+GitHub Actions で自動化する場合は、[Stg → Prod のリリース運用](docs/cicd.md)を参照してください。昇格時に旧版は停止しません。以下の退役コマンドは、従来のデモ操作、または切り戻し期間後に計画的に退役する場合の参考です。
 
 ### 既存会話を待ってから旧リビジョンを停止する
 

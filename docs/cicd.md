@@ -1,4 +1,47 @@
-# バックエンドの CI/CD
+# Stg → Prod のリリース運用
+
+`Release Voice Live` は、1 回ビルドした `voice-app@sha256:…` を Stg の front・relay に配備し、検証・承認後に **同じ digest** を Prod の front・relay に昇格します。タグはコミット・run・attempt ごとに付け、ACR で書き換えと削除をロックします。実行記録には digest、旧・新のリビジョン名、切替結果が残ります。
+
+## 初回セットアップ
+
+1. Stg / Prod に別リソースグループ、会話と drain 用の別 Storage アカウント、別の Voice Live リソースを用意します。既存の ACA Environment を共用するか分離するかは、ネットワーク・障害境界・コストに基づき決めます。Storage がプライベートの場合は両 Environment の DNS と経路を確認します。ACR は共用し、データ・シークレットは共用しません。
+2. 初回のベースラインイメージを digest で指定し、`infra/release-subscription.bicep` を **Bootstrap として**環境ごとに実行します。最初は `deployApps=false` で各環境の Storage・Voice Live・App Configuration・ID・権限を準備し、権限伝播を確認してから `deployApps=true` でアプリを作成します。事前に各段階の ARM validation と what-if を実施します。`releaseEnvironment` はそれぞれ `stg` / `prod`、`environmentDomain` は対象 ACA Environment の既定ドメインです。各環境で `voice-<env>-front`、内部専用の `voice-<env>-relay` が作られます。`auditWorkspaceId` に指定した Log Analytics に Flag の監査ログを出力します。**このテンプレートを日常リリースには使いません。再適用すると Bootstrap 用の配信先設定も適用されます。**
+3. 環境ごとに独立した 32 文字以上のランダムな `relayToken` と、後述の `releaseUsers` を安全なパラメータファイルまたはシークレット管理基盤から渡します。front は `/login` で個別デモトークンを受け付け、アプリ・API・WebSocket はサーバー側で認証します。Stg は社外ユーザーを拒否します。ログイン画面とプラットフォーム用の `/health`、`/ready` だけが未認証で応答します。直接のリビジョン URL にも同じ認可が適用されます。
+4. GitHub Environments `voice-publish`、`stg`、`prod` を作り、**すべて `main` からのみ配備可能**にします。このデモでは依頼により Prod の required reviewers は設定しません。人手による承認待ちや自己承認の防止はありません。Prod の準備が完了するまではリポジトリ変数 `VOICE_PROD_PROMOTION_ENABLED` を設定しないでください。
+
+| GitHub Environment | Variables | Secrets / Azure 権限 |
+| --- | --- | --- |
+| `voice-publish` | `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`, `AZURE_REGISTRY_NAME`, `AZURE_REGISTRY_SERVER` | 専用 OIDC ID に ACR の参照・認証・push・タグメタデータ更新権限。アプリ更新権限なし |
+| `stg` / `prod` | `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`, `AZURE_RESOURCE_GROUP`, `AZURE_FRONT_APP`, `AZURE_RELAY_APP` | `SMOKE_INTERNAL_TOKEN`, `SMOKE_EXTERNAL_TOKEN`。環境別の OIDC ID に、その環境の 2 アプリへの `Microsoft.App/containerApps/read`, `Microsoft.App/containerApps/write`, `Microsoft.App/containerApps/revisions/read`, `Microsoft.App/containerApps/revisions/replicas/read` を付与 |
+
+OIDC の federated credential は対応する GitHub Environment の実際の `sub` に一致させます。タグをロックできること、runner から front の revision URL に到達できること、front から同じ Environment 内の内部 relay revision URL に到達できることを確認します。ネットワークで Stg front を非公開にする場合は、到達可能な承認済み runner を別途用意します。自動配備する場合のみ、準備完了後にリポジトリ変数 `VOICE_AUTO_RELEASE=true` を設定します。設定しなければ `main` からの手動実行だけです。Prod の準備後に `VOICE_PROD_PROMOTION_ENABLED=true` を設定し、Stg で機能・回帰・運用を検証した後、`Promote verified Voice Live release` を `main` から手動実行して成功した Stg の run ID を指定します。成功記録と digest を照合して Prod へ昇格しますが、GitHub は追加の人手承認を求めません。
+
+### デモ認証と Feature Flag
+
+`releaseUsers` は `[{"id":"stable-user-id","internal":true,"token_sha256":"<64 桁の SHA-256>"}]` 形式です。ユーザーごと・環境ごとに異なるランダムな URL-safe トークン（32〜128 文字）を発行し、サーバーにはハッシュだけを登録します。`internal` は運用者が管理し、リクエストヘッダー・合成テナント選択では変更できません。Stg の社外拒否を確認するため、各環境に社内・社外の両スモーク ID を登録します。会話キーは安定 ID で分離します。これは合成データ用の簡易認証であり、実ユーザー向け公開前には検証済み Entra External ID トークンと管理下の属性に置き換えてください。
+
+各 App Configuration ストアにキー `VoiceDemo:SummaryRollout`（ラベルなし、JSON 文字列）を設定します。例：
+
+| 環境 | 初期設定 |
+| --- | --- |
+| Stg | `{"internal":true,"external_percent":0}` |
+| Prod | `{"internal":false,"external_percent":0}` |
+
+デプロイは Flag を変更しません。Prod 昇格後、承認された担当者が `internal` を変更して社内確認し、承認された段階で `external_percent` を増やします。同じユーザー ID は固定のバケットに割り当てられ、割合を上げても既存対象が除外されません。Flag が ON でも要約の契約認可は別に必要です。取得失敗、設定不正、キャッシュ期限切れ時は要約だけを OFF にします。反映は通常、設定ポーリング間隔（既定 5 秒）と画面の再取得間隔に依存します。
+
+Flag 変更は App Configuration Data Owner を与えた担当者に限定し、リリース記録と `AACAudit` を関連付けます。トラフィック変更は Azure Activity Log と Actions の実行記録を確認します。承認者、緊急権限、監査保存期間、公開割合・観測時間・判定閾値は運用前に定めてください。エラー率、遅延、WebSocket の切断・再接続、会話・要約の成功率をそれぞれ確認してから拡大します。
+
+### 切り替えと復旧
+
+- 通常トラフィックは旧版に 100% 固定し、候補の Startup / Readiness、起動レプリカ数、未認証・社内・社外のアクセス制御、WebSocket が候補 front → 候補 relay → Voice Live に到達することを確認します。候補が現行レプリカ数を満たせなければ切り替えません。負荷に合わせて min / max と同時稼働分の容量を事前に確保してください。
+- スモーク成功後に relay、次に front を 100% 切り替えます。どちらの front も同じリリースの relay revision URL を参照するため、間の状態でも新旧を混ぜません。レプリカを drain・停止する操作は行いません。コードのカナリアが必要な場合のみ、承認の上で front の revision weight を変更します。これはリクエストの割合で、要約 Flag の**ユーザー**割合とは別です。カナリア中は自動昇格を開始しません。
+- **要約の問題:** 対象環境の JSON を `{"internal":false,"external_percent":0}` に戻します。**コードの問題:** 旧 front / relay が Healthy・Active であることと、旧 front の接続先を確認し、記録された旧 front を通常 URL の 100% に戻します。必要に応じて relay の通常配信先も旧版に戻します。**データ・設定の問題:** リリースを止め、環境別のデータ・設定復旧手順を使います。
+- 片方の切替だけが完了した場合、まず実際の配信先を確認します。旧 front は旧 relay に固定されているので、relay の通常配信先だけが候補へ移っても、旧 front の処理は旧 relay に残ります。他の手動変更を止め、調査後に **Re-run failed jobs** で同じ digest と release を再利用するか、記録した旧版に戻します。Actions は workflow 内で直列化しますが、同時の IaC・ポータル・別パイプライン操作は運用で禁止します。
+- 旧版は切り戻し期間中、**drain せず**維持します。期間後の退役は、旧 front と旧 relay の両方がロールバック対象外であること、旧 front からその relay への通信が完了したことを確認してから行います。新旧の Blob 形式・セッション・API は互換性を保ちます。ACA の切替だけでは WebSocket の維持を保証できないため、実クライアントで負荷・接続・ドレイン・再接続を検証してください。
+
+## 参考: 旧 relay 専用の CI/CD
+
+以下は旧デモの実績・復旧手順です。旧 `Deploy backend` workflow は `Release Voice Live` に置き換わりました。従来の ACA Job は新しい Stg / Prod の配備には使用しません。
 
 GitHub Actions の hosted runner でテストとイメージ作成を実行し、既存 VNet の ACA Job から private Blob に接続して relay を更新します。Storage のパブリックアクセスは有効化しません。front、機能フラグ、ラベル、未対応のレガシーリビジョンは更新対象にしません。
 

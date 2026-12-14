@@ -25,7 +25,7 @@ async def arm_patch(resource_id, body):
     )
     try:
         if await asyncio.wait_for(process.wait(), 240):
-            raise RuntimeError("Revision template update failed; inspect the Azure operation")
+            raise RuntimeError("Container App update failed; inspect the Azure operation")
     except (TimeoutError, asyncio.CancelledError):
         if process.returncode is None:
             process.kill()

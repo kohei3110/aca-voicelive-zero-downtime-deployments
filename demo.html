@@ -297,18 +297,20 @@
     $("availability").textContent = value.summary_available ? "利用可能" : "利用不可";
     $("availability").className = value.summary_available ? "success" : "";
     $("tenantId").textContent = value.tenant_id;
-    $("applied").textContent = new Date(value.configuration_applied_at).toLocaleTimeString("ja-JP");
+    $("applied").textContent = value.configuration_applied_at
+      ? new Date(value.configuration_applied_at).toLocaleTimeString("ja-JP") : "未取得";
     $("interval").textContent = `${value.refresh_interval_seconds}秒 / 画面は約2秒ごとに取得`;
     $("summaryFault").textContent = value.summary_failure ? "ON" : "OFF";
     $("summaryFault").className = value.summary_failure ? "danger" : "";
     $("appFault").textContent = value.app_failure ? "ON" : "OFF";
     $("appFault").className = value.app_failure ? "danger" : "";
-    $("refreshError").textContent = value.last_refresh_error
+    $("refreshError").textContent = value.configuration_ready === false ? "設定未取得・要約 OFF"
+      : value.last_refresh_error
       ? `${value.last_refresh_error.type} / ${value.last_refresh_error.at}（キャッシュ継続）` : "なし";
     $("summaryReason").textContent = !value.entitled ? "契約がないため、公開フラグがONでも利用できません。"
       : !value.summary_implemented ? "v1ベースラインには要約機能がありません。v2へ切り替えてください。"
-      : !value.summary_flag ? "この顧客にはまだ公開されていません。通常の会話は利用できます。"
-      : "この顧客に公開されています。保存された会話をVoice Liveが要約します。";
+      : !value.summary_flag ? "要約はまだ公開されていません。通常の会話は利用できます。"
+      : "保存された会話をVoice Liveが要約します。";
     updateButtons();
   }
   async function poll() {

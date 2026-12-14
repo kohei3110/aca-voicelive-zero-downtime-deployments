@@ -1,0 +1,104 @@
+name: Release Voice Live
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '*.py'
+      - 'tests/**'
+      - demo.html
+      - Dockerfile
+      - requirements.txt
+      - .dockerignore
+      - .github/workflows/release.yml
+      - .github/workflows/deploy-environment.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: voice-stg-prod-release
+  cancel-in-progress: false
+
+jobs:
+  test:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.VOICE_AUTO_RELEASE == 'true')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+
+  publish:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: voice-publish
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      REGISTRY_NAME: ${{ vars.AZURE_REGISTRY_NAME }}
+      REGISTRY_SERVER: ${{ vars.AZURE_REGISTRY_SERVER }}
+      IMAGE_TAG: ${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+      RELEASE: rel-${{ github.run_id }}-${{ github.run_attempt }}
+    outputs:
+      image: ${{ steps.record.outputs.image }}
+      release: ${{ steps.record.outputs.release }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Login to registry
+        run: |
+          test -n "$REGISTRY_NAME" && test -n "$REGISTRY_SERVER"
+          test "$(az acr show -n "$REGISTRY_NAME" --query loginServer -o tsv)" = "$REGISTRY_SERVER"
+          az acr login -n "$REGISTRY_NAME"
+      - uses: docker/setup-buildx-action@v3
+      - name: Build and push once
+        id: build
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64
+          push: true
+          tags: ${{ env.REGISTRY_SERVER }}/voice-app:${{ env.IMAGE_TAG }}
+          build-args: RELEASE_VERSION=${{ github.sha }}
+      - name: Lock tag and record digest
+        id: record
+        env:
+          DIGEST: ${{ steps.build.outputs.digest }}
+        run: |
+          set -euo pipefail
+          [[ "$DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]]
+          az acr repository update -n "$REGISTRY_NAME" --image "voice-app:$IMAGE_TAG" \
+            --write-enabled false --delete-enabled false -o none
+          test "$(az acr repository show -n "$REGISTRY_NAME" --image "voice-app:$IMAGE_TAG" --query digest -o tsv)" = "$DIGEST"
+          IMAGE="$REGISTRY_SERVER/voice-app@$DIGEST"
+          printf 'image=%s\nrelease=%s\n' "$IMAGE" "$RELEASE" >> "$GITHUB_OUTPUT"
+          jq -n --arg image "$IMAGE" --arg release "$RELEASE" --arg tag "$IMAGE_TAG" \
+            '{image:$image, release:$release, tag:$tag}' > release-image.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-image-${{ github.run_attempt }}
+          path: release-image.json
+          if-no-files-found: error
+
+  stg:
+    needs: publish
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/deploy-environment.yml
+    with:
+      environment: stg
+      image: ${{ needs.publish.outputs.image }}
+      release: ${{ needs.publish.outputs.release }}

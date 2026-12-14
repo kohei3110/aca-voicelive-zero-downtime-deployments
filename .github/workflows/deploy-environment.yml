@@ -1,0 +1,58 @@
+name: Deploy Voice Live environment
+
+on:
+  workflow_call:
+    inputs:
+      environment:
+        type: string
+        required: true
+      image:
+        type: string
+        required: true
+      release:
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    environment: ${{ inputs.environment }}
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      RELEASE_ENVIRONMENT: ${{ inputs.environment }}
+      IMAGE: ${{ inputs.image }}
+      RELEASE: ${{ inputs.release }}
+      AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+      FRONT_APP: ${{ vars.AZURE_FRONT_APP }}
+      RELAY_APP: ${{ vars.AZURE_RELAY_APP }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Deploy and verify candidate before switching
+        env:
+          SMOKE_INTERNAL_TOKEN: ${{ secrets.SMOKE_INTERNAL_TOKEN }}
+          SMOKE_EXTERNAL_TOKEN: ${{ secrets.SMOKE_EXTERNAL_TOKEN }}
+        run: python promote_release.py
+      - name: Preserve deployment record
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ inputs.environment }}-${{ github.run_attempt }}
+          path: release-execution.json
+          if-no-files-found: warn

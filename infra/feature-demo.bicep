@@ -1,11 +1,14 @@
 param location string = resourceGroup().location
 param registryName string
+param registryResourceGroup string = resourceGroup().name
+param registrySubscriptionId string = subscription().subscriptionId
 param storageName string
 param voiceName string
 param operatorPrincipalId string
 param appConfigName string = 'voice-flags-${uniqueString(resourceGroup().id)}'
 param frontIdentityName string = 'voice-feature-front-identity'
 param relayIdentityName string = 'voice-feature-relay-identity'
+param auditWorkspaceId string = ''
 
 var tags = {
   purpose: 'appconfig-feature-demo'
@@ -13,6 +16,7 @@ var tags = {
 
 resource registry 'Microsoft.ContainerRegistry/registries@2023-07-01' existing = {
   name: registryName
+  scope: resourceGroup(registrySubscriptionId, registryResourceGroup)
 }
 
 resource storage 'Microsoft.Storage/storageAccounts@2023-05-01' existing = {
@@ -80,23 +84,25 @@ resource configuration 'Microsoft.AppConfiguration/configurationStores@2024-06-0
   }
 }
 
-resource frontPull 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
-  name: guid(registry.id, frontIdentity.id, 'acrpull')
-  scope: registry
-  properties: {
-    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '7f951dda-4ed3-4680-a7ca-43fe172d538d')
-    principalId: frontIdentity.properties.principalId
-    principalType: 'ServicePrincipal'
+module pull './feature-demo-pull.bicep' = {
+  name: 'feature-acr-pull-${uniqueString(resourceGroup().id, frontIdentity.name, relayIdentity.name)}'
+  scope: resourceGroup(registrySubscriptionId, registryResourceGroup)
+  params: {
+    registryName: registryName
+    identities: [
+      { id: frontIdentity.id, principalId: frontIdentity.properties.principalId }
+      { id: relayIdentity.id, principalId: relayIdentity.properties.principalId }
+    ]
   }
 }
 
-resource relayPull 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
-  name: guid(registry.id, relayIdentity.id, 'acrpull')
-  scope: registry
+resource audit 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = if (!empty(auditWorkspaceId)) {
+  name: 'flag-audit'
+  scope: configuration
   properties: {
-    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '7f951dda-4ed3-4680-a7ca-43fe172d538d')
-    principalId: relayIdentity.properties.principalId
-    principalType: 'ServicePrincipal'
+    workspaceId: auditWorkspaceId
+    logAnalyticsDestinationType: 'Dedicated'
+    logs: [{ category: 'Audit', enabled: true }]
   }
 }
 

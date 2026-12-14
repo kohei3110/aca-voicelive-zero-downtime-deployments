@@ -6,7 +6,6 @@ import logging
 import os
 import uuid
 from contextlib import suppress
-from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -16,6 +15,8 @@ from azure.appconfiguration.provider.aio import load
 from azure.core.exceptions import AzureError
 from azure.identity.aio import DefaultAzureCredential, ManagedIdentityCredential
 from featuremanagement import FeatureManager, TargetingContext, TargetingFilter
+
+from release_access import ReleaseFlags, identify, load_users, utc_now
 
 LOG = logging.getLogger("voice-poc.feature-demo")
 SUMMARY_FLAG = "VoiceDemo.Summary"
@@ -28,10 +29,6 @@ TENANTS = {
     "tenant-b": {"name": "B社", "entitled": True},
     "tenant-c": {"name": "C社", "entitled": False},
 }
-
-
-def utc_now():
-    return datetime.now(timezone.utc).isoformat()
 
 
 def api_error(status, code, message):
@@ -57,7 +54,24 @@ def same_origin(request):
 
 @web.middleware
 async def demo_auth(request, handler):
-    if request.path not in ("/", "/health", "/ready"):
+    managed = "release_users" in request.app
+    if managed and request.path not in ("/health", "/ready"):
+        if not same_origin(request):
+            return api_error(403, "invalid_origin", "Cross-origin demo access is not allowed")
+        if request.path != "/login":
+            authorization = request.headers.get("Authorization")
+            token = request.cookies.get(COOKIE_NAME, "") if authorization is None else (
+                authorization[7:] if authorization.startswith("Bearer ") else ""
+            )
+            user = identify(request.app["release_users"], token)
+            if user is None:
+                if request.path == "/":
+                    raise web.HTTPSeeOther("/login")
+                return api_error(401, "unauthorized", "Enter your individual demo access token")
+            if request.app["release_environment"] == "stg" and not user.internal:
+                return api_error(403, "internal_only", "Staging is restricted to internal users")
+            request["release_user"] = user
+    elif not managed and request.path not in ("/", "/health", "/ready"):
         if not same_origin(request):
             return api_error(403, "invalid_origin", "Cross-origin demo access is not allowed")
         if not authenticated(request):
@@ -85,7 +99,10 @@ def conversation_id(request):
         raise web.HTTPBadRequest(text="Expected a UUID conversation ID") from error
     if str(parsed) != session_id:
         raise web.HTTPBadRequest(text="Expected a canonical UUID conversation ID")
-    return f"{tenant_from(request)}-{session_id}"
+    if "release_user" in request:
+        # A caller cannot select another user's persisted conversation by its UUID.
+        parsed = uuid.uuid5(uuid.NAMESPACE_URL, f"voice-demo:{request['release_user'].id}:{parsed}")
+    return f"{tenant_from(request)}-{parsed}"
 
 
 class FlagCache:
@@ -159,6 +176,17 @@ async def setup_front(application):
         if os.getenv("IDENTITY_ENDPOINT")
         else DefaultAzureCredential()
     )
+    if "release_users" in application:
+        try:
+            flags = ReleaseFlags(credential)
+        except (ValueError, KeyError):
+            await credential.close()
+            raise
+        application["release_flags"] = flags
+        application["demo_credential"] = credential
+        await flags.refresh()
+        application["demo_refresh_task"] = asyncio.create_task(flags.run())
+        return
     release = os.environ["DEMO_RELEASE"]
     interval = int(os.getenv("FEATURE_REFRESH_SECONDS", "5"))
     if interval < 1:
@@ -198,11 +226,29 @@ async def cleanup_front(application):
         task.cancel()
         with suppress(asyncio.CancelledError):
             await task
-        await application["demo_flags"].configuration.close()
+        if "release_flags" in application:
+            await application["release_flags"].client.close()
+        else:
+            await application["demo_flags"].configuration.close()
         await application["demo_credential"].close()
 
 
 def feature_state(request, tenant_id):
+    if "release_user" in request:
+        flags = request.app["release_flags"]
+        tenant = TENANTS[tenant_id]
+        enabled = flags.enabled_for(request["release_user"])
+        return {
+            "tenant_id": tenant_id, "tenant_name": tenant["name"], "entitled": tenant["entitled"],
+            "release": os.getenv("CONTAINER_APP_REVISION", "local").split("--", 1)[-1],
+            "revision": os.getenv("CONTAINER_APP_REVISION", "local"),
+            "summary_implemented": True,
+            "summary_flag": enabled, "summary_available": enabled and tenant["entitled"],
+            "summary_failure": False, "app_failure": False,
+            "configuration_ready": flags.available,
+            "configuration_applied_at": flags.applied_at, "last_refresh_error": flags.last_error,
+            "refresh_interval_seconds": flags.interval, "flags": {SUMMARY_FLAG: enabled},
+        }
     try:
         return request.app["demo_flags"].state(tenant_id)
     except (ValueError, KeyError, TypeError) as error:
@@ -217,14 +263,36 @@ async def index(_request):
     return web.FileResponse(Path(__file__).with_name("demo.html"))
 
 
-async def login(request):
-    response = web.json_response({"authenticated": True})
+def set_login_cookie(request, response, token):
     local = request.host.split(":")[0] in ("localhost", "127.0.0.1")
     response.set_cookie(
-        COOKIE_NAME, os.environ["TEST_TOKEN"], httponly=True, secure=not local,
+        COOKIE_NAME, token, httponly=True, secure=not local,
         samesite="Strict", max_age=3600, path="/",
     )
     return response
+
+
+async def login(request):
+    token = (
+        request.headers.get("Authorization", "").removeprefix("Bearer ")
+        or request.cookies.get(COOKIE_NAME, "")
+    ) if "release_user" in request else os.environ["TEST_TOKEN"]
+    return set_login_cookie(request, web.json_response({"authenticated": True}), token)
+
+
+async def release_login(request):
+    if request.method == "POST":
+        token = (await request.post()).get("token", "")
+        user = identify(request.app["release_users"], token) if isinstance(token, str) else None
+        if user is None:
+            return api_error(401, "unauthorized", "Invalid demo token")
+        if request.app["release_environment"] == "stg" and not user.internal:
+            return api_error(403, "internal_only", "Staging is restricted to internal users")
+        return set_login_cookie(request, web.Response(status=303, headers={"Location": "/"}), token)
+    return web.Response(content_type="text/html", text="""<!doctype html>
+<html lang="ja"><meta charset="utf-8"><title>Voice Live</title>
+<form method="post"><label>デモトークン <input type="password" name="token" required></label>
+<button>ログイン</button></form></html>""")
 
 
 async def logout(_request):
@@ -244,6 +312,18 @@ async def probe(request):
 
 
 def configure_front(application, proxy_socket):
+    environment = os.getenv("RELEASE_ENVIRONMENT")
+    if environment is not None:
+        if environment not in ("stg", "prod"):
+            raise ValueError("RELEASE_ENVIRONMENT must be stg or prod")
+        application["release_environment"] = environment
+        users = load_users(os.environ["RELEASE_USERS"])
+        if identify(users, os.environ["TEST_TOKEN"]) is not None:
+            raise ValueError("The relay token must not be a demo user token")
+        application["release_users"] = users
+        application.router.add_get("/login", release_login)
+        application.router.add_post("/login", release_login)
+
     async def socket(request):
         session_id = conversation_id(request)
         current = feature_state(request, tenant_from(request))

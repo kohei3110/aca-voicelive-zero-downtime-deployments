@@ -1,0 +1,65 @@
+name: Promote verified Voice Live release
+
+on:
+  workflow_dispatch:
+    inputs:
+      stg_run_id:
+        description: Successful Stg release workflow run ID
+        required: true
+        type: string
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: voice-stg-prod-release
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main' && vars.VOICE_PROD_PROMOTION_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    outputs:
+      image: ${{ steps.source.outputs.image }}
+      release: ${{ steps.source.outputs.release }}
+    steps:
+      - name: Verify the tested Stg release
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.stg_run_id }}
+        run: |
+          set -euo pipefail
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          workflow_id="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/release.yml" --jq .id)"
+          run="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID")"
+          jq -e --argjson workflow "$workflow_id" '
+            .workflow_id == $workflow and .head_branch == "main" and
+            .status == "completed" and .conclusion == "success"
+          ' <<<"$run" > /dev/null
+          attempt="$(jq -er '.run_attempt | numbers' <<<"$run")"
+          gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" \
+            --name "release-stg-$attempt" --dir "$RUNNER_TEMP/stg"
+          release="$(jq -er --arg run "$RUN_ID" '.release | strings | select(test("^rel-" + $run + "-[0-9]+$"))' "$RUNNER_TEMP/stg/release-execution.json")"
+          image_attempt="${release##*-}"
+          gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" \
+            --name "release-image-$image_attempt" --dir "$RUNNER_TEMP/image"
+          image="$(jq -er '.image | strings | select(test("^[a-z0-9.-]+/voice-app@sha256:[a-f0-9]{64}$"))' "$RUNNER_TEMP/image/release-image.json")"
+          jq -e --arg release "$release" '.release == $release' "$RUNNER_TEMP/image/release-image.json" > /dev/null
+          jq -e --arg image "$image" --arg release "$release" '
+            .environment == "stg" and .status == "promoted" and
+            .image == $image and .release == $release
+          ' "$RUNNER_TEMP/stg/release-execution.json" > /dev/null
+          printf 'image=%s\nrelease=%s\n' "$image" "$release" >> "$GITHUB_OUTPUT"
+
+  prod:
+    needs: verify
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/deploy-environment.yml
+    with:
+      environment: prod
+      image: ${{ needs.verify.outputs.image }}
+      release: ${{ needs.verify.outputs.release }}
