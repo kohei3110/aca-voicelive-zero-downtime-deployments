@@ -210,6 +210,35 @@ class PromotionTests(unittest.IsolatedAsyncioTestCase):
 
 
 class ReplicaReadinessTests(unittest.IsolatedAsyncioTestCase):
+    async def test_switch_patches_only_traffic_and_preserves_existing_label(self):
+        baseline, candidate = revision("front", "bootstrap"), revision("front", "rel-123-1")
+        baseline["properties"]["replicas"] = 1
+        old, new = baseline["name"], candidate["name"]
+        app = {"id": "/app", "properties": {"configuration": {
+            "activeRevisionsMode": "Multiple",
+            "ingress": {"targetPortHttpScheme": "http", "traffic": [
+                {"revisionName": old, "label": "baseline", "weight": 100},
+            ]},
+        }}}
+        with patch.dict(os.environ, {
+            "FRONT_APP": "voice-stg-front", "AZURE_SUBSCRIPTION_ID": "sub", "RESOURCE_GROUP": "stg",
+        }):
+            target = promote_release.Target("front")
+        with (
+            patch("promote_release.az", return_value=app),
+            patch("promote_release.arm_patch") as update,
+            patch.object(target, "revision", side_effect=[baseline, candidate]),
+            patch.object(target, "has_capacity", return_value=True),
+            patch.object(target, "serving", return_value=new),
+        ):
+            await target.switch(old, new)
+        update.assert_awaited_once_with("/app", {"properties": {"configuration": {"ingress": {
+            "traffic": [
+                {"revisionName": old, "label": "baseline", "weight": 0},
+                {"revisionName": new, "weight": 100},
+            ],
+        }}}})
+
     async def test_reported_replica_count_does_not_replace_startup_and_readiness_checks(self):
         candidate = revision("front", "rel-123-1")
         candidate["properties"].update(provisioningState="Provisioned", replicas=2)

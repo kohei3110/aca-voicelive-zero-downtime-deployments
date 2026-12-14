@@ -138,7 +138,7 @@ class Target:
             if not any(route["weight"] == 100 for route in traffic):
                 traffic.append({"revisionName": new, "weight": 100})
             await arm_patch(app["id"], {"properties": {"configuration": {
-                "ingress": {**ingress, "traffic": traffic},
+                "ingress": {"traffic": traffic},
             }}})
             async with asyncio.timeout(60):
                 while True:
