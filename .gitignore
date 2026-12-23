@@ -13,4 +13,13 @@ __pycache__/
 
 # Captured conversation audio.
 *.wav
+!dotnet/tests/Zdd.E2E/assets/*.wav
 *.pcm
+
+# Local .NET build output and test results.
+**/bin/
+**/obj/
+**/TestResults/
+
+# macOS metadata.
+.DS_Store

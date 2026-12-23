@@ -67,12 +67,12 @@
     }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--cp-bg); color: var(--cp-text); font: 15px/1.65 "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif; }
-    main { max-width: 1280px; margin: auto; padding: 32px 32px 64px; }
+    main { max-width: 1320px; margin: auto; padding: 32px 32px 64px; }
     header, .row, .card-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
     .brand { display: flex; align-items: center; gap: 12px; font-weight: 650; }
     .mark { display: grid; place-items: center; background: var(--cp-accent); color: var(--cp-accent-fg); width: 36px; height: 36px; border-radius: 10px; }
     .eyebrow { color: var(--cp-accent); font-size: 12px; font-weight: 700; letter-spacing: .12em; }
-    .hero { padding: 40px 0 24px; }
+    .hero { padding: 40px 0 28px; max-width: 900px; }
     h1 { font-size: clamp(26px, 4vw, 40px); line-height: 1.35; letter-spacing: -.025em; margin: 12px 0; }
     h2 { font-size: 19px; margin: 0; }
     p { margin: 8px 0; }
@@ -84,13 +84,27 @@
     .card { background: var(--cp-surface); border: 1px solid var(--cp-border); border-radius: 16px; padding: 24px; }
     .card-head { margin-bottom: 16px; }
     .login { max-width: 620px; margin: 12px 0 32px; }
-    .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 20px 0; }
-    .stat { padding: 20px; min-height: 116px; }
-    .stat label { display: block; color: var(--cp-text-muted); font-size: 12px; }
-    .stat strong { display: block; margin-top: 8px; font-size: 21px; overflow-wrap: anywhere; }
-    .stat .revision { font-size: 13px; font-family: Consolas, "Courier New", Courier, monospace; }
-    .columns { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+    .columns { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 20px; align-items: start; margin-top: 20px; }
     .stack { display: grid; gap: 20px; }
+    .section-label { color: var(--cp-accent); font-size: 12px; font-weight: 700; letter-spacing: .06em; }
+    .card-intro { margin: 4px 0 16px; }
+    .flow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
+    .flow-item, .decision-item { min-width: 0; padding: 16px; border: 1px solid var(--cp-border); border-radius: 10px; background: var(--cp-bg-elevated); }
+    .flow-item span, .decision-item span { display: block; color: var(--cp-text-muted); font-size: 12px; }
+    .flow-item strong, .decision-item strong { display: block; margin: 4px 0; overflow-wrap: anywhere; }
+    .flow-item code { display: block; color: var(--cp-text-muted); }
+    .observation { border-left: 3px solid var(--cp-accent); padding: 8px 0 8px 14px; margin: 16px 0; }
+    .observation p { margin: 2px 0; }
+    .guide { margin: 16px 0; padding-left: 22px; }
+    .guide li { padding: 4px 0; }
+    .decision { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 16px 0; }
+    .decision-item { padding: 12px; }
+    .decision-result { padding: 12px 16px; border-radius: 10px; background: var(--cp-accent-soft); }
+    .decision-result strong { display: block; font-size: 18px; }
+    .details { border-top: 1px solid var(--cp-border); margin-top: 20px; padding-top: 16px; }
+    summary { cursor: pointer; font-weight: 600; }
+    .operator-command { display: block; padding: 10px 12px; margin: 8px 0; background: var(--cp-surface-soft); border-radius: 10px; }
+    .tenant-picker { margin: 12px 0 0; }
     .tenants { display: flex; gap: 8px; flex-wrap: wrap; }
     button, input { font: inherit; border-radius: 10px; }
     button { cursor: pointer; border: 1px solid var(--cp-border); background: var(--cp-surface); color: var(--cp-text); padding: 8px 16px; }
@@ -117,13 +131,19 @@
     .events { list-style: none; padding: 0; margin: 12px 0 0; max-height: 180px; overflow-y: auto; font-size: 12px; }
     .events li { padding: 6px 0; border-top: 1px solid var(--cp-border); }
     .events time { color: var(--cp-text-muted); margin-right: 12px; }
-    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 20px; }
-    .step { padding: 16px; border: 1px solid var(--cp-border); border-radius: 10px; font-size: 13px; }
-    .step b { display: block; margin-bottom: 4px; }
     footer { color: var(--cp-text-muted); font-size: 12px; margin-top: 24px; }
     [hidden] { display: none !important; }
-    @media (max-width: 900px) { .stats { grid-template-columns: repeat(2, 1fr); } .columns { grid-template-columns: 1fr; } .steps { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 540px) { main { padding: 20px 16px 40px; } .card { padding: 16px; } .row { flex-wrap: wrap; } .hero { padding-top: 24px; } .steps { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) {
+      .columns { display: flex; flex-direction: column; align-items: stretch; }
+      .stack { display: contents; }
+      .conversation-card { order: 1; }
+      .release-card { order: 2; }
+      .configuration-card { order: 3; }
+      .summary-card { order: 4; }
+      .event-card { order: 5; }
+      .admin-card { order: 6; }
+    }
+    @media (max-width: 540px) { main { padding: 20px 16px 40px; } .card { padding: 16px; } .row { flex-wrap: wrap; } .hero { padding-top: 24px; } .flow, .decision { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -134,8 +154,8 @@
   </header>
   <section class="hero">
     <span class="eyebrow">CONTAINER APPS + APP CONFIGURATION</span>
-    <h1>公開は、デプロイと別に。</h1>
-    <p class="muted">会話後の要約を一部のお客様へ。機能だけを止める切り戻しと、コードを戻す切り戻しを体験します。</p>
+    <h1>会話を続けながら、<br>新しい機能を届ける。</h1>
+    <p class="muted">リリース中の会話と新しい接続を見比べ、App Configurationで要約機能の公開対象を変えるデモです。</p>
   </section>
   <section id="loginCard" class="card login">
     <h2>デモに接続</h2>
@@ -147,32 +167,25 @@
     <p id="loginError" class="danger" role="alert"></p>
   </section>
   <div id="workspace" hidden>
-    <div class="row">
-      <div class="tenants" aria-label="合成テナントの選択">
-        <button data-tenant="tenant-a" aria-pressed="true">A社 · 契約あり</button>
-        <button data-tenant="tenant-b" aria-pressed="false">B社 · 契約あり</button>
-        <button data-tenant="tenant-c" aria-pressed="false">C社 · 契約なし</button>
-      </div>
-      <button id="logout">ログアウト</button>
-    </div>
-    <section class="stats" aria-label="現在の判定">
-      <div class="card stat"><label>今回のHTTPリクエスト</label><strong id="release">—</strong><span id="revision" class="revision muted">—</span></div>
-      <div class="card stat"><label>契約による利用権限</label><strong id="entitlement">—</strong><small>既存の契約管理を想定</small></div>
-      <div class="card stat"><label>App Configuration</label><strong id="flag">—</strong><small>この顧客への公開判定</small></div>
-      <div class="card stat"><label>要約機能の利用可否</label><strong id="availability">—</strong><small>実装済み AND 契約 AND 公開</small></div>
-    </section>
-    <p id="statusError" class="danger" role="alert"></p>
+    <div class="row"><p class="muted">合成データ専用のデモ環境</p><button id="logout">ログアウト</button></div>
     <div class="columns">
       <div class="stack">
-        <section class="card">
-          <div class="card-head"><h2>01 / 通常の会話</h2><span id="connection" class="badge">未接続</span></div>
-          <p class="muted">実際のAzure Voice Liveと会話します。個人情報を含まない架空の相談だけを使用してください。</p>
+        <section class="card conversation-card">
+          <span class="section-label">会話を始める</span>
+          <div class="card-head"><h2>リリース中も話してみる</h2><span id="connection" class="badge" role="status">未接続</span></div>
+          <p class="card-intro muted">マイクで話すか、テキストを入力してください。会話を開いたまま配信を切り替え、引き続き応答が返るか確認します。</p>
+          <p class="muted">顧客を選択 <small>（会話中は変更できません）</small></p>
+          <div class="tenants tenant-picker" aria-label="合成テナントの選択">
+            <button data-tenant="tenant-a" aria-pressed="true">A社 · 契約あり</button>
+            <button data-tenant="tenant-b" aria-pressed="false">B社 · 契約あり</button>
+            <button data-tenant="tenant-c" aria-pressed="false">C社 · 契約なし</button>
+          </div>
+          <p><small>個人情報を含まない架空の相談だけを使用してください。</small></p>
           <div class="actions">
             <button id="connect" class="primary">会話を開始</button>
             <button id="disconnect" disabled>会話を終了</button>
             <button id="newConversation">新しい会話</button>
           </div>
-          <p><small>会話の接続先：<code id="socketRevision">—</code></small></p>
           <div id="messages" class="messages" role="log" aria-live="polite">
             <p class="muted">例：「デモ用の予約を金曜日から土曜日に変更したいです。」</p>
           </div>
@@ -181,12 +194,15 @@
             <button id="send" class="primary" disabled>送信</button>
           </form>
           <div class="actions" style="margin-top:12px">
-            <button id="record" disabled>マイクで話す（最大10秒）</button>
+            <button id="record" disabled>マイクを有効にする</button>
+            <span id="voiceStatus" class="muted" role="status" aria-live="polite">マイク停止中</span>
           </div>
-          <small>音声入力への音声応答は自動再生します。接続・会話には実際の利用料金が発生します。</small>
+          <small>会話開始後はマイクを使用し、発話後の無音で自動送信します（1回最大10秒）。応答待ち・再生中は音声入力を一時停止します。接続・会話には実際の利用料金が発生します。</small>
         </section>
-        <section class="card">
-          <div class="card-head"><h2>02 / 会話後の要約</h2><span class="badge">v2 の新機能</span></div>
+        <section class="card summary-card">
+          <span class="section-label">公開した機能を試す</span>
+          <div class="card-head"><h2>会話後の要約</h2><span class="badge">v2 の新機能</span></div>
+          <p class="muted">会話を終了してから、選択した顧客が要約を使えるか試します。</p>
           <p id="summaryReason" class="muted">公開状態を取得しています。</p>
           <div id="summary" class="summary muted" aria-live="polite">会話を終了してから要約を生成します。</div>
           <button id="summarize" class="primary" disabled>要約を生成</button>
@@ -200,9 +216,45 @@
         </section>
       </div>
       <div class="stack">
-        <section class="card">
-          <div class="card-head"><h2>設定の反映を観測</h2><span class="badge">SDKキャッシュ</span></div>
-          <p class="muted">Portalまたは管理CLIでフラグを変更します。アプリの再デプロイは不要です。</p>
+        <section class="card release-card">
+          <span class="section-label">リリースを観察</span>
+          <div class="card-head"><h2>会話を切らずに、新版へ</h2><span class="badge">Azure Container Apps</span></div>
+          <p class="muted">新しい接続の配信先を切り替えても、すでに開いた会話は元のリビジョンに残ります。</p>
+          <div class="flow" aria-label="接続先の比較">
+            <div class="flow-item"><span>いま開いている会話</span><strong id="conversationRoute">未接続</strong><code id="socketRevision">—</code></div>
+            <div class="flow-item"><span>直近の状態取得を処理したリビジョン</span><strong id="release">取得中</strong><code id="revision">—</code></div>
+          </div>
+          <div class="observation" role="status" aria-live="polite">
+            <strong id="routeObservation">会話を開始して、接続先を確認しましょう。</strong>
+            <p class="muted" id="routeDetail">新しいリリースへの配信切り替えは管理者がPortalまたはCLIで行います。</p>
+          </div>
+          <ol class="guide">
+            <li>会話を開始し、応答を確認する。</li>
+            <li>会話を開いたまま、管理者が新版へ配信を切り替える。</li>
+            <li>もう一度話し、応答と上の接続先を確認する。</li>
+          </ol>
+          <div class="actions"><button id="probe">新規要求の疎通を確認</button></div>
+          <p id="probeResult" class="muted" role="status">新しいHTTP要求の結果をここに表示します。</p>
+          <div class="notice">状態取得は直近の1要求です。配信割合や全リビジョンの状態ではありません。会話中の切断・応答途切れが起きないことを保証するものではありません。</div>
+        </section>
+        <section class="card configuration-card">
+          <span class="section-label">もうひとつのスイッチ</span>
+          <div class="card-head"><h2>誰に要約を公開する？</h2><span class="badge">App Configuration</span></div>
+          <p class="muted">コードを配信した後でも、機能フラグで顧客ごとの公開を変更できます。問題があれば要約だけを非公開にでき、コードの切り戻しとは別に操作できます。</p>
+          <p id="statusError" class="danger" role="alert"></p>
+          <div class="decision" aria-label="要約の利用条件">
+            <div class="decision-item"><span>コードに実装</span><strong id="implemented">確認中</strong><small>v2 で提供</small></div>
+            <div class="decision-item"><span>顧客の契約</span><strong id="entitlement">確認中</strong><small>選択中の顧客</small></div>
+            <div class="decision-item"><span>公開フラグ</span><strong id="flag">確認中</strong><small>この顧客への判定</small></div>
+          </div>
+          <div class="decision-result"><span>この顧客の要約</span><strong id="availability">確認中</strong><small>3つすべての条件を満たすと利用可能</small></div>
+          <p class="muted">この判定は直近の状態取得を処理したリビジョンのものです。次の要求の配信先によって結果が異なる場合があります。</p>
+          <p class="muted">管理者がPortalまたは管理CLIでフラグを変える前に、下のボタンで観測を開始できます。</p>
+          <div class="actions"><button id="measure">フラグ変更の観測を開始</button></div>
+          <p id="measurement" class="muted" role="status">計測開始から、この画面がON/OFFの変化を観測するまでを表示します。</p>
+          <div class="notice">計測には管理者の操作時間と画面の取得間隔を含みます。設定はSDKキャッシュを介して反映され、全インスタンスへの同時反映は保証されません。</div>
+          <details class="details">
+          <summary>設定・障害注入の詳細</summary>
           <dl>
             <dt>顧客ID</dt><dd id="tenantId">tenant-a</dd>
             <dt>構成を最後に適用した時刻</dt><dd id="applied">—</dd>
@@ -211,36 +263,29 @@
             <dt>v2全体の障害注入</dt><dd id="appFault">—</dd>
             <dt>最後の更新エラー</dt><dd id="refreshError">なし</dd>
           </dl>
-          <div class="actions" style="margin-top:20px">
-            <button id="measure">フラグ変更の観測を開始</button>
-            <button id="probe">新規要求の疎通確認</button>
-          </div>
-          <p id="measurement" class="muted">計測開始から画面がON/OFFの変化を観測するまでを表示します。</p>
-          <div class="notice">この値には管理者の操作時間と画面のポーリング間隔も含みます。Azure全インスタンスへの同時反映を保証する値ではありません。</div>
+          </details>
         </section>
-        <section class="card">
-          <h2>イベント</h2>
+        <section class="card event-card">
+          <details>
+          <summary>イベント履歴</summary>
           <ul id="events" class="events" aria-live="polite"></ul>
+          </details>
         </section>
-        <section class="card">
-          <h2>役割を分ける</h2>
-          <dl>
-            <dt>ACAリビジョン</dt><dd>コードの配信先</dd>
-            <dt>App Configuration</dt><dd>機能の公開対象</dd>
-            <dt>既存の契約管理</dt><dd>オプションの利用権限</dd>
-            <dt>環境変数</dt><dd>接続先などの起動設定</dd>
-            <dt>Managed Identity</dt><dd>Azureへのパスワードレス接続</dd>
-            <dt>Key Vault</dt><dd>必要な場合の秘密情報管理</dd>
-          </dl>
+        <section class="card admin-card">
+          <details>
+          <summary>管理者向け：デモの操作例</summary>
+          <p class="muted">管理設定を用意した端末で実行します。この画面からAzureの設定は変更しません。</p>
+          <p>新規接続を段階的に新版へ配信：</p>
+          <code class="operator-command">python3 demo_control.py --settings "$SETTINGS" traffic 10<br>python3 demo_control.py --settings "$SETTINGS" traffic 50<br>python3 demo_control.py --settings "$SETTINGS" traffic 100</code>
+          <p>要約をA社だけに公開、または契約顧客へ拡大：</p>
+          <code class="operator-command">python3 demo_control.py --settings "$SETTINGS" audience pilot<br>python3 demo_control.py --settings "$SETTINGS" audience all</code>
+          <p>要約だけを停止、またはコードをv1へ戻す：</p>
+          <code class="operator-command">python3 demo_control.py --settings "$SETTINGS" audience off<br>python3 demo_control.py --settings "$SETTINGS" traffic 0</code>
+          <small>管理コマンドは実際のAzure設定を変更します。設定方法と復旧手順は <a href="https://github.com/kohei3110/aca-voicelive-zero-downtime-deployments/blob/main/feature-demo.md">デモ手順</a>を参照してください。</small>
+          </details>
         </section>
       </div>
     </div>
-    <section class="steps" aria-label="デモの流れ">
-      <div class="step"><b>1. コードを配信</b>フラグOFFでv1→v2。10%→50%→100%へ。</div>
-      <div class="step"><b>2. 機能を公開</b>A社だけON→契約顧客へ公開。C社は利用不可。</div>
-      <div class="step"><b>3. 機能だけ戻す</b>要約に不具合→フラグOFF。通常会話は継続。</div>
-      <div class="step"><b>4. コードを戻す</b>v2自体に不具合→v1へ配信を戻す。</div>
-    </section>
   </div>
   <footer>専用検証環境です。顧客選択はデモ用であり、本番のテナント認証・認可ではありません。トラフィック変更で既存WebSocketの接続先は変わりません。</footer>
 </main>
@@ -248,6 +293,9 @@
   const $ = id => document.getElementById(id);
   let tenant = "tenant-a", current = null, socket = null, busy = false, summaryBusy = false, reviewBusy = false;
   let loggedIn = false, pollTimer = null, measurement = null, recorder = null, playback = null;
+  let socketRevision = null;
+  let relayReady = false, microphoneStarting = false, microphoneRequest = 0, playbackSource = null;
+  const vad = {start: 0.02, stop: 0.012, onsetMs: 120, silenceMs: 600, prefixMs: 300, maxMs: 10000};
   const sessions = new Map(), transcripts = new Map();
   const sessionId = () => {
     if (!sessions.has(tenant)) sessions.set(tenant, crypto.randomUUID());
@@ -266,6 +314,9 @@
     const body = await response.json();
     if (!response.ok) {
       if (response.status === 401) {
+        socket?.close();
+        stopPlayback();
+        await stopRecording();
         loggedIn = false;
         $("workspace").hidden = true;
         $("loginCard").hidden = false;
@@ -277,16 +328,61 @@
     return body;
   }
   function updateButtons() {
-    const connected = socket?.readyState === WebSocket.OPEN;
+    const connected = socket?.readyState === WebSocket.OPEN && relayReady;
     $("connect").disabled = !!socket;
     $("disconnect").disabled = !socket;
     $("newConversation").disabled = !!socket;
     $("message").disabled = !connected || busy;
     $("send").disabled = !connected || busy;
-    $("record").disabled = !connected || (busy && !recorder);
+    $("record").disabled = !connected || microphoneStarting;
+    $("record").textContent = microphoneStarting ? "マイクを準備中…"
+      : recorder ? "マイクをミュート" : "マイクを有効にする";
+    $("record").setAttribute("aria-pressed", String(!!recorder));
+    $("voiceStatus").textContent = microphoneStarting ? "マイクの許可を確認しています"
+      : !recorder ? "マイク停止中"
+      : playbackSource ? "応答を再生中"
+      : busy ? "応答待ち（音声入力を一時停止）"
+      : recorder.speaking ? "発話中 — 無音になると送信"
+      : "待機中 — そのまま話してください";
     $("summarize").disabled = !current?.summary_available || !!socket || !transcripts.get(tenant)?.length || summaryBusy;
     $("reviewButton").disabled = !current?.review_available || !!socket || !transcripts.get(tenant)?.length || reviewBusy;
+    $("measure").disabled = !current;
     document.querySelectorAll("[data-tenant]").forEach(button => button.disabled = !!socket || summaryBusy || reviewBusy);
+    renderRoutes();
+  }
+  function renderRoutes() {
+    const connected = socket?.readyState === WebSocket.OPEN && relayReady;
+    $("conversationRoute").textContent = connected ? "接続中" : socket ? "接続中…" : "未接続";
+    $("socketRevision").textContent = connected && socketRevision ? socketRevision : "—";
+    $("release").textContent = current ? `コード ${current.release}` : "取得できていません";
+    $("revision").textContent = current?.revision || "—";
+    if (!connected) {
+      $("routeObservation").textContent = socket ? "会話の接続を準備しています。" : "会話を開始して、接続先を確認しましょう。";
+      $("routeDetail").textContent = "新しいリリースへの配信切り替えは管理者がPortalまたはCLIで行います。";
+    } else if (!socketRevision || !current?.revision) {
+      $("routeObservation").textContent = "会話は接続中ですが、接続先を比較できません。";
+      $("routeDetail").textContent = "状態取得または接続先の情報を確認してください。";
+    } else if (socketRevision === current.revision) {
+      $("routeObservation").textContent = "直近の状態取得と会話は同じリビジョンです。";
+      $("routeDetail").textContent = "切り替え後も会話を続け、応答が返るか確認してください。";
+    } else {
+      $("routeObservation").textContent = "会話を開いたまま、別のリビジョンから状態を取得しました。";
+      $("routeDetail").textContent = "会話の接続先は変わりません。もう一度話し、応答が返るか確認してください。";
+    }
+  }
+  function clearState() {
+    current = null;
+    $("reviewCard").hidden = true;
+    for (const id of ["implemented", "entitlement", "flag", "availability"]) {
+      $(id).textContent = "取得できていません";
+      $(id).className = "";
+    }
+    for (const id of ["applied", "interval", "summaryFault", "appFault", "refreshError"]) {
+      $(id).textContent = "—";
+      $(id).className = "";
+    }
+    $("summaryReason").textContent = "公開状態を取得できていません。";
+    updateButtons();
   }
   function renderState(value) {
     if (measurement && value.summary_flag !== measurement.initial) {
@@ -300,10 +396,9 @@
     $("reviewStatus").textContent = !value.review_configuration_ready ? "設定未取得：機能 OFF"
       : value.review_flag ? "公開フラグ：ON" : "公開フラグ：OFF";
     if (!value.review_available) $("reviewResult").textContent = "現在、この機能は利用できません。";
-    $("release").textContent = value.release;
-    $("revision").textContent = value.revision;
+    $("implemented").textContent = value.summary_implemented ? "実装あり" : "実装なし";
     $("entitlement").textContent = value.entitled ? "契約あり" : "契約なし";
-    $("flag").textContent = value.summary_flag ? "ON" : "OFF";
+    $("flag").textContent = value.summary_flag ? "公開 ON" : "公開 OFF";
     $("flag").className = value.summary_flag ? "accent" : "";
     $("availability").textContent = value.summary_available ? "利用可能" : "利用不可";
     $("availability").className = value.summary_available ? "success" : "";
@@ -335,10 +430,10 @@
         $("statusError").textContent = "";
       }
     } catch (error) {
-      current = null;
-      $("reviewCard").hidden = true;
-      updateButtons();
-      $("statusError").textContent = `設定の取得に失敗しました：${error.message}`;
+      if (tenant === requestedTenant) {
+        clearState();
+        $("statusError").textContent = `設定の取得に失敗しました：${error.message}`;
+      }
     }
     if (loggedIn) pollTimer = setTimeout(poll, 2000);
   }
@@ -364,13 +459,30 @@
     for (let i = 0; i < raw.length; i++) view.setUint8(i, raw.charCodeAt(i));
     for (let i = 0; i < samples.length; i++) samples[i] = view.getInt16(i * 2, true);
     playback ||= new AudioContext();
+    const connection = socket;
     await playback.resume();
+    if (socket !== connection || connection?.readyState !== WebSocket.OPEN) return;
     const buffer = playback.createBuffer(1, samples.length, sampleRate);
     buffer.getChannelData(0).set(Float32Array.from(samples, value => value / 32768));
     const source = playback.createBufferSource();
     source.buffer = buffer;
     source.connect(playback.destination);
-    source.start();
+    playbackSource = source;
+    updateButtons();
+    await new Promise(resolve => {
+      source.onended = () => {
+        source.disconnect();
+        if (playbackSource === source) playbackSource = null;
+        resolve();
+      };
+      source.start();
+    });
+  }
+  function stopPlayback() {
+    if (playbackSource) {
+      playbackSource.stop();
+      playbackSource = null;
+    }
   }
   $("loginForm").onsubmit = async ev => {
     ev.preventDefault();
@@ -387,7 +499,8 @@
   };
   $("logout").onclick = async () => {
     try {
-      await stopRecording(false);
+      await stopRecording();
+      stopPlayback();
       socket?.close();
       await api("/api/demo/logout", {method: "POST"});
       loggedIn = false;
@@ -398,8 +511,12 @@
   };
   document.querySelectorAll("[data-tenant]").forEach(button => button.onclick = async () => {
     tenant = button.dataset.tenant;
-    current = null;
+    $("tenantId").textContent = tenant;
+    clearState();
     measurement = null;
+    $("measurement").textContent = "顧客を変更しました。フラグ変更を観測する場合は、もう一度開始してください。";
+    $("probeResult").textContent = "新しいHTTP要求の結果をここに表示します。";
+    $("probeResult").className = "muted";
     document.querySelectorAll("[data-tenant]").forEach(item => item.setAttribute("aria-pressed", String(item === button)));
     $("summary").textContent = "会話を終了してから要約を生成します。";
     $("summarySource").textContent = "";
@@ -413,44 +530,68 @@
       playback ||= new AudioContext();
       await playback.resume();
       const scheme = location.protocol === "https:" ? "wss:" : "ws:";
-      socket = new WebSocket(`${scheme}//${location.host}/api/demo/ws/${tenant}/${sessionId()}`);
+      const connection = new WebSocket(`${scheme}//${location.host}/api/demo/ws/${tenant}/${sessionId()}`);
+      socket = connection;
+      relayReady = false;
+      socketRevision = null;
       $("connection").textContent = "接続中";
       updateButtons();
       socket.onmessage = async ev => {
+        if (socket !== connection) return;
         try {
           const value = JSON.parse(ev.data);
           if (value.type === "front.ready") {
-            $("socketRevision").textContent = value.revision;
+            socketRevision = value.revision;
             event(`会話の接続先：${value.revision}`);
+            updateButtons();
           } else if (value.type === "relay.ready") {
+            relayReady = true;
             $("connection").textContent = "会話中";
             event(`Voice Live接続完了 / 復元 ${value.restored || 0} 件`);
             updateButtons();
+            await startRecording(connection);
           } else if (value.type === "response" || value.type === "audio_response") {
             if (value.input_transcript) addMessage("user", value.input_transcript);
             addMessage("assistant", value.text);
-            busy = false;
+            busy = true;
             updateButtons();
             if (value.audio) await playAudio(value.audio, value.sample_rate);
+            if (socket !== connection) return;
+            busy = false;
+            updateButtons();
           } else if (value.type === "error") {
             busy = false;
             updateButtons();
             event(value.message, true);
           }
-        } catch (error) { busy = false; updateButtons(); event(error.message, true); }
+        } catch (error) {
+          if (socket !== connection) return;
+          stopPlayback();
+          busy = false;
+          updateButtons();
+          event(error.message, true);
+        }
       };
       socket.onerror = () => event("会話接続に失敗しました。疎通確認・リビジョン・認証を確認してください。", true);
-      socket.onclose = async () => {
-        await stopRecording(false);
+      socket.onclose = () => {
+        if (socket !== connection) return;
         socket = null;
+        relayReady = false;
+        socketRevision = null;
         busy = false;
+        stopPlayback();
+        stopRecording().catch(error => event(error.message, true));
         $("connection").textContent = "切断済み";
         updateButtons();
         event("会話接続を終了しました");
       };
     } catch (error) { socket = null; updateButtons(); event(error.message, true); }
   };
-  $("disconnect").onclick = async () => { await stopRecording(false); socket?.close(); };
+  $("disconnect").onclick = async () => {
+    socket?.close();
+    stopPlayback();
+    await stopRecording();
+  };
   $("newConversation").onclick = () => {
     sessions.delete(tenant);
     transcripts.delete(tenant);
@@ -464,6 +605,7 @@
     ev.preventDefault();
     const text = $("message").value.trim();
     if (!text || socket?.readyState !== WebSocket.OPEN || busy) return;
+    if (recorder) resetVad(recorder);
     socket.send(JSON.stringify({type: "say", text}));
     addMessage("user", text);
     $("message").value = "";
@@ -505,60 +647,147 @@
     $("measurement").textContent = "計測中：この顧客への公開フラグをPortalまたは管理CLIで変更してください。";
   };
   $("probe").onclick = async () => {
+    const requestedTenant = tenant;
+    $("probe").disabled = true;
+    $("probeResult").textContent = "新規要求を確認しています…";
+    $("probeResult").className = "muted";
     try {
-      const result = await api(`/api/demo/probe/${tenant}`);
+      const result = await api(`/api/demo/probe/${requestedTenant}`);
+      if (tenant !== requestedTenant) return;
+      $("probeResult").textContent = `成功 HTTP 200 / ${result.revision}（${result.release}）`;
+      $("probeResult").className = "success";
       event(`疎通成功 HTTP 200 / ${result.revision}`);
-    } catch (error) { event(`疎通失敗 HTTP ${error.status || "network"} / ${error.message}`, true); }
+    } catch (error) {
+      if (tenant !== requestedTenant) return;
+      $("probeResult").textContent = `失敗 HTTP ${error.status || "network"} / ${error.message}`;
+      $("probeResult").className = "danger";
+      event(`疎通失敗 HTTP ${error.status || "network"} / ${error.message}`, true);
+    } finally { $("probe").disabled = false; }
   };
-  async function stopRecording(send) {
+  function resetVad(recording) {
+    recording.chunks = [];
+    recording.prefix = [];
+    recording.prefixSamples = 0;
+    recording.speechSamples = 0;
+    recording.silenceSamples = 0;
+    recording.totalSamples = 0;
+    recording.speaking = false;
+  }
+  function sendRecording(recording) {
+    const chunks = recording.chunks, size = recording.totalSamples;
+    resetVad(recording);
+    if (!size || socket !== recording.connection || socket?.readyState !== WebSocket.OPEN || busy) return;
+    const input = new Float32Array(size);
+    let offset = 0;
+    for (const chunk of chunks) { input.set(chunk, offset); offset += chunk.length; }
+    const count = Math.min(24000 * vad.maxMs / 1000, Math.floor(size * 24000 / recording.rate));
+    const bytes = new Uint8Array(count * 2), view = new DataView(bytes.buffer);
+    for (let i = 0; i < count; i++) {
+      const value = Math.max(-1, Math.min(1, input[Math.floor(i * recording.rate / 24000)]));
+      view.setInt16(i * 2, Math.round(value * (value < 0 ? 32768 : 32767)), true);
+    }
+    let binary = "";
+    for (let i = 0; i < bytes.length; i += 8192) binary += String.fromCharCode(...bytes.subarray(i, i + 8192));
+    socket.send(JSON.stringify({type: "audio", audio: btoa(binary)}));
+    busy = true;
+    updateButtons();
+    event("VADで発話の区切りを検出し、音声を自動送信しました");
+  }
+  function processMicrophone(recording, samples) {
+    if (recorder !== recording || busy || !relayReady) return;
+    let power = 0;
+    for (const sample of samples) power += sample * sample;
+    const rms = Math.sqrt(power / samples.length), chunk = new Float32Array(samples);
+    if (!recording.speaking) {
+      recording.prefix.push(chunk);
+      recording.prefixSamples += chunk.length;
+      while (recording.prefixSamples - recording.prefix[0].length >= recording.rate * vad.prefixMs / 1000) {
+        recording.prefixSamples -= recording.prefix.shift().length;
+      }
+      recording.speechSamples = rms >= vad.start ? recording.speechSamples + chunk.length : 0;
+      if (recording.speechSamples < recording.rate * vad.onsetMs / 1000) return;
+      recording.speaking = true;
+      recording.chunks = recording.prefix;
+      recording.totalSamples = recording.prefixSamples;
+      recording.prefix = [];
+      recording.prefixSamples = 0;
+      updateButtons();
+    } else {
+      recording.chunks.push(chunk);
+      recording.totalSamples += chunk.length;
+    }
+    recording.silenceSamples = rms >= vad.stop ? 0 : recording.silenceSamples + chunk.length;
+    if (recording.silenceSamples >= recording.rate * vad.silenceMs / 1000
+        || recording.totalSamples >= recording.rate * vad.maxMs / 1000) sendRecording(recording);
+  }
+  async function stopRecording() {
+    microphoneRequest++;
+    microphoneStarting = false;
     if (!recorder) return;
     const recording = recorder;
     recorder = null;
-    clearTimeout(recording.timer);
+    recording.node.onaudioprocess = null;
     recording.node.disconnect();
     recording.source.disconnect();
+    recording.silent.disconnect();
     recording.stream.getTracks().forEach(track => track.stop());
-    await recording.context.close();
-    $("record").textContent = "マイクで話す（最大10秒）";
-    busy = false;
-    if (send && socket?.readyState === WebSocket.OPEN && recording.chunks.length) {
-      const size = recording.chunks.reduce((total, chunk) => total + chunk.length, 0);
-      const input = new Float32Array(size);
-      let offset = 0;
-      for (const chunk of recording.chunks) { input.set(chunk, offset); offset += chunk.length; }
-      const count = Math.floor(size * 24000 / recording.rate);
-      const bytes = new Uint8Array(count * 2), view = new DataView(bytes.buffer);
-      for (let i = 0; i < count; i++) {
-        const value = Math.max(-1, Math.min(1, input[Math.floor(i * recording.rate / 24000)]));
-        view.setInt16(i * 2, Math.round(value * (value < 0 ? 32768 : 32767)), true);
-      }
-      let binary = "";
-      for (let i = 0; i < bytes.length; i += 8192) binary += String.fromCharCode(...bytes.subarray(i, i + 8192));
-      socket.send(JSON.stringify({type: "audio", audio: btoa(binary)}));
-      busy = true;
-      event("PCM16 / 24kHz の音声を送信しました");
-    }
+    resetVad(recording);
     updateButtons();
+    await recording.context.close();
   }
-  $("record").onclick = async () => {
-    if (recorder) { await stopRecording(true); return; }
+  async function startRecording(connection) {
+    if (recorder || microphoneStarting || socket !== connection || !relayReady) return;
+    const request = ++microphoneRequest;
+    let stream = null, context = null;
+    microphoneStarting = true;
+    updateButtons();
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({audio: true});
-      const context = new AudioContext({sampleRate: 24000});
-      const source = context.createMediaStreamSource(stream), node = context.createScriptProcessor(4096, 1, 1);
+      stream = await navigator.mediaDevices.getUserMedia({
+        audio: {channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true},
+      });
+      if (request !== microphoneRequest || socket !== connection || connection.readyState !== WebSocket.OPEN) return;
+      context = new AudioContext({sampleRate: 24000});
+      await context.resume();
+      if (request !== microphoneRequest || socket !== connection || connection.readyState !== WebSocket.OPEN) return;
+      const source = context.createMediaStreamSource(stream), node = context.createScriptProcessor(1024, 1, 1);
       const silent = context.createGain();
       silent.gain.value = 0;
-      recorder = {stream, context, source, node, rate: context.sampleRate, chunks: []};
-      node.onaudioprocess = ev => { if (recorder) recorder.chunks.push(new Float32Array(ev.inputBuffer.getChannelData(0))); };
+      const recording = {stream, context, source, node, silent, connection, rate: context.sampleRate};
+      resetVad(recording);
+      recorder = recording;
+      node.onaudioprocess = ev => {
+        try { processMicrophone(recording, ev.inputBuffer.getChannelData(0)); }
+        catch (error) {
+          stopRecording().catch(cleanupError => event(cleanupError.message, true));
+          event(`音声を送信できません：${error.message}`, true);
+        }
+      };
       source.connect(node);
       node.connect(silent);
       silent.connect(context.destination);
-      busy = true;
-      recorder.timer = setTimeout(() => stopRecording(true), 10000);
-      $("record").textContent = "録音を止めて送信";
+      stream.getTracks().forEach(track => track.onended = () => {
+        if (recorder !== recording) return;
+        stopRecording().catch(error => event(error.message, true));
+        event("マイク入力が終了しました。再開するにはマイクを有効にしてください。", true);
+      });
+      event("マイクを開始しました。発話後の無音で自動送信します");
+    } catch (error) {
+      if (request === microphoneRequest) {
+        if (recorder?.stream === stream) await stopRecording();
+        event(`マイクを開始できません：${error.message}（テキスト入力は利用できます）`, true);
+      }
+    } finally {
+      if (stream && recorder?.stream !== stream) stream.getTracks().forEach(track => track.stop());
+      if (context && recorder?.context !== context && context.state !== "closed") await context.close();
+      if (request === microphoneRequest) microphoneStarting = false;
       updateButtons();
-      event("録音を開始しました");
-    } catch (error) { event(`マイクを開始できません：${error.message}`, true); }
+    }
+  }
+  $("record").onclick = async () => {
+    try {
+      if (recorder) await stopRecording();
+      else await startRecording(socket);
+    } catch (error) { event(`マイクを停止できません：${error.message}`, true); }
   };
   (async () => {
     try {

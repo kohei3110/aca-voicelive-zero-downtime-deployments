@@ -18,6 +18,8 @@ Azure Container Apps（ACA）上の Voice Live 音声アプリで、会話中の
 
 - [会話要約を段階的に公開する](feature-demo.md) — App Configuration で誰に要約を公開するか、問題が起きたら何を戻すか。Azure で試すときは、元の音声アプリとは別の BFF と relay を使い、Voice Live と専用の Blob コンテナに接続します。
 - [無停止デプロイに向けたアプリケーション実装の注意点](application-zero-downtime.md) — 旧版を止めるタイミング、切断後の再接続と履歴の復元など、アプリ側で考えておくこと。
+- [FE / BFF / BE 構成での Voice Live 無停止リリース設計](docs/voicelive-zero-downtime-design.md) — .NET の 3 層構成を対象に、Voice Live への接続方式（WebSocket 中継、WebRTC + sideband）と既存セッションの保護方式を比較した設計案。
+- [C# サンプルの実装・Azure デプロイ・リリース手順](dotnet/README.md) — P1 / P2 / P3a / P3b / P4 の実装、テスト、初回デプロイとリリースコントローラーの使い方。
 - [Stg → Prod のリリース運用](docs/cicd.md) — 同一 digest の昇格、認証付きスモークテスト、機能公開とコードの切り戻し。
 
 ## ファイル構成

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice Live | 会話継続デモ</title>
+<script>
+  (() => {
+    const param = new URLSearchParams(window.location.search).get("scoutTheme");
+    const theme =
+      param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  })();
+</script>
+<style>
+:root {
+  color-scheme: light;
+  --cp-bg: #f7f4ef;
+  --cp-bg-elevated: #fcfbf8;
+  --cp-surface: #ffffff;
+  --cp-surface-soft: #f5f5f5;
+  --cp-border: #dedede;
+  --cp-border-strong: #919191;
+  --cp-text: #242424;
+  --cp-text-muted: #5c5c5c;
+  --cp-text-soft: #6f6f6f;
+  --cp-accent: #b11f4b;
+  --cp-accent-hover: #9a1a41;
+  --cp-accent-soft: rgba(177, 31, 75, 0.08);
+  --cp-accent-fg: #ffffff;
+  --cp-success: #16a34a;
+  --cp-danger: #dc2626;
+  --cp-warning: #f59e0b;
+  --cp-link: #0078d4;
+  --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+  --cp-overlay: rgba(255, 255, 255, 0.8);
+  --cp-panel: rgba(255, 255, 255, 0.86);
+  --cp-panel-strong: rgba(255, 255, 255, 0.96);
+  --cp-sheen: rgba(255, 255, 255, 0.55);
+  --cp-highlight: rgba(177, 31, 75, 0.12);
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --cp-bg: #3d3b3a;
+  --cp-bg-elevated: #343231;
+  --cp-surface: #292929;
+  --cp-surface-soft: #2e2e2e;
+  --cp-border: #474747;
+  --cp-border-strong: #5f5f5f;
+  --cp-text: #dedede;
+  --cp-text-muted: #919191;
+  --cp-text-soft: #b0b0b0;
+  --cp-accent: #fd8ea1;
+  --cp-accent-hover: #fb7b91;
+  --cp-accent-soft: rgba(253, 142, 161, 0.14);
+  --cp-accent-fg: #1a1a1a;
+  --cp-success: #4ade80;
+  --cp-danger: #f87171;
+  --cp-warning: #fbbf24;
+  --cp-link: #4da6ff;
+  --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+  --cp-overlay: rgba(41, 41, 41, 0.88);
+  --cp-panel: rgba(41, 41, 41, 0.72);
+  --cp-panel-strong: rgba(41, 41, 41, 0.96);
+  --cp-sheen: rgba(255, 255, 255, 0.04);
+  --cp-highlight: rgba(253, 142, 161, 0.12);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--cp-bg); color: var(--cp-text);
+  font: 14px/1.5 "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif; }
+main { max-width: 1600px; margin: auto; padding: 24px; }
+header, .controls, .metrics { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+header { justify-content: space-between; }
+h1 { margin: 0; font-size: 28px; } h2 { margin: 0 0 8px; font-size: 18px; }
+p { margin: 4px 0 12px; }
+small, .muted { color: var(--cp-text-muted); }
+button { cursor: pointer; border: 1px solid var(--cp-border-strong); border-radius: .625rem;
+  padding: 8px 12px; color: var(--cp-text); background: var(--cp-surface); font: inherit; }
+button:hover { background: var(--cp-surface-soft); }
+button:disabled { opacity: .5; cursor: default; }
+button.primary, button.selected { background: var(--cp-accent); color: var(--cp-accent-fg); border-color: var(--cp-accent); }
+button.primary:hover { background: var(--cp-accent-hover); }
+.panel { padding: 16px; margin: 16px 0; border: 1px solid var(--cp-border);
+  border-radius: 16px; background: var(--cp-surface); }
+.metrics { align-items: stretch; }
+.metrics .panel { flex: 1; min-width: 240px; margin: 0; }
+.mono { font-family: Consolas, "Courier New", Courier, monospace; font-size: 12px; overflow-wrap: anywhere; }
+.number { font-size: 24px; font-weight: 650; }
+.badge { border-radius: .625rem; padding: 4px 8px; background: var(--cp-accent-soft); color: var(--cp-accent); white-space: nowrap; }
+.ok { color: var(--cp-success); } .bad { color: var(--cp-danger); } .pending { color: var(--cp-text-muted); }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+th, td { padding: 8px; border-bottom: 1px solid var(--cp-border); text-align: left; vertical-align: top; }
+th { color: var(--cp-text-muted); font-weight: 500; }
+th:nth-child(1) { width: 12%; } th:nth-child(2) { width: 17%; } th:nth-child(3) { width: 20%; }
+th:nth-child(4) { width: 34%; } th:nth-child(5) { width: 17%; }
+td button { padding: 4px 8px; }
+.utterance { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.removed { color: var(--cp-text-muted); text-decoration: line-through; }
+#notice { min-height: 48px; }
+footer { color: var(--cp-text-soft); font-size: 12px; }
+@media (max-width: 900px) { main { padding: 12px; } table { min-width: 850px; } .table-wrap { overflow: auto; } }
+</style>
+</head>
+<body>
+<main>
+  <header><div><small>AZURE CONTAINER APPS × VOICE LIVE</small><h1>スケールイン中も、会話を続ける</h1></div>
+    <span id="freshness" class="pending" role="status">実行スクリプトから開いてください</span></header>
+  <p class="muted">P1 / P2 / P3a / P3b / P4 · 実マイク1会話＋合成音声の並行会話 · 音声は選択した1会話だけ再生します。</p>
+  <div class="controls">
+    <button id="start" class="primary" data-action="start">会話を準備</button>
+    <button data-action="human">実マイクの画面</button>
+    <button data-action="listen:">全音声をミュート</button>
+    <button id="finish" data-action="finish" disabled>聞き取りを確認して終了</button>
+    <button data-action="stop">中止して会話を停止</button>
+  </div>
+  <section class="panel" aria-live="polite"><h2 id="phase">開始待ち</h2><p id="notice">この画面はAzureを変更しません。</p></section>
+  <div class="metrics" id="apps"></div>
+  <section class="panel table-wrap">
+    <h2>会話一覧 <span id="count" class="badge">0 会話</span></h2>
+    <table><thead><tr><th>方式 / 入力</th><th>継続状態</th><th>会話ID / 初期配置</th><th>最後に確定した発話</th><th>再生 / 縮退後音声</th></tr></thead>
+      <tbody id="calls"></tbody></table>
+  </section>
+  <footer>
+    会話ID、約100ms間隔の接続状態、再接続数、移行数、縮退後の応答と非無音の音声を観測します。
+    「継続確認」は音声の無欠落や、あらゆる障害時の継続を保証しません。P3aはACAに音声接続を保持しません。
+    P4は現在、新しい通話への移行にフォールバックします。管理キーやデモトークンは表示しません。
+  </footer>
+</main>
+<script>
+(() => {
+  let latest = {}, updated = 0;
+  const $ = id => document.getElementById(id);
+  function node(tag, text, cls) {
+    const element = document.createElement(tag);
+    element.textContent = text;
+    if (cls) element.className = cls;
+    return element;
+  }
+  async function action(value) {
+    if (!window.demoAction) { $('notice').textContent = 'scripts/customer-demo.sh run から起動してください。'; return; }
+    try { await window.demoAction(value); }
+    catch { $('notice').textContent = '実行スクリプトとの接続が切れました。状態は未確認です。'; }
+  }
+  document.querySelectorAll('[data-action]').forEach(button => button.onclick = () => action(button.dataset.action));
+  window.renderDemo = snapshot => {
+    latest = { ...latest, ...snapshot };
+    updated = Date.now();
+    $('freshness').textContent = '更新 ' + new Date(updated).toLocaleTimeString('ja-JP');
+    $('freshness').className = 'ok';
+    $('phase').textContent = latest.phase;
+    $('notice').textContent = latest.message;
+    $('start').disabled = !!latest.calls?.length || latest.phase !== '開始待ち';
+    $('finish').disabled = !latest.canFinish || latest.passed;
+    $('apps').replaceChildren(...(latest.apps || []).map(app => {
+      const card = node('div', '', 'panel');
+      card.append(node('h2', app.app.toUpperCase()), node('div', `2 → ${app.current.length} レプリカ`, 'number'),
+        node('div', app.revision, 'mono'));
+      for (const replica of app.original) card.append(node('div', replica,
+        'mono ' + (app.current.includes(replica) ? '' : 'removed')));
+      return card;
+    }));
+    $('count').textContent = (latest.calls?.length || 0) + ' 会話';
+    $('calls').replaceChildren(...(latest.calls || []).map(call => {
+      const state = call.state || {}, row = document.createElement('tr');
+      row.dataset.id = call.id;
+      const kind = node('td', call.pattern.toUpperCase());
+      kind.append(node('div', call.human ? '実マイク' : '合成音声', call.human ? 'badge' : 'muted'));
+      const failed = !!call.failures?.length;
+      const status = node('td', failed ? '要確認' : call.continued ? '継続確認' :
+        state.status === 'connected' ? '接続中・確認待ち' : '未接続', failed ? 'bad' : call.continued ? 'ok' : '');
+      status.append(node('div', `移行 ${state.migrations || 0} / 再接続 ${state.reconnects || 0}`, 'muted'));
+      if (failed) status.append(node('small', call.failures.join(' / ')));
+      const identity = node('td', call.id, 'mono');
+      identity.title = call.id;
+      for (const [app, replica] of Object.entries(call.routes || {}))
+        identity.append(node('div', app + ': …' + replica.slice(-12), 'muted'));
+      if (call.pattern === 'p3a') identity.append(node('div', '音声はACA非依存', 'muted'));
+      const speech = node('td', '');
+      for (const [label, text] of [['利用者', state.lastUser], ['AI', state.lastAssistant]]) {
+        const line = node('span', label + ': ' + (text || '発話待ち'), 'utterance');
+        line.title = text || '';
+        speech.append(line);
+      }
+      const audio = node('td', '');
+      const listen = node('button', call.id === latest.selected ? '再生中' : 'この会話を聴く',
+        call.id === latest.selected ? 'selected' : '');
+      listen.onclick = () => action('listen:' + call.id);
+      audio.append(listen, node('div', latest.afterScale ? `+${call.byteDelta || 0} bytes` : '縮退後に計測', 'mono'));
+      row.append(kind, status, identity, speech, audio);
+      return row;
+    }));
+  };
+  setInterval(() => {
+    if (updated && Date.now() - updated > 5000) {
+      $('freshness').textContent = '更新停止 / 状態は未確認';
+      $('freshness').className = 'bad';
+      $('finish').disabled = true;
+    }
+  }, 1000);
+})();
+</script>
+</body>
+</html>

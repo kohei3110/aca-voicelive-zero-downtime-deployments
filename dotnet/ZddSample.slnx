@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Zdd.Be/Zdd.Be.csproj" />
+    <Project Path="src/Zdd.Bff/Zdd.Bff.csproj" />
+    <Project Path="src/Zdd.Core/Zdd.Core.csproj" />
+    <Project Path="src/Zdd.Fe/Zdd.Fe.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/Zdd.Ctl/Zdd.Ctl.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Zdd.E2E/Zdd.E2E.csproj" />
+    <Project Path="tests/Zdd.Tests/Zdd.Tests.csproj" />
+  </Folder>
+</Solution>

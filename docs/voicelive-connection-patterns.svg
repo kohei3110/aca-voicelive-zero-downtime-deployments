@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1570" role="img" aria-labelledby="title description">
+  <title id="title">Azure Container Apps と Voice Live の接続パターン比較</title>
+  <desc id="description">P1、P2、P3a、P3b、P4 の音声経路と、Azure Container Apps が保持する長寿命接続を示す。</desc>
+  <defs>
+    <image id="icon-ai" href="data:image/svg+xml;base64,PHN2ZyBpZD0iZjc4ZjUxMTUtYmU4OC00ZDQ0LWIzNGUtM2Y2ZWE3NDMxMjVjIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOCIgaGVpZ2h0PSIxOCIgdmlld0JveD0iMCAwIDE4IDE4Ij48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImI2YzQzYmQ5LWUzN2YtNDE5MS05M2MyLWQzYTdhODRjNTA1ZSIgeDE9IjkiIHkxPSIxOS4xMyIgeDI9IjkiIHkyPSItMC4yOSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzAwNzhkNCIgLz48c3RvcCBvZmZzZXQ9IjAuMTYiIHN0b3AtY29sb3I9IiMxMzgwZGEiIC8+PHN0b3Agb2Zmc2V0PSIwLjUzIiBzdG9wLWNvbG9yPSIjM2M5MWU1IiAvPjxzdG9wIG9mZnNldD0iMC44MiIgc3RvcC1jb2xvcj0iIzU1OWNlYyIgLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM1ZWEwZWYiIC8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHRpdGxlPkljb24tbWFjaGluZWxlYXJuaW5nLTE2MjwvdGl0bGU+PHBhdGggZD0iTTE4LDExLjM4QTQsNCwwLDAsMCwxNC40OSw3LjUsNS4xLDUuMSwwLDAsMCw5LjI0LDIuNjIsNS4yNSw1LjI1LDAsMCwwLDQuMjIsNiw0LjgsNC44LDAsMCwwLDAsMTAuNjdhNC45LDQuOSwwLDAsMCw1LjA3LDQuNzFsLjQ0LDBoOC4yMWEuNzguNzgsMCwwLDAsLjIyLDBBNC4xLDQuMSwwLDAsMCwxOCwxMS4zOFoiIGZpbGw9InVybCgjYjZjNDNiZDktZTM3Zi00MTkxLTkzYzItZDNhN2E4NGM1MDVlKSIgLz48cGF0aCBkPSJNNS40MiwxMC4zOUg0LjU0YTEuMDksMS4wOSwwLDEsMCwwLC40OWguODhhLjIuMiwwLDAsMSwuMi4ydjQuM2guNDl2LTQuM0EuNjkuNjksMCwwLDAsNS40MiwxMC4zOVptLTEuOTUuODhhLjY0LjY0LDAsMSwxLC42NC0uNjRBLjY0LjY0LDAsMCwxLDMuNDcsMTEuMjdaIiBmaWxsPSIjOWNlYmZmIiAvPjxwYXRoIGQ9Ik04Ljk0LDEwLjYxdi0xYS43LjcsMCwwLDAtLjctLjdINi42OWEuMi4yLDAsMCwxLS4yLS4yVjMuNGwtLjIzLjEyTDYsMy42NnY1YS42OS42OSwwLDAsMCwuNjkuNjlIOC4yNGEuMjEuMjEsMCwwLDEsLjIxLjIxdjFhMS4wOCwxLjA4LDAsMCwwLS44NSwxLjA2LDEuMDksMS4wOSwwLDEsMCwxLjM0LTEuMDZabS0uMjUsMS43aDBhLjY0LjY0LDAsMSwxLC42NC0uNjRBLjY0LjY0LDAsMCwxLDguNjksMTIuMzFaIiBmaWxsPSIjZjJmMmYyIiAvPjxwYXRoIGQ9Ik0xNC41Myw4LjVhMS4wOSwxLjA5LDAsMCwwLS4yNSwyLjE1di4yYS4yMS4yMSwwLDAsMS0uMjEuMjFoLTJWNy41NGEuNjkuNjksMCwwLDAtLjY5LS42OUgxMC4zNUExLjA4LDEuMDgsMCwwLDAsOS4yOSw2YTEuMDksMS4wOSwwLDEsMCwxLjA2LDEuMzRoMS4wN2EuMi4yLDAsMCwxLC4yLjJ2Ny44NGguNDlWMTEuNTVoMmEuNy43LDAsMCwwLC43LS43di0uMmExLjA5LDEuMDksMCwwLDAsLjg1LTEuMDZoMEExLjA5LDEuMDksMCwwLDAsMTQuNTMsOC41Wk05LjI5LDcuNzNoMGEuNjQuNjQsMCwxLDEsLjY0LS42NEEuNjQuNjQsMCwwLDEsOS4yOSw3LjczWm01LjI0LDIuNWgwYS42NC42NCwwLDEsMSwuNjMtLjY0QS42NC42NCwwLDAsMSwxNC41MywxMC4yM1oiIGZpbGw9IiM5Y2ViZmYiIC8+PC9zdmc+" width="18" height="18"/>
+    <image id="icon-env" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOCIgaGVpZ2h0PSIxOCIgdmlld0JveD0iMCAwIDE4IDE4Ij48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImEzYTQ0MDkzLWIxNTctNDI2ZS1hOGZlLWNlYzlmOWMyMzk3OCIgeDE9IjExLjcyOSIgeTE9IjQuODgiIHgyPSIxMS43MjkiIHkyPSIxMy4wOTkiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9IjAuMDAxIiBzdG9wLWNvbG9yPSIjNzczYWRjIiAvPjxzdG9wIG9mZnNldD0iMC41MjgiIHN0b3AtY29sb3I9IiM2NjM1YmIiIC8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNTUyZjk5IiAvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJhZDgzODg1OS0wM2Y0LTQ3MmYtODFiYy1lYmM5MjFkNzEzMzUiIHgxPSI2LjM1IiB5MT0iMTMuOTE0IiB4Mj0iNi4zNSIgeTI9IjQuMTk4IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agb2Zmc2V0PSIwLjAwMSIgc3RvcC1jb2xvcj0iIzc3M2FkYyIgLz48c3RvcCBvZmZzZXQ9IjAuMzA3IiBzdG9wLWNvbG9yPSIjNzkzZGRkIiAvPjxzdG9wIG9mZnNldD0iMC41MzIiIHN0b3AtY29sb3I9IiM4MDQ2ZTEiIC8+PHN0b3Agb2Zmc2V0PSIwLjczMSIgc3RvcC1jb2xvcj0iIzhjNTZlNyIgLz48c3RvcCBvZmZzZXQ9IjAuOTE1IiBzdG9wLWNvbG9yPSIjOWM2ZGVmIiAvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2E2N2FmNCIgLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBpZD0iYWU4MjQ3MGQtN2E2Yy00ZGZlLTg1MzMtNTlkOGZmOTQ4NjI5Ij48Zz48cGF0aCBkPSJNOC42MTcsOC42NDRILjYzOVYxLjc4NEExLjE2LDEuMTYsMCwwLDEsMS43ODguNjI0SDguNjE3Wk0xLjYzLDcuNjUzaDZWMS41OTRIMS43ODhhLjE1OC4xNTgsMCwwLDAtLjE1OC4xNThoMFoiIGZpbGw9IiM5NDk0OTQiIC8+PHBhdGggZD0iTTE3LjUsOC42NDRIOS41MjNWLjYyNGg2LjgyOEExLjE2LDEuMTYsMCwwLDEsMTcuNSwxLjc4NFptLTYuOTg3LS45OTFoNlYxLjc4NGEuMTU3LjE1NywwLDAsMC0uMTIzLS4xODcuMi4yLDAsMCwwLS4wMzUsMEgxMC41MTNaIiBmaWxsPSIjOTQ5NDk0IiAvPjxwYXRoIGQ9Ik04LjYxNywxNy40ODVIMS43ODhBMS4xNDksMS4xNDksMCwwLDEsLjYzOSwxNi4zNDdWOS40NzZIOC42MTdaTTEuNjMsMTAuNDY3djUuODhhLjE1OC4xNTgsMCwwLDAsLjE1OC4xNThINy42MjZWMTAuNDY3WiIgZmlsbD0iIzk0OTQ5NCIgLz48cGF0aCBkPSJNMTYuMzUxLDE3LjQ4NUg5LjUyM1Y5LjQ3NkgxNy41djYuODcxQTEuMTQ5LDEuMTQ5LDAsMCwxLDE2LjM1MSwxNy40ODVabS01LjgzOC0uOTkxaDUuODM4YS4xNTcuMTU3LDAsMCwwLC4xNTgtLjE1OFYxMC40NjdoLTZaIiBmaWxsPSIjOTQ5NDk0IiAvPjxwYXRoIGQ9Ik0xNC42LDYuMjk0YS4yOTQuMjk0LDAsMCwwLS4yLS4yNzhMOS4wNDQsNC4yMDVBLjEyOC4xMjgsMCwwLDAsOSw0LjJIOWEuMTMyLjEzMiwwLDAsMC0uMTMzLjEzM3Y5LjQ0NUEuMTMzLjEzMywwLDAsMCw5LDEzLjkxMUg5YS4xMzguMTM4LDAsMCwwLC4wNDktLjAxbDUuMzY1LTIuMTQ1YS4yOTIuMjkyLDAsMCwwLC4xODQtLjI3MloiIGZpbGw9InVybCgjYTNhNDQwOTMtYjE1Ny00MjZlLWE4ZmUtY2VjOWY5YzIzOTc4KSIgLz48cGF0aCBkPSJNOC45NjYsNC4ybC01LjI5My45NjZhLjE2MS4xNjEsMCwwLDAtLjEzLjE1OFYxMi42M2EuMTYuMTYsMCwwLDAsLjEyNi4xNTdMOC45NjIsMTMuOTFhLjE2MS4xNjEsMCwwLDAsLjE5MS0uMTIxLjIyLjIyLDAsMCwwLDAtLjAzNlY0LjM1OEEuMTYuMTYsMCwwLDAsOSw0LjIuMTYzLjE2MywwLDAsMCw4Ljk2Niw0LjJaIiBmaWxsPSJ1cmwoI2FkODM4ODU5LTAzZjQtNDcyZi04MWJjLWViYzkyMWQ3MTMzNSkiIC8+PHBhdGggZD0iTTYuNTIsNS42NTZ2Ni44bDEuODQyLjNWNS4zMzVabS0yLjI2Mi4zNjd2NS45NTVsMS42LjMyNlY1Ljc1NFoiIGZpbGw9IiNiNzk2ZjkiIG9wYWNpdHk9IjAuNSIgLz48L2c+PC9nPjwvc3ZnPg==" width="18" height="18"/>
+    <image id="icon-app" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOCAxOCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiMjdmMWFkMC03ZDExLTQyNDctOWRhMy05MWJjZTYyMTFmMzIiIHgxPSI4Ljc5OCIgeTE9IjguNzAzIiB4Mj0iMTQuNjgzIiB5Mj0iOC43MDMiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9IjAuMDAxIiBzdG9wLWNvbG9yPSIjNzczYWRjIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNTUyZjk5Ii8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImIyZjkyMTEyLTRjYTktNGIxNy1hMDE5LWM5ZjI2YzFhNGE4ZiIgeDE9IjUuNzY0IiB5MT0iMy43NzciIHgyPSI1Ljc2NCIgeTI9IjEzLjc4IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjYTY3YWY0Ii8+PHN0b3Agb2Zmc2V0PSIwLjk5OSIgc3RvcC1jb2xvcj0iIzc3M2FkYyIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxnIGlkPSJiOGEwNDg2YS01NTAxLTRkOTItYjU0MC1hNzY2YzRiM2I1NDgiPjxnPjxnPjxnPjxwYXRoIGQ9Ik0xNi45MzIsMTEuNTc4YTguNDQ4LDguNDQ4LDAsMCwxLTcuOTUsNS41OSw4LjE1LDguMTUsMCwwLDEtMi4zMy0uMzMsMi4xMzMsMi4xMzMsMCwwLDAsLjE4LS44M2MuMDEsMCwuMDMuMDEuMDQuMDFhNy40MjIsNy40MjIsMCwwLDAsMi4xMS4zLDcuNjQ2LDcuNjQ2LDAsMCwwLDYuODUtNC4yOGwuMDEtLjAxWiIgZmlsbD0iIzMyYmVkZCIvPjxwYXRoIGQ9Ik0zLjU4MiwxNC4wNjhhMi4wMjUsMi4wMjUsMCwwLDAtLjY0LjU2LDguNiw4LjYsMCwwLDEtMS42Ny0yLjQ0bDEuMDQuMjN2LjI2YS42LjYsMCwwLDAsLjQ3LjU5bC4xNC4wM2E2LjEzNiw2LjEzNiwwLDAsMCwuNjIuNzNaIiBmaWxsPSIjMzJiZWRkIi8+PHBhdGggZD0iTTEyLjM1Mi45NThhMi4yOCwyLjI4LDAsMCwwLS4yNy44MWMtLjAyLS4wMS0uMDUtLjAyLS4wNy0uMDNhNy40NzksNy40NzksMCwwLDAtMy4wMy0uNjMsNy42NDMsNy42NDMsMCwwLDAtNS45LDIuOGwtLjI5LjA2YS42LjYsMCwwLDAtLjQ4LjU4di40NmwtMS4wMi4xOUE4LjQ1NCw4LjQ1NCwwLDAsMSw4Ljk4Mi4yNjgsOC42LDguNiwwLDAsMSwxMi4zNTIuOTU4WiIgZmlsbD0iIzMyYmVkZCIvPjxwYXRoIGQ9Ik0xNi44NzIsNS43bC0xLjA5LS4zOGE2LjYsNi42LDAsMCwwLS43Mi0xLjE2Yy0uMDItLjAzLS4wNC0uMDUtLjA1LS4wN2EyLjA4MywyLjA4MywwLDAsMCwuNzItLjQ1QTcuODEsNy44MSwwLDAsMSwxNi44NzIsNS43WiIgZmlsbD0iIzMyYmVkZCIvPjxwYXRoIGQ9Ik0xMC4wNzIsMTEuOTA4bDIuNTQuNTZMOC42NzIsMTQuMWMtLjAyLDAtLjAzLjAxLS4wNS4wMWEuMTU0LjE1NCwwLDAsMS0uMTUtLjE1VjMuNDQ4YS4xNTQuMTU0LDAsMCwxLC4xNS0uMTUuMDkuMDksMCwwLDEsLjA1LjAxbDQuNDYsMS41Ni0zLjA1LjU3YS41NjUuNTY1LDAsMCwwLS40NC41NHY1LjRBLjUzNy41MzcsMCwwLDAsMTAuMDcyLDExLjkwOFoiIGZpbGw9IiNmZmYiLz48Zz48ZyBpZD0iZTkxOGYyODYtNTAzMi00OTQyLWFkMjktZWExN2U2ZjFjYzkwIj48cGF0aCBkPSJNMS4xLDUuNjY4bDEuMjEtLjIzdjYuNTVsLTEuMjMtLjI3LS45OS0uMjJhLjExMS4xMTEsMCwwLDEtLjA5LS4xMnYtNS40YS4xMi4xMiwwLDAsMSwuMDktLjEyWiIgZmlsbD0iI2E2N2FmNCIvPjwvZz48Zz48ZyBpZD0iYTQ3YTk5ZGQtNGQ0Ny00YzcwLThjNDItYzVhYzI3NGNlNDk2Ij48Zz48cGF0aCBkPSJNMTAuMDcyLDExLjkwOGwyLjU0LjU2TDguNjcyLDE0LjFjLS4wMiwwLS4wMy4wMS0uMDUuMDFhLjE1NC4xNTQsMCwwLDEtLjE1LS4xNVYzLjQ0OGEuMTU0LjE1NCwwLDAsMSwuMTUtLjE1LjA5LjA5LDAsMCwxLC4wNS4wMWw0LjQ2LDEuNTYtMy4wNS41N2EuNTY1LjU2NSwwLDAsMC0uNDQuNTR2NS40QS41MzcuNTM3LDAsMCwwLDEwLjA3MiwxMS45MDhaIiBmaWxsPSJ1cmwoI2IyN2YxYWQwLTdkMTEtNDI0Ny05ZGEzLTkxYmNlNjIxMWYzMikiLz48cGF0aCBkPSJNOC41ODYsMy4zLDIuODc4LDQuMzc4YS4xNzcuMTc3LDAsMCwwLS4xNC4xNzVWMTIuNjhhLjE3Ny4xNzcsMCwwLDAsLjEzNy4xNzRMOC41ODEsMTQuMWEuMTc2LjE3NiwwLDAsMCwuMjEtLjE3NFYzLjQ3OEEuMTc1LjE3NSwwLDAsMCw4LjYxOSwzLjNaIiBmaWxsPSJ1cmwoI2IyZjkyMTEyLTRjYTktNGIxNy1hMDE5LWM5ZjI2YzFhNGE4ZikiLz48L2c+PC9nPjxwb2x5Z29uIHBvaW50cz0iNS45NDggNC45MjEgNS45NDggMTIuNDgzIDcuOTM0IDEyLjgxNCA3LjkzNCA0LjU2NCA1Ljk0OCA0LjkyMSIgZmlsbD0iI2I3OTZmOSIgb3BhY2l0eT0iMC41Ii8+PHBvbHlnb24gcG9pbnRzPSIzLjUwOSA1LjMyOSAzLjUwOSAxMS45NTQgNS4yMzggMTIuMzE3IDUuMjM4IDUuMDMxIDMuNTA5IDUuMzI5IiBmaWxsPSIjYjc5NmY5IiBvcGFjaXR5PSIwLjUiLz48L2c+PC9nPjwvZz48cGF0aCBkPSJNMTYsMi4wNDhhMS43NTUsMS43NTUsMCwxLDEtMS43Ni0xLjc2QTEuNzU2LDEuNzU2LDAsMCwxLDE2LDIuMDQ4WiIgZmlsbD0iIzMyYmVkZCIvPjxjaXJjbGUgY3g9IjQuNjUiIGN5PSIxNS45NzMiIHI9IjEuNzU5IiBmaWxsPSIjMzJiZWRkIi8+PC9nPjxwYXRoIGQ9Ik0xOCw2LjY4OXYzLjg0NGEuMjIyLjIyMiwwLDAsMS0uMTMzLjJsLS43NjYuMzE2LTMuMDcsMS4yNjgtLjAxMSwwYS4xMjYuMTI2LDAsMCwxLS4wMzgsMCwuMS4xLDAsMCwxLS4xLS4xVjUuMjM0YS4xLjEsMCwwLDEsLjA1NC0uMDg4bDAsMCwuMDE5LDBhLjAzMS4wMzEsMCwwLDEsLjAxOSwwLC4wNTUuMDU1LDAsMCwxLC4wMzQuMDA4bC4wMTEsMCwuMDEyLDBMMTcuMDUsNi4ybC44LjI4MkEuMjEzLjIxMywwLDAsMSwxOCw2LjY4OVoiIGZpbGw9IiM3NzNhZGMiLz48cGF0aCBkPSJNMTMuOTU5LDUuMTRsLTMuOC43MTVhLjExOC4xMTgsMCwwLDAtLjA5My4xMTd2NS40MDlhLjExOC4xMTgsMCwwLDAsLjA5MS4xMTZsMy44LjgzMWEuMTE1LjExNSwwLDAsMCwuMTM3LS4wOS4xMDkuMTA5LDAsMCwwLDAtLjAyNlY1LjI1NmEuMTE3LjExNywwLDAsMC0uMTE1LS4xMThBLjA4Mi4wODIsMCwwLDAsMTMuOTU5LDUuMTRaIiBmaWxsPSIjYTY3YWY0Ii8+PC9nPjwvZz48L3N2Zz4=" width="18" height="18"/>
+    <image id="icon-storage" href="data:image/svg+xml;base64,PHN2ZyBpZD0iZjJmMDQzNDktOGFlZS00NDEzLTg0YzktYTkwNTM2MTFiMzE5IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOCIgaGVpZ2h0PSIxOCIgdmlld0JveD0iMCAwIDE4IDE4Ij48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImFkNGM0Zjk2LTA5YWEtNGY5MS1iYTEwLTVjYjhhZDUzMGY3NCIgeDE9IjkiIHkxPSIxNS44MyIgeDI9IjkiIHkyPSI1Ljc5IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjYjNiM2IzIiAvPjxzdG9wIG9mZnNldD0iMC4yNiIgc3RvcC1jb2xvcj0iI2MxYzFjMSIgLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlNmU2ZTYiIC8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHRpdGxlPkljb24tc3RvcmFnZS04NjwvdGl0bGU+PHBhdGggZD0iTS41LDUuNzloMTdhMCwwLDAsMCwxLDAsMHY5LjQ4YS41Ny41NywwLDAsMS0uNTcuNTdIMS4wN2EuNTcuNTcsMCwwLDEtLjU3LS41N1Y1Ljc5QTAsMCwwLDAsMSwuNSw1Ljc5WiIgZmlsbD0idXJsKCNhZDRjNGY5Ni0wOWFhLTRmOTEtYmExMC01Y2I4YWQ1MzBmNzQpIiAvPjxwYXRoIGQ9Ik0xLjA3LDIuMTdIMTYuOTNhLjU3LjU3LDAsMCwxLC41Ny41N1Y1Ljc5YTAsMCwwLDAsMSwwLDBILjVhMCwwLDAsMCwxLDAsMFYyLjczQS41Ny41NywwLDAsMSwxLjA3LDIuMTdaIiBmaWxsPSIjMzdjMmIxIiAvPjxwYXRoIGQ9Ik0yLjgxLDYuODlIMTUuMThhLjI3LjI3LDAsMCwxLC4yNi4yN3YxLjRhLjI3LjI3LDAsMCwxLS4yNi4yN0gyLjgxYS4yNy4yNywwLDAsMS0uMjYtLjI3VjcuMTZBLjI3LjI3LDAsMCwxLDIuODEsNi44OVoiIGZpbGw9IiNmZmYiIC8+PHBhdGggZD0iTTIuODIsOS42OEgxNS4xOWEuMjcuMjcsMCwwLDEsLjI2LjI3djEuNDFhLjI3LjI3LDAsMCwxLS4yNi4yN0gyLjgyYS4yNy4yNywwLDAsMS0uMjYtLjI3VjEwQS4yNy4yNywwLDAsMSwyLjgyLDkuNjhaIiBmaWxsPSIjMzdjMmIxIiAvPjxwYXRoIGQ9Ik0yLjgyLDEyLjVIMTUuMTlhLjI3LjI3LDAsMCwxLC4yNi4yN3YxLjQxYS4yNy4yNywwLDAsMS0uMjYuMjdIMi44MmEuMjcuMjcsMCwwLDEtLjI2LS4yN1YxMi43N0EuMjcuMjcsMCwwLDEsMi44MiwxMi41WiIgZmlsbD0iIzI1ODI3NyIgLz48L3N2Zz4=" width="18" height="18"/>
+    <image id="icon-cosmos" href="data:image/svg+xml;base64,PHN2ZyBpZD0iYjA4OWNmY2EtMGRlMS00NTFjLWExY2EtNjY4MGVhNTBjYjRmIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOCIgaGVpZ2h0PSIxOCIgdmlld0JveD0iMCAwIDE4IDE4Ij48ZGVmcz48cmFkaWFsR3JhZGllbnQgaWQ9ImIyNWQwODM2LTk2NGEtNGM4NC04YzIwLTg1NWY2NmU4MzQ1ZSIgY3g9Ii0xMDUuMDA2IiBjeT0iLTEwLjQwOSIgcj0iNS45NTQiIGdyYWRpZW50VHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTE3LjczOSAxOS42NDQpIHNjYWxlKDEuMDM2IDEuMDI3KSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iMC4xODMiIHN0b3AtY29sb3I9IiM1ZWEwZWYiIC8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDA3OGQ0IiAvPjwvcmFkaWFsR3JhZGllbnQ+PGNsaXBQYXRoIGlkPSJiMzZjN2Y1ZC0yZWYxLTQ3NjAtOGEyNS1lZWI5NjYxZjRlNDciPjxwYXRoIGQ9Ik0xNC45NjksNy41M0E2LjEzNyw2LjEzNywwLDEsMSw3LjU3NCwyLjk4Nyw2LjEzNyw2LjEzNywwLDAsMSwxNC45NjksNy41M1oiIGZpbGw9Im5vbmUiIC8+PC9jbGlwUGF0aD48L2RlZnM+PHRpdGxlPkljb24tZGF0YWJhc2VzLTEyMTwvdGl0bGU+PHBhdGggZD0iTTIuOTU0LDUuMjY2YS4xNzUuMTc1LDAsMCwxLS4xNzYtLjE3NmgwQTIuMDEyLDIuMDEyLDAsMCwwLC43NjksMy4wODFhLjE3Ni4xNzYsMCwwLDEtLjE3Ni0uMTc1aDBhLjE3Ni4xNzYsMCwwLDEsLjE3Ni0uMTc2QTIuMDEyLDIuMDEyLDAsMCwwLDIuNzc4LjcyLjE3NS4xNzUsMCwwLDEsMi45NTQuNTQ0aDBBLjE3NS4xNzUsMCwwLDEsMy4xMy43MmgwQTIuMDEyLDIuMDEyLDAsMCwwLDUuMTM5LDIuNzI5YS4xNzUuMTc1LDAsMCwxLC4xNzYuMTc2aDBhLjE3NS4xNzUsMCwwLDEtLjE3Ni4xNzZoMEEyLjAxMSwyLjAxMSwwLDAsMCwzLjEzLDUuMDkuMTc3LjE3NywwLDAsMSwyLjk1NCw1LjI2NloiIGZpbGw9IiM1MGU2ZmYiIC8+PHBhdGggZD0iTTE1LjYxMSwxNy40NTZhLjE0MS4xNDEsMCwwLDEtLjE0MS0uMTQxaDBhMS42MDksMS42MDksMCwwLDAtMS42MDctMS42MDcuMTQxLjE0MSwwLDAsMS0uMTQxLS4xNGgwYS4xNDEuMTQxLDAsMCwxLC4xNDEtLjE0MWgwYTEuNjA4LDEuNjA4LDAsMCwwLDEuNjA3LTEuNjA3LjE0MS4xNDEsMCwwLDEsLjE0MS0uMTQxaDBhLjE0MS4xNDEsMCwwLDEsLjE0MS4xNDFoMGExLjYwOCwxLjYwOCwwLDAsMCwxLjYwNywxLjYwNy4xNDEuMTQxLDAsMSwxLDAsLjI4MmgwYTEuNjA5LDEuNjA5LDAsMCwwLTEuNjA3LDEuNjA3QS4xNDEuMTQxLDAsMCwxLDE1LjYxMSwxNy40NTZaIiBmaWxsPSIjNTBlNmZmIiAvPjxnPjxwYXRoIGQ9Ik0xNC45NjksNy41M0E2LjEzNyw2LjEzNywwLDEsMSw3LjU3NCwyLjk4Nyw2LjEzNyw2LjEzNywwLDAsMSwxNC45NjksNy41M1oiIGZpbGw9InVybCgjYjI1ZDA4MzYtOTY0YS00Yzg0LThjMjAtODU1ZjY2ZTgzNDVlKSIgLz48ZyBjbGlwLXBhdGg9InVybCgjYjM2YzdmNWQtMmVmMS00NzYwLThhMjUtZWViOTY2MWY0ZTQ3KSI+PHBhdGggZD0iTTUuNzA5LDEzLjExNUExLjYzOCwxLjYzOCwwLDEsMCw1LjcxNCw5Ljg0LDEuMzA3LDEuMzA3LDAsMCwwLDUuNzIxLDkuNywxLjY1MSwxLjY1MSwwLDAsMCw0LjA2LDguMDY0SDIuODMyYTYuMjUxLDYuMjUxLDAsMCwwLDEuNTk1LDUuMDUxWiIgZmlsbD0iI2YyZjJmMiIgLz48cGF0aCBkPSJNMTUuMDQ1LDcuODE1YzAtLjAxNSwwLS4wMy0uMDA3LS4wNDRhNS45NzgsNS45NzgsMCwwLDAtMS40MDYtMi44OCwxLjgyNSwxLjgyNSwwLDAsMC0uMjg5LS4wOSwxLjgwNiwxLjgwNiwwLDAsMC0yLjMsMS42NjMsMiwyLDAsMCwwLS4yLS4wMTMsMS43MzcsMS43MzcsMCwwLDAtLjU4MSwzLjM3NCwxLjQ1MSwxLjQ1MSwwLDAsMCwuNTQxLjFoMi4wM0ExMy40NTMsMTMuNDUzLDAsMCwwLDE1LjA0NSw3LjgxNVoiIGZpbGw9IiNmMmYyZjIiIC8+PC9nPjwvZz48cGF0aCBkPSJNMTcuMTkxLDMuODMyYy0uNjI5LTEuMDQ3LTIuMS0xLjQ1NS00LjE1NS0xLjE0OWExNC42MDYsMTQuNjA2LDAsMCwwLTIuMDgyLjQ1Miw2LjQ1Niw2LjQ1NiwwLDAsMSwxLjUyOC43NjdjLjI0MS0uMDUzLjQ4My0uMTE2LjcxNS0uMTUxQTcuNDksNy40OSwwLDAsMSwxNC4zLDMuNjYyYTIuMTg4LDIuMTg4LDAsMCwxLDEuOTU5LjcyNWgwYy4zODMuNjM4LjA2LDEuNzI5LS44ODYsM2ExNi43MjMsMTYuNzIzLDAsMCwxLTQuNzQ5LDQuMDUxQTE2Ljc1OCwxNi43NTgsMCwwLDEsNC44LDEzLjdjLTEuNTY0LjIzNC0yLjY4MiwwLTMuMDY1LS42MzZzLS4wNi0xLjczLjg4Ni0yLjk5NWMuMTE3LS4xNTcuMTQ2LS4yMzQuMjc5LS4zOTJhNi4yNTIsNi4yNTIsMCwwLDEsLjAyNi0xLjYzQTExLjU1MiwxMS41NTIsMCwwLDAsMS43NTYsOS40MTlDLjUxNywxMS4wNzYuMTgxLDEyLjU2Ni44MDksMTMuNjEzYTMuMTY1LDMuMTY1LDAsMCwwLDIuOSwxLjI0OSw4LjQzNCw4LjQzNCwwLDAsMCwxLjI1MS0uMSwxNy44NTUsMTcuODU1LDAsMCwwLDYuMjE5LTIuNCwxNy44MDgsMTcuODA4LDAsMCwwLDUuMDYxLTQuMzMyQzE3LjQ4Myw2LjM2OSwxNy44MTksNC44OCwxNy4xOTEsMy44MzJaIiBmaWxsPSIjNTBlNmZmIiAvPjwvc3ZnPg==" width="18" height="18"/>
+    <marker id="arrow-orange" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#F7630C"/>
+    </marker>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0078D4"/>
+    </marker>
+    <marker id="arrow-gray" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#495057"/>
+    </marker>
+    <marker id="arrow-purple" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5C2D91"/>
+    </marker>
+    <style>
+      text { font-family: Arial, "Noto Sans JP", Meiryo, sans-serif; fill: #000; }
+      .title { font-size: 26px; font-weight: 700; }
+      .subtitle { font-size: 16px; }
+      .panel { fill: #fff; stroke: #ADB5BD; stroke-width: 1.5; }
+      .panel-title { font-size: 20px; font-weight: 700; }
+      .aca { fill: none; stroke: #0078D4; stroke-width: 2; stroke-dasharray: 8 6; }
+      .aca-label { font-size: 14px; }
+      .browser, .aca-app { fill: #CFE4FA; stroke: #0078D4; stroke-width: 2; }
+      .voice { fill: #DFF6DD; stroke: #107C10; stroke-width: 2; }
+      .stateless { fill: #F3F2F1; stroke: #ADB5BD; stroke-width: 2; }
+      .replica-new { fill: #E8DAEF; stroke: #5C2D91; stroke-width: 2; }
+      .node-label { font-size: 17px; font-weight: 600; text-anchor: middle; }
+      .node-sub { font-size: 14px; font-weight: 400; }
+      .long { fill: none; stroke: #F7630C; stroke-width: 4; marker-end: url(#arrow-orange); }
+      .http { fill: none; stroke: #495057; stroke-width: 2; stroke-dasharray: 7 6; marker-end: url(#arrow-gray); }
+      .rtc { fill: none; stroke: #0078D4; stroke-width: 4; stroke-dasharray: 9 7; marker-start: url(#arrow-blue); marker-end: url(#arrow-blue); }
+      .attach { fill: none; stroke: #5C2D91; stroke-width: 3; stroke-dasharray: 7 6; marker-end: url(#arrow-purple); }
+      .note { font-size: 14px; }
+      .legend { font-size: 15px; }
+      .footnote { font-size: 15px; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1400" fill="#fff"/>
+  <text class="title" x="40" y="52">Azure Container Apps × Voice Live | 接続パターン比較</text>
+  <text class="subtitle" x="40" y="86">音声経路と、ACA が会話中に保持する接続をパターン別に表示</text>
+
+  <use href="#icon-app" x="1132" y="15" width="40" height="40" transform="translate(1132 15) scale(2.22222) translate(-1132 -15)"/>
+  <text class="legend" x="1182" y="43">Container Apps（BFF / BE）</text>
+  <path class="long" d="M1140 75 H1210"/>
+  <text class="legend" x="1225" y="80">長寿命 WebSocket</text>
+  <path class="http" d="M1140 112 H1210"/>
+  <text class="legend" x="1225" y="117">短時間の HTTP / シグナリング</text>
+
+  <!-- P1 -->
+  <g aria-label="P1 WebSocket 3段中継">
+    <rect class="panel" x="35" y="145" width="1530" height="215" rx="12"/>
+    <text class="panel-title" x="55" y="180">P1  WebSocket 3 段中継  |  ACA が保持: BFF + BE</text>
+    <rect class="aca" x="310" y="220" width="700" height="115" rx="12"/>
+    <use href="#icon-env" x="325" y="218" width="38" height="38" transform="translate(325 218) scale(2.11111) translate(-325 -218)"/>
+    <text class="aca-label" x="370" y="215">Azure Container Apps environment</text>
+    <rect class="browser" x="75" y="245" width="160" height="70" rx="10"/>
+    <text class="node-label" x="155" y="286">Browser</text>
+    <rect class="aca-app" x="360" y="255" width="180" height="60" rx="10"/>
+    <use href="#icon-app" x="368" y="261" width="48" height="48" transform="translate(368 261) scale(2.66667) translate(-368 -261)"/>
+    <text class="node-label" x="480" y="280">BFF<tspan class="node-sub" x="480" dy="20">external ingress</tspan></text>
+    <rect class="aca-app" x="760" y="255" width="180" height="60" rx="10"/>
+    <use href="#icon-app" x="768" y="261" width="48" height="48" transform="translate(768 261) scale(2.66667) translate(-768 -261)"/>
+    <text class="node-label" x="880" y="280">BE<tspan class="node-sub" x="880" dy="20">internal ingress</tspan></text>
+    <rect class="voice" x="1190" y="245" width="250" height="70" rx="10"/>
+    <use href="#icon-ai" x="1198" y="258" width="44" height="44" transform="translate(1198 258) scale(2.44444) translate(-1198 -258)"/>
+    <text class="node-label" x="1344" y="286">Voice Live<tspan class="node-sub" x="1344" dy="19">Azure AI Services</tspan></text>
+    <path class="long" d="M235 280 H360"/>
+    <path class="long" d="M540 280 H760"/>
+    <path class="long" d="M940 280 H1190"/>
+  </g>
+
+  <!-- P2 -->
+  <g aria-label="P2 BFFがVoice Live接続を保持">
+    <rect class="panel" x="35" y="375" width="1530" height="205" rx="12"/>
+    <text class="panel-title" x="55" y="410">P2  BFF が Voice Live 接続を保持  |  ACA が保持: BFF のみ</text>
+    <rect class="aca" x="310" y="440" width="700" height="115" rx="12"/>
+    <use href="#icon-env" x="325" y="438" width="38" height="38" transform="translate(325 438) scale(2.11111) translate(-325 -438)"/>
+    <text class="aca-label" x="370" y="435">Azure Container Apps environment</text>
+    <rect class="browser" x="75" y="465" width="160" height="70" rx="10"/>
+    <text class="node-label" x="155" y="506">Browser</text>
+    <rect class="aca-app" x="360" y="475" width="180" height="60" rx="10"/>
+    <use href="#icon-app" x="368" y="481" width="48" height="48" transform="translate(368 481) scale(2.66667) translate(-368 -481)"/>
+    <text class="node-label" x="480" y="500">BFF<tspan class="node-sub" x="480" dy="20">session host</tspan></text>
+    <rect class="stateless" x="760" y="475" width="180" height="60" rx="10"/>
+    <use href="#icon-app" x="768" y="481" width="48" height="48" transform="translate(768 481) scale(2.66667) translate(-768 -481)"/>
+    <text class="node-label" x="880" y="500">BE<tspan class="node-sub" x="880" dy="20">HTTP tools API</tspan></text>
+    <rect class="voice" x="1190" y="465" width="250" height="70" rx="10"/>
+    <use href="#icon-ai" x="1198" y="478" width="44" height="44" transform="translate(1198 478) scale(2.44444) translate(-1198 -478)"/>
+    <text class="node-label" x="1344" y="506">Voice Live<tspan class="node-sub" x="1344" dy="19">Azure AI Services</tspan></text>
+    <path class="long" d="M235 500 H360"/>
+    <path class="long" d="M540 500 V460 H1190 V500"/>
+    <path class="http" d="M540 520 H760"/>
+    <text class="note" x="580" y="548">短い要求のみ</text>
+    <text class="note" x="715" y="455">Voice Live WebSocket</text>
+  </g>
+
+  <!-- P3a -->
+  <g aria-label="P3a WebRTC直結、HTTP署名のみ">
+    <rect class="panel" x="35" y="595" width="1530" height="205" rx="12"/>
+    <text class="panel-title" x="55" y="630">P3a  WebRTC 直結 + HTTP 署名のみ  |  ACA が保持: なし</text>
+    <rect class="aca" x="310" y="665" width="700" height="115" rx="12"/>
+    <use href="#icon-env" x="325" y="663" width="38" height="38" transform="translate(325 663) scale(2.11111) translate(-325 -663)"/>
+    <text class="aca-label" x="370" y="680">Azure Container Apps environment</text>
+    <rect class="browser" x="75" y="680" width="160" height="70" rx="10"/>
+    <text class="node-label" x="155" y="721">Browser</text>
+    <rect class="aca-app" x="360" y="700" width="180" height="60" rx="10"/>
+    <use href="#icon-app" x="368" y="706" width="48" height="48" transform="translate(368 706) scale(2.66667) translate(-368 -706)"/>
+    <text class="node-label" x="480" y="725">BFF<tspan class="node-sub" x="480" dy="20">HTTP relay</tspan></text>
+    <rect class="aca-app" x="760" y="700" width="180" height="60" rx="10"/>
+    <use href="#icon-app" x="768" y="706" width="48" height="48" transform="translate(768 706) scale(2.66667) translate(-768 -706)"/>
+    <text class="node-label" x="880" y="725">BE<tspan class="node-sub" x="880" dy="20">HTTP signing</tspan></text>
+    <rect class="voice" x="1190" y="680" width="250" height="70" rx="10"/>
+    <use href="#icon-ai" x="1198" y="693" width="44" height="44" transform="translate(1198 693) scale(2.44444) translate(-1198 -693)"/>
+    <text class="node-label" x="1344" y="721">Voice Live<tspan class="node-sub" x="1344" dy="19">Azure AI Services</tspan></text>
+    <path class="rtc" d="M235 715 V655 H1190 V715"/>
+    <path class="http" d="M235 740 H360"/>
+    <path class="http" d="M540 740 H760"/>
+    <path class="http" d="M940 740 H1190"/>
+    <text class="note" x="370" y="796">SDP 署名・交換は短時間の HTTP 要求</text>
+  </g>
+
+  <!-- P3b -->
+  <g aria-label="P3b WebRTC直結とBE sideband">
+    <rect class="panel" x="35" y="815" width="1530" height="205" rx="12"/>
+    <text class="panel-title" x="55" y="850">P3b  WebRTC 直結 + sideband  |  ACA が保持: BE の制御 WebSocket</text>
+    <rect class="aca" x="310" y="885" width="700" height="115" rx="12"/>
+    <use href="#icon-env" x="325" y="883" width="38" height="38" transform="translate(325 883) scale(2.11111) translate(-325 -883)"/>
+    <text class="aca-label" x="370" y="900">Azure Container Apps environment</text>
+    <rect class="browser" x="75" y="900" width="160" height="70" rx="10"/>
+    <text class="node-label" x="155" y="941">Browser</text>
+    <rect class="aca-app" x="360" y="920" width="180" height="60" rx="10"/>
+    <use href="#icon-app" x="368" y="926" width="48" height="48" transform="translate(368 926) scale(2.66667) translate(-368 -926)"/>
+    <text class="node-label" x="480" y="945">BFF<tspan class="node-sub" x="480" dy="20">HTTP relay</tspan></text>
+    <rect class="aca-app" x="760" y="920" width="180" height="60" rx="10"/>
+    <use href="#icon-app" x="768" y="926" width="48" height="48" transform="translate(768 926) scale(2.66667) translate(-768 -926)"/>
+    <text class="node-label" x="880" y="945">BE<tspan class="node-sub" x="880" dy="20">sideband control</tspan></text>
+    <rect class="voice" x="1190" y="900" width="250" height="70" rx="10"/>
+    <use href="#icon-ai" x="1198" y="913" width="44" height="44" transform="translate(1198 913) scale(2.44444) translate(-1198 -913)"/>
+    <text class="node-label" x="1344" y="941">Voice Live<tspan class="node-sub" x="1344" dy="19">Azure AI Services</tspan></text>
+    <path class="rtc" d="M235 935 V875 H1190 V935"/>
+    <path class="http" d="M235 960 H360"/>
+    <path class="http" d="M540 960 H760"/>
+    <path class="long" d="M940 950 H1190"/>
+    <text class="note" x="975" y="922">制御 WebSocket</text>
+  </g>
+
+  <!-- P4 -->
+  <g aria-label="P4 sidebandの付け替え構想">
+    <rect class="panel" x="35" y="1035" width="1530" height="235" rx="12"/>
+    <text class="panel-title" x="55" y="1070">P4  P3b + sideband の付け替え  |  概念: 制御先を旧 BE から新 BE へ移す</text>
+    <rect class="aca" x="310" y="1115" width="700" height="130" rx="12"/>
+    <use href="#icon-env" x="325" y="1113" width="38" height="38" transform="translate(325 1113) scale(2.11111) translate(-325 -1113)"/>
+    <text class="aca-label" x="370" y="1135">Azure Container Apps environment</text>
+    <rect class="browser" x="75" y="1145" width="160" height="70" rx="10"/>
+    <text class="node-label" x="155" y="1186">Browser</text>
+    <rect class="aca-app" x="350" y="1160" width="150" height="55" rx="10"/>
+    <use href="#icon-app" x="358" y="1163" width="48" height="48" transform="translate(358 1163) scale(2.66667) translate(-358 -1163)"/>
+    <text class="node-label" x="454" y="1194">BFF</text>
+    <rect class="aca-app" x="570" y="1150" width="170" height="55" rx="10"/>
+    <use href="#icon-app" x="578" y="1153" width="48" height="48" transform="translate(578 1153) scale(2.66667) translate(-578 -1153)"/>
+    <text class="node-label" x="682" y="1184">旧 BE replica</text>
+    <rect class="replica-new" x="800" y="1180" width="170" height="50" rx="10"/>
+    <use href="#icon-app" x="808" y="1181" width="48" height="48" transform="translate(808 1181) scale(2.66667) translate(-808 -1181)"/>
+    <text class="node-label" x="912" y="1211">新 BE replica</text>
+    <rect class="voice" x="1190" y="1145" width="250" height="70" rx="10"/>
+    <use href="#icon-ai" x="1198" y="1158" width="44" height="44" transform="translate(1198 1158) scale(2.44444) translate(-1198 -1158)"/>
+    <text class="node-label" x="1344" y="1186">Voice Live<tspan class="node-sub" x="1344" dy="19">Azure AI Services</tspan></text>
+    <path class="rtc" d="M235 1180 V1105 H1190 V1160"/>
+    <path class="long" d="M740 1178 H1190"/>
+    <path class="attach" d="M970 1205 H1190"/>
+    <text class="note" x="985" y="1230">attach（未対応）</text>
+  </g>
+
+  <text class="footnote" x="45" y="1305">
+    <tspan x="45" dy="0">P4 は制御 WebSocket をリリース時に新レプリカへ付け替える構想です。現行の対象 Voice Live API では attach を確認できず、実動作は P3b と同様に新しい通話へ移行します。</tspan>
+    <tspan x="45" dy="28">点線の境界は ACA 環境、橙色の線は ACA が保持する長寿命接続です。青い双方向の点線は Browser と Voice Live の WebRTC 音声経路です。</tspan>
+  </text>
+  <g id="shared-persistence" aria-label="共通の状態ストア: 既定の Table Storage と任意の Cosmos DB">
+    <rect x="35" y="1360" width="1530" height="190" rx="12" fill="#ffffff" stroke="#adb5bd" stroke-width="1.5"/>
+    <text x="55" y="1390" font-family="Arial, 'Noto Sans JP', Meiryo, sans-serif" font-size="20" font-weight="700" fill="#000000">共通の状態ストア | BFF / BE が全パターンで共有</text>
+    <text x="55" y="1417" font-family="Arial, 'Noto Sans JP', Meiryo, sans-serif" font-size="14" fill="#000000">既定の Azure デプロイは Table Storage を使用。Cosmos DB は明示設定時のみ有効になる任意構成。</text>
+    <rect x="85" y="1460" width="280" height="75" rx="10" fill="#cfe4fa" stroke="#0078d4" stroke-width="2"/>
+    <use href="#icon-app" x="100" y="1473" width="48" height="48" transform="translate(100 1473) scale(2.66667) translate(-100 -1473)"/>
+    <text x="165" y="1490" font-family="Arial, 'Noto Sans JP', Meiryo, sans-serif" font-size="17" font-weight="600" fill="#000000">ACA BFF / BE</text>
+    <text x="165" y="1513" font-family="Arial, 'Noto Sans JP', Meiryo, sans-serif" font-size="14" fill="#000000">会話・セッションの共有状態</text>
+    <rect x="550" y="1460" width="490" height="75" rx="10" fill="#cfe4fa" stroke="#0078d4" stroke-width="2"/>
+    <use href="#icon-storage" x="568" y="1473" width="48" height="48" transform="translate(568 1473) scale(2.66667) translate(-568 -1473)"/>
+    <text x="630" y="1484" font-family="Arial, 'Noto Sans JP', Meiryo, sans-serif" font-size="16" font-weight="600" fill="#000000">Azure Storage Account | Table service（既定）</text>
+    <text x="630" y="1505" font-family="Arial, 'Noto Sans JP', Meiryo, sans-serif" font-size="13" fill="#000000">conversations / sessions / revisions</text>
+    <text x="630" y="1524" font-family="Arial, 'Noto Sans JP', Meiryo, sans-serif" font-size="13" fill="#000000">sidebandleases / tooloperations</text>
+    <rect x="1160" y="1460" width="350" height="75" rx="10" fill="#ffffff" stroke="#5c2d91" stroke-width="2" stroke-dasharray="7 5"/>
+    <use href="#icon-cosmos" x="1177" y="1473" width="48" height="48" transform="translate(1177 1473) scale(2.66667) translate(-1177 -1473)"/>
+    <text x="1238" y="1488" font-family="Arial, 'Noto Sans JP', Meiryo, sans-serif" font-size="16" font-weight="600" fill="#000000">Azure Cosmos DB（任意）</text>
+    <text x="1238" y="1512" font-family="Arial, 'Noto Sans JP', Meiryo, sans-serif" font-size="13" fill="#000000">cx-* 会話 / tool checkpoints</text>
+    <path d="M365 1498 H550" fill="none" stroke="#0078d4" stroke-width="3"/>
+    <path d="M538 1491 L550 1498 L538 1505 Z" fill="#0078d4"/>
+    <path d="M345 1460 V1443 H1335 V1460" fill="none" stroke="#5c2d91" stroke-width="2.5" stroke-dasharray="7 5"/>
+    <path d="M1328 1448 L1335 1460 L1342 1448 Z" fill="#5c2d91"/>
+  </g>
+</svg>

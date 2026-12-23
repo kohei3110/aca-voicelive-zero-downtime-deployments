@@ -1,0 +1,1217 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" width="1600" height="1570" viewBox="0 0 1600 1570" role="img" aria-labelledby="title description">
+  <title id="title">Azure Container Apps と Voice Live の接続パターン比較</title>
+  <desc id="description">Components are independent named groups containing their card, official vector icon and label. Connectors contain their line, arrowheads and associated label. Icons have local gradient definitions and no image references. SVG groups may be flattened during PowerPoint shape conversion. Shared state uses Azure Table Storage by default; Cosmos DB is an optional opt-in recovery store and is not included in the default deployment.</desc>
+  <metadata>Derived from voicelive-connection-patterns.svg. Official icon sources: https://learn.microsoft.com/azure/architecture/icons/ ; https://github.com/microsoft/azure-container-apps/blob/main/blog/assets/container-apps.svg Official Storage Account and Cosmos DB icons from https://learn.microsoft.com/azure/architecture/icons/ .</metadata>
+  <g id="canvas-background" aria-label="Canvas background" inkscape:label="Canvas background">
+    <title>Canvas background</title>
+    <rect width="1600" height="1400" fill="#fff" />
+  </g>
+  <g id="diagram-heading" aria-label="Diagram title and subtitle" inkscape:label="Diagram title and subtitle">
+    <title>Diagram title and subtitle</title>
+    <text font-family="Arial, &quot;Noto Sans JP&quot;, Meiryo, sans-serif" fill="#000" font-size="26px" font-weight="700" x="40" y="52">Azure Container Apps × Voice Live | 接続パターン比較</text>
+    <text font-family="Arial, &quot;Noto Sans JP&quot;, Meiryo, sans-serif" fill="#000" font-size="16px" x="40" y="86">音声経路と、ACA が会話中に保持する接続をパターン別に表示</text>
+  </g>
+  <g id="legend" aria-label="Legend" inkscape:label="Legend">
+    <title>Legend</title>
+    <g id="legend-container-apps" aria-label="Azure Container Apps" inkscape:label="Azure Container Apps">
+      <title>Azure Container Apps</title>
+      <g id="legend-container-apps-icon" aria-label="Azure Container Apps official icon" inkscape:label="Azure Container Apps official icon" data-kind="official-icon" transform="translate(1132 15) scale(2.22222)">
+        <title>Azure Container Apps official icon</title>
+        <defs>
+          <linearGradient id="legend-container-apps-icon-part-1" x1="8.798" y1="8.703" x2="14.683" y2="8.703" gradientUnits="userSpaceOnUse">
+            <stop offset="0.001" stop-color="#773adc" />
+            <stop offset="1" stop-color="#552f99" />
+          </linearGradient>
+          <linearGradient id="legend-container-apps-icon-part-2" x1="5.764" y1="3.777" x2="5.764" y2="13.78" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#a67af4" />
+            <stop offset="0.999" stop-color="#773adc" />
+          </linearGradient>
+        </defs>
+        <g id="legend-container-apps-icon-part-3">
+          <g>
+            <g>
+              <g>
+                <path d="M16.932,11.578a8.448,8.448,0,0,1-7.95,5.59,8.15,8.15,0,0,1-2.33-.33,2.133,2.133,0,0,0,.18-.83c.01,0,.03.01.04.01a7.422,7.422,0,0,0,2.11.3,7.646,7.646,0,0,0,6.85-4.28l.01-.01Z" fill="#32bedd" />
+                <path d="M3.582,14.068a2.025,2.025,0,0,0-.64.56,8.6,8.6,0,0,1-1.67-2.44l1.04.23v.26a.6.6,0,0,0,.47.59l.14.03a6.136,6.136,0,0,0,.62.73Z" fill="#32bedd" />
+                <path d="M12.352.958a2.28,2.28,0,0,0-.27.81c-.02-.01-.05-.02-.07-.03a7.479,7.479,0,0,0-3.03-.63,7.643,7.643,0,0,0-5.9,2.8l-.29.06a.6.6,0,0,0-.48.58v.46l-1.02.19A8.454,8.454,0,0,1,8.982.268,8.6,8.6,0,0,1,12.352.958Z" fill="#32bedd" />
+                <path d="M16.872,5.7l-1.09-.38a6.6,6.6,0,0,0-.72-1.16c-.02-.03-.04-.05-.05-.07a2.083,2.083,0,0,0,.72-.45A7.81,7.81,0,0,1,16.872,5.7Z" fill="#32bedd" />
+                <path d="M10.072,11.908l2.54.56L8.672,14.1c-.02,0-.03.01-.05.01a.154.154,0,0,1-.15-.15V3.448a.154.154,0,0,1,.15-.15.09.09,0,0,1,.05.01l4.46,1.56-3.05.57a.565.565,0,0,0-.44.54v5.4A.537.537,0,0,0,10.072,11.908Z" fill="#fff" />
+                <g>
+                  <g id="legend-container-apps-icon-part-4">
+                    <path d="M1.1,5.668l1.21-.23v6.55l-1.23-.27-.99-.22a.111.111,0,0,1-.09-.12v-5.4a.12.12,0,0,1,.09-.12Z" fill="#a67af4" />
+                  </g>
+                  <g>
+                    <g id="legend-container-apps-icon-part-5">
+                      <g>
+                        <path d="M10.072,11.908l2.54.56L8.672,14.1c-.02,0-.03.01-.05.01a.154.154,0,0,1-.15-.15V3.448a.154.154,0,0,1,.15-.15.09.09,0,0,1,.05.01l4.46,1.56-3.05.57a.565.565,0,0,0-.44.54v5.4A.537.537,0,0,0,10.072,11.908Z" fill="url(#legend-container-apps-icon-part-1)" />
+                        <path d="M8.586,3.3,2.878,4.378a.177.177,0,0,0-.14.175V12.68a.177.177,0,0,0,.137.174L8.581,14.1a.176.176,0,0,0,.21-.174V3.478A.175.175,0,0,0,8.619,3.3Z" fill="url(#legend-container-apps-icon-part-2)" />
+                      </g>
+                    </g>
+                    <polygon points="5.948 4.921 5.948 12.483 7.934 12.814 7.934 4.564 5.948 4.921" fill="#b796f9" opacity="0.5" />
+                    <polygon points="3.509 5.329 3.509 11.954 5.238 12.317 5.238 5.031 3.509 5.329" fill="#b796f9" opacity="0.5" />
+                  </g>
+                </g>
+              </g>
+              <path d="M16,2.048a1.755,1.755,0,1,1-1.76-1.76A1.756,1.756,0,0,1,16,2.048Z" fill="#32bedd" />
+              <circle cx="4.65" cy="15.973" r="1.759" fill="#32bedd" />
+            </g>
+            <path d="M18,6.689v3.844a.222.222,0,0,1-.133.2l-.766.316-3.07,1.268-.011,0a.126.126,0,0,1-.038,0,.1.1,0,0,1-.1-.1V5.234a.1.1,0,0,1,.054-.088l0,0,.019,0a.031.031,0,0,1,.019,0,.055.055,0,0,1,.034.008l.011,0,.012,0L17.05,6.2l.8.282A.213.213,0,0,1,18,6.689Z" fill="#773adc" />
+            <path d="M13.959,5.14l-3.8.715a.118.118,0,0,0-.093.117v5.409a.118.118,0,0,0,.091.116l3.8.831a.115.115,0,0,0,.137-.09.109.109,0,0,0,0-.026V5.256a.117.117,0,0,0-.115-.118A.082.082,0,0,0,13.959,5.14Z" fill="#a67af4" />
+          </g>
+        </g>
+      </g>
+      <text font-family="Arial, &quot;Noto Sans JP&quot;, Meiryo, sans-serif" fill="#000" font-size="15px" x="1182" y="43">Container Apps（BFF / BE）</text>
+    </g>
+    <g id="legend-long" aria-label="WebSocket" inkscape:label="WebSocket" data-kind="connector">
+      <title>WebSocket</title>
+      <path fill="none" stroke="#F7630C" stroke-width="4" d="M1140 75 H1210" id="legend-long-line" />
+      <path id="legend-long-end" d="M1178 55 L1218 75 L1178 95 Z" fill="#F7630C" stroke="none" />
+      <text font-family="Arial, &quot;Noto Sans JP&quot;, Meiryo, sans-serif" fill="#000" font-size="15px" x="1225" y="80" id="legend-long-label-1">長寿命 WebSocket</text>
+    </g>
+    <g id="legend-http" aria-label="HTTP" inkscape:label="HTTP" data-kind="connector">
+      <title>HTTP</title>
+      <path fill="none" stroke="#495057" stroke-width="2" stroke-dasharray="7 6" d="M1140 112 H1210" id="legend-http-line" />
+      <path id="legend-http-end" d="M1194 102 L1214 112 L1194 122 Z" fill="#495057" stroke="none" />
+      <text font-family="Arial, &quot;Noto Sans JP&quot;, Meiryo, sans-serif" fill="#000" font-size="15px" x="1225" y="117" id="legend-http-label-1">短時間の HTTP / シグナリング</text>
+    </g>
+  </g>
+  <g id="p1" aria-label="P1 WebSocket 3段中継" inkscape:label="P1 WebSocket 3段中継" data-kind="pattern">
+    <title>P1 WebSocket 3段中継</title>
+    <g id="p1-panel" aria-label="P1 background" inkscape:label="P1 background">
+      <title>P1 background</title>
+      <rect fill="#fff" stroke="#ADB5BD" stroke-width="1.5" x="35" y="145" width="1530" height="215" rx="12" />
+    </g>
+    <g id="p1-heading" aria-label="P1 title" inkscape:label="P1 title">
+      <title>P1 title</title>
+      <text font-family="Arial, &quot;Noto Sans JP&quot;, Meiryo, sans-serif" fill="#000" font-size="20px" font-weight="700" x="55" y="180">P1  WebSocket 3 段中継  |  ACA が保持: BFF + BE</text>
+    </g>
+    <g id="p1-aca-environment" aria-label="Azure Container Apps environment" inkscape:label="Azure Container Apps environment" data-kind="component" transform="translate(310 220)">
+      <title>Azure Container Apps environment</title>
+      <rect fill="none" stroke="#0078D4" stroke-width="2" stroke-dasharray="8 6" x="0" y="0" width="700" height="115" rx="12" id="p1-aca-environment-card" />
+      <g id="p1-aca-environment-icon" aria-label="Azure Container Apps environment official icon" inkscape:label="Azure Container Apps environment official icon" data-kind="official-icon" transform="translate(15 -2) scale(2.11111)">
+        <title>Azure Container Apps environment official icon</title>
+        <defs>
+          <linearGradient id="p1-aca-environment-icon-part-1" x1="11.729" y1="4.88" x2="11.729" y2="13.099" gradientUnits="userSpaceOnUse">
+            <stop offset="0.001" stop-color="#773adc" />
+            <stop offset="0.528" stop-color="#6635bb" />
+            <stop offset="1" stop-color="#552f99" />
+          </linearGradient>
+          <linearGradient id="p1-aca-environment-icon-part-2" x1="6.35" y1="13.914" x2="6.35" y2="4.198" gradientUnits="userSpaceOnUse">
+            <stop offset="0.001" stop-color="#773adc" />
+            <stop offset="0.307" stop-color="#793ddd" />
+            <stop offset="0.532" stop-color="#8046e1" />
+            <stop offset="0.731" stop-color="#8c56e7" />
+            <stop offset="0.915" stop-color="#9c6def" />
+            <stop offset="1" stop-color="#a67af4" />
+          </linearGradient>
+        </defs>
+        <g id="p1-aca-environment-icon-part-3">
+          <g>
+            <path d="M8.617,8.644H.639V1.784A1.16,1.16,0,0,1,1.788.624H8.617ZM1.63,7.653h6V1.594H1.788a.158.158,0,0,0-.158.158h0Z" fill="#949494" />
+            <path d="M17.5,8.644H9.523V.624h6.828A1.16,1.16,0,0,1,17.5,1.784Zm-6.987-.991h6V1.784a.157.157,0,0,0-.123-.187.2.2,0,0,0-.035,0H10.513Z" fill="#949494" />
+            <path d="M8.617,17.485H1.788A1.149,1.149,0,0,1,.639,16.347V9.476H8.617ZM1.63,10.467v5.88a.158.158,0,0,0,.158.158H7.626V10.467Z" fill="#949494" />
+            <path d="M16.351,17.485H9.523V9.476H17.5v6.871A1.149,1.149,0,0,1,16.351,17.485Zm-5.838-.991h5.838a.157.157,0,0,0,.158-.158V10.467h-6Z" fill="#949494" />
+            <path d="M14.6,6.294a.294.294,0,0,0-.2-.278L9.044,4.205A.128.128,0,0,0,9,4.2H9a.132.132,0,0,0-.133.133v9.445A.133.133,0,0,0,9,13.911H9a.138.138,0,0,0,.049-.01l5.365-2.145a.292.292,0,0,0,.184-.272Z" fill="url(#p1-aca-environment-icon-part-1)" />
+            <path d="M8.966,4.2l-5.293.966a.161.161,0,0,0-.13.158V12.63a.16.16,0,0,0,.126.157L8.962,13.91a.161.161,0,0,0,.191-.121.22.22,0,0,0,0-.036V4.358A.16.16,0,0,0,9,4.2.163.163,0,0,0,8.966,4.2Z" fill="url(#p1-aca-environment-icon-part-2)" />
+            <path d="M6.52,5.656v6.8l1.842.3V5.335Zm-2.262.367v5.955l1.6.326V5.754Z" fill="#b796f9" opacity="0.5" />
+          </g>
+        </g>
+      </g>
+      <text font-family="Arial, &quot;Noto Sans JP&quot;, Meiryo, sans-serif" fill="#000" font-size="14px" x="60" y="-5" id="p1-aca-environment-label">Azure Container Apps environment</text>
+    </g>
+    <g id="p1-browser" aria-label="Browser" inkscape:label="Browser" data-kind="component" transform="translate(75 245)">
+      <title>Browser</title>
+      <rect fill="#CFE4FA" stroke="#0078D4" stroke-width="2" x="0" y="0" width="160" height="70" rx="10" id="p1-browser-card" />
+      <text font-family="Arial, &quot;Noto Sans JP&quot;, Meiryo, sans-serif" fill="#000" font-size="17px" font-weight="600" text-anchor="middle" x="80" y="41" id="p1-browser-label">Browser</text>
+    </g>
+    <g id="p1-bff" aria-label="BFF (Azure Container Apps)" inkscape:label="BFF (Azure Container Apps)" data-kind="component" transform="translate(360 255)">
+      <title>BFF (Azure Container Apps)</title>
+      <rect fill="#CFE4FA" stroke="#0078D4" stroke-width="2" x="0" y="0" width="180" height="60" rx="10" id="p1-bff-card" />
+      <g id="p1-bff-icon" aria-label="Azure Container Apps official icon" inkscape:label="Azure Container Apps official icon" data-kind="official-icon" transform="translate(8 6) scale(2.66667)">
+        <title>Azure Container Apps official icon</title>
+        <defs>
+          <linearGradient id="p1-bff-icon-part-1" x1="8.798" y1="8.703" x2="14.683" y2="8.703" gradientUnits="userSpaceOnUse">
+            <stop offset="0.001" stop-color="#773adc" />
+            <stop offset="1" stop-color="#552f99" />
+          </linearGradient>
+          <linearGradient id="p1-bff-icon-part-2" x1="5.764" y1="3.777" x2="5.764" y2="13.78" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#a67af4" />
+            <stop offset="0.999" stop-color="#773adc" />
+          </linearGradient>
+        </defs>
+        <g id="p1-bff-icon-part-3">
+          <g>
+            <g>
+              <g>
+                <path d="M16.932,11.578a8.448,8.448,0,0,1-7.95,5.59,8.15,8.15,0,0,1-2.33-.33,2.133,2.133,0,0,0,.18-.83c.01,0,.03.01.04.01a7.422,7.422,0,0,0,2.11.3,7.646,7.646,0,0,0,6.85-4.28l.01-.01Z" fill="#32bedd" />
+                <path d="M3.582,14.068a2.025,2.025,0,0,0-.64.56,8.6,8.6,0,0,1-1.67-2.44l1.04.23v.26a.6.6,0,0,0,.47.59l.14.03a6.136,6.136,0,0,0,.62.73Z" fill="#32bedd" />
+                <path d="M12.352.958a2.28,2.28,0,0,0-.27.81c-.02-.01-.05-.02-.07-.03a7.479,7.479,0,0,0-3.03-.63,7.643,7.643,0,0,0-5.9,2.8l-.29.06a.6.6,0,0,0-.48.58v.46l-1.02.19A8.454,8.454,0,0,1,8.982.268,8.6,8.6,0,0,1,12.352.958Z" fill="#32bedd" />
+                <path d="M16.872,5.7l-1.09-.38a6.6,6.6,0,0,0-.72-1.16c-.02-.03-.04-.05-.05-.07a2.083,2.083,0,0,0,.72-.45A7.81,7.81,0,0,1,16.872,5.7Z" fill="#32bedd" />
+                <path d="M10.072,11.908l2.54.56L8.672,14.1c-.02,0-.03.01-.05.01a.154.154,0,0,1-.15-.15V3.448a.154.154,0,0,1,.15-.15.09.09,0,0,1,.05.01l4.46,1.56-3.05.57a.565.565,0,0,0-.44.54v5.4A.537.537,0,0,0,10.072,11.908Z" fill="#fff" />
+                <g>
+                  <g id="p1-bff-icon-part-4">
+                    <path d="M1.1,5.668l1.21-.23v6.55l-1.23-.27-.99-.22a.111.111,0,0,1-.09-.12v-5.4a.12.12,0,0,1,.09-.12Z" fill="#a67af4" />
+                  </g>
+                  <g>
+                    <g id="p1-bff-icon-part-5">
+                      <g>
+                        <path d="M10.072,11.908l2.54.56L8.672,14.1c-.02,0-.03.01-.05.01a.154.154,0,0,1-.15-.15V3.448a.154.154,0,0,1,.15-.15.09.09,0,0,1,.05.01l4.46,1.56-3.05.57a.565.565,0,0,0-.44.54v5.4A.537.537,0,0,0,10.072,11.908Z" fill="url(#p1-bff-icon-part-1)" />
+                        <path d="M8.586,3.3,2.878,4.378a.177.177,0,0,0-.14.175V12.68a.177.177,0,0,0,.137.174L8.581,14.1a.176.176,0,0,0,.21-.174V3.478A.175.175,0,0,0,8.619,3.3Z" fill="url(#p1-bff-icon-part-2)" />
+                      </g>
+                    </g>
+                    <polygon points="5.948 4.921 5.948 12.483 7.934 12.814 7.934 4.564 5.948 4.921" fill="#b796f9" opacity="0.5" />
+                    <polygon points="3.509 5.329 3.509 11.954 5.238 12.317 5.238 5.031 3.509 5.329" fill="#b796f9" opacity="0.5" />
+                  </g>
+                </g>
+              </g>
+              <path d="M16,2.048a1.755,1.755,0,1,1-1.76-1.76A1.756,1.756,0,0,1,16,2.048Z" fill="#32bedd" />
+              <circle cx="4.65" cy="15.973" r="1.759" fill="#32bedd" />
+            </g>
+            <path d="M18,6.689v3.844a.222.222,0,0,1-.133.2l-.766.316-3.07,1.268-.011,0a.126.126,0,0,1-.038,0,.1.1,0,0,1-.1-.1V5.234a.1.1,0,0,1,.054-.088l0,0,.019,0a.031.031,0,0,1,.019,0,.055.055,0,0,1,.034.008l.011,0,.012,0L17.05,6.2l.8.282A.213.213,0,0,1,18,6.689Z" fill="#773adc" />
+            <path d="M13.959,5.14l-3.8.715a.118.118,0,0,0-.093.117v5.409a.118.118,0,0,0,.091.116l3.8.831a.115.115,0,0,0,.137-.09.109.109,0,0,0,0-.026V5.256a.117.117,0,0,0-.115-.118A.082.082,0,0,0,13.959,5.14Z" fill="#a67af4" />
+          </g>
+        </g>
+      </g>
+      <text font-family="Arial, &quot;Noto Sans JP&quot;, Meiryo, sans-serif" fill="#000" font-size="17px" font-weight="600" text-anchor="middle" x="120" y="25" id="p1-bff-label">BFF<tspan font-size="14px" font-weight="400" x="120" dy="20">external ingress</tspan>
+      </text>
+    </g>
+    <g id="p1-be" aria-label="BE (Azure Container Apps)" inkscape:label="BE (Azure Container Apps)" data-kind="component" transform="translate(760 255)">
+      <title>BE (Azure Container Apps)</title>
+      <rect fill="#CFE4FA" stroke="#0078D4" stroke-width="2" x="0" y="0" width="180" height="60" rx="10" id="p1-be-card" />
+      <g id="p1-be-icon" aria-label="Azure Container Apps official icon" inkscape:label="Azure Container Apps official icon" data-kind="official-icon" transform="translate(8 6) scale(2.66667)">
+        <title>Azure Container Apps official icon</title>
+        <defs>
+          <linearGradient id="p1-be-icon-part-1" x1="8.798" y1="8.703" x2="14.683" y2="8.703" gradientUnits="userSpaceOnUse">
+            <stop offset="0.001" stop-color="#773adc" />
+            <stop offset="1" stop-color="#552f99" />
+          </linearGradient>
+          <linearGradient id="p1-be-icon-part-2" x1="5.764" y1="3.777" x2="5.764" y2="13.78" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#a67af4" />
+            <stop offset="0.999" stop-color="#773adc" />
+          </linearGradient>
+        </defs>
+        <g id="p1-be-icon-part-3">
+          <g>
+            <g>
+              <g>
+                <path d="M16.932,11.578a8.448,8.448,0,0,1-7.95,5.59,8.15,8.15,0,0,1-2.33-.33,2.133,2.133,0,0,0,.18-.83c.01,0,.03.01.04.01a7.422,7.422,0,0,0,2.11.3,7.646,7.646,0,0,0,6.85-4.28l.01-.01Z" fill="#32bedd" />
+                <path d="M3.582,14.068a2.025,2.025,0,0,0-.64.56,8.6,8.6,0,0,1-1.67-2.44l1.04.23v.26a.6.6,0,0,0,.47.59l.14.03a6.136,6.136,0,0,0,.62.73Z" fill="#32bedd" />
+                <path d="M12.352.958a2.28,2.28,0,0,0-.27.81c-.02-.01-.05-.02-.07-.03a7.479,7.479,0,0,0-3.03-.63,7.643,7.643,0,0,0-5.9,2.8l-.29.06a.6.6,0,0,0-.48.58v.46l-1.02.19A8.454,8.454,0,0,1,8.982.268,8.6,8.6,0,0,1,12.352.958Z" fill="#32bedd" />
+                <path d="M16.872,5.7l-1.09-.38a6.6,6.6,0,0,0-.72-1.16c-.02-.03-.04-.05-.05-.07a2.083,2.083,0,0,0,.72-.45A7.81,7.81,0,0,1,16.872,5.7Z" fill="#32bedd" />
+                <path d="M10.072,11.908l2.54.56L8.672,14.1c-.02,0-.03.01-.05.01a.154.154,0,0,1-.15-.15V3.448a.154.154,0,0,1,.15-.15.09.09,0,0,1,.05.01l4.46,1.56-3.05.57a.565.565,0,0,0-.44.54v5.4A.537.537,0,0,0,10.072,11.908Z" fill="#fff" />
+                <g>
+                  <g id="p1-be-icon-part-4">
+                    <path d="M1.1,5.668l1.21-.23v6.55l-1.23-.27-.99-.22a.111.111,0,0,1-.09-.12v-5.4a.12.12,0,0,1,.09-.12Z" fill="#a67af4" />
+                  </g>
+                  <g>
+                    <g id="p1-be-icon-part-5">
+                      <g>
+                        <path d="M10.072,11.908l2.54.56L8.672,14.1c-.02,0-.03.01-.05.01a.154.154,0,0,1-.15-.15V3.448a.154.154,0,0,1,.15-.15.09.09,0,0,1,.05.01l4.46,1.56-3.05.57a.565.565,0,0,0-.44.54v5.4A.537.537,0,0,0,10.072,11.908Z" fill="url(#p1-be-icon-part-1)" />
+                        <path d="M8.586,3.3,2.878,4.378a.177.177,0,0,0-.14.175V12.68a.177.177,0,0,0,.137.174L8.581,14.1a.176.176,0,0,0,.21-.174V3.478A.175.175,0,0,0,8.619,3.3Z" fill="url(#p1-be-icon-part-2)" />
+                      </g>
+                    </g>
+                    <polygon points="5.948 4.921 5.948 12.483 7.934 12.814 7.934 4.564 5.948 4.921" fill="#b796f9" opacity="0.5" />
+                    <polygon points="3.509 5.329 3.509 11.954 5.238 12.317 5.238 5.031 3.509 5.329" fill="#b796f9" opacity="0.5" />
+                  </g>
+                </g>
+              </g>
+              <path d="M16,2.048a1.755,1.755,0,1,1-1.76-1.76A1.756,1.756,0,0,1,16,2.048Z" fill="#32bedd" />
+              <circle cx="4.65" cy="15.973" r="1.759" fill="#32bedd" />
+            </g>
+            <path d="M18,6.689v3.844a.222.222,0,0,1-.133.2l-.766.316-3.07,1.268-.011,0a.126.126,0,0,1-.038,0,.1.1,0,0,1-.1-.1V5.234a.1.1,0,0,1,.054-.088l0,0,.019,0a.031.031,0,0,1,.019,0,.055.055,0,0,1,.034.008l.011,0,.012,0L17.05,6.2l.8.282A.213.213,0,0,1,18,6.689Z" fill="#773adc" />
+            <path d="M13.959,5.14l-3.8.715a.118.118,0,0,0-.093.117v5.409a.118.118,0,0,0,.091.116l3.8.831a.115.115,0,0,0,.137-.09.109.109,0,0,0,0-.026V5.256a.117.117,0,0,0-.115-.118A.082.082,0,0,0,13.959,5.14Z" fill="#a67af4" />
+          </g>
+        </g>
+      </g>
+      <text font-family="Arial, &quot;Noto Sans JP&quot;, Meiryo, sans-serif" fill="#000" font-size="17px" font-weight="600" text-anchor="middle" x="120" y="25" id="p1-be-label">BE<tspan font-size="14px" font-weight="400" x="120" dy="20">internal ingress</tspan>
+      </text>
+    </g>
+    <g id="p1-voice-live" aria-label="Voice Live (Azure AI Services)" inkscape:label="Voice Live (Azure AI Services)" data-kind="component" transform="translate(1190 245)">
+      <title>Voice Live (Azure AI Services)</title>
+      <rect fill="#DFF6DD" stroke="#107C10" stroke-width="2" x="0" y="0" width="250" height="70" rx="10" id="p1-voice-live-card" />
+      <g id="p1-voice-live-icon" aria-label="Azure AI Services official icon" inkscape:label="Azure AI Services official icon" data-kind="official-icon" transform="translate(8 13) scale(2.44444)">
+        <title>Azure AI Services official icon</title>
+        <defs>
+          <linearGradient id="p1-voice-live-icon-part-2" x1="9" y1="19.13" x2="9" y2="-0.29" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#0078d4" />
+            <stop offset="0.16" stop-color="#1380da" />
+            <stop offset="0.53" stop-color="#3c91e5" />
+            <stop offset="0.82" stop-color="#559cec" />
+            <stop offset="1" stop-color="#5ea0ef" />
+          </linearGradient>
+        </defs>
+        <path d="M18,11.38A4,4,0,0,0,14.49,7.5,5.1,5.1,0,0,0,9.24,2.62,5.25,5.25,0,0,0,4.22,6,4.8,4.8,0,0,0,0,10.67a4.9,4.9,0,0,0,5.07,4.71l.44,0h8.21a.78.78,0,0,0,.22,0A4.1,4.1,0,0,0,18,11.38Z" fill="url(#p1-voice-live-icon-part-2)" />
+        <path d="M5.42,10.39H4.54a1.09,1.09,0,1,0,0,.49h.88a.2.2,0,0,1,.2.2v4.3h.49v-4.3A.69.69,0,0,0,5.42,10.39Zm-1.95.88a.64.64,0,1,1,.64-.64A.64.64,0,0,1,3.47,11.27Z" fill="#9cebff" />
+        <path d="M8.94,10.61v-1a.7.7,0,0,0-.7-.7H6.69a.2.2,0,0,1-.2-.2V3.4l-.23.12L6,3.66v5a.69.69,0,0,0,.69.69H8.24a.21.21,0,0,1,.21.21v1a1.08,1.08,0,0,0-.85,1.06,1.09,1.09,0,1,0,1.34-1.06Zm-.25,1.7h0a.64.64,0,1,1,.64-.64A.64.64,0,0,1,8.69,12.31Z" fill="#f2f2f2" />
+        <path d="M14.53,8.5a1.09,1.09,0,0,0-.25,2.15v.2a.21.21,0,0,1-.21.21h-2V7.54a.69.69,0,0,0-.69-.69H10.35A1.08,1.08,0,0,0,9.29,6a1.09,1.09,0,1,0,1.06,1.34h1.07a.2.2,0,0,1,.2.2v7.84h.49V11.55h2a.7.7,0,0,0,.7-.7v-.2a1.09,1.09,0,0,0,.85-1.06h0A1.09,1.09,0,0,0,14.53,8.5ZM9.29,7.73h0a.64.64,0,1,1,.64-.64A.64.64,0,0,1,9.29,7.73Zm5.24,2.5h0a.64.64,0,1,1,.63-.64A.64.64,0,0,1,14.53,10.23Z" fill="#9cebff" />
+      </g>
+      <text font-family="Arial, &quot;Noto Sans JP&quot;, Meiryo, sans-serif" fill="#000" font-size="17px" font-weight="600" text-anchor="middle" x="154" y="41" id="p1-voice-live-label">Voice Live<tspan font-size="14px" font-weight="400" x="154" dy="19">Azure AI Services</tspan>
+      </text>
+    </g>
+    <g id="p1-browser-bff" aria-label="Browser to BFF" inkscape:label="Browser to BFF" data-kind="connector">
+      <title>Browser to BFF</title>
+      <path fill="none" stroke="#F7630C" stroke-width="4" d="M235 280 H360" id="p1-browser-bff-line" />
+      <path id="p1-browser-bff-end" d="M328 260 L368 280 L328 300 Z" fill="#F7630C" stroke="none" />
+    </g>
+    <g id="p1-bff-be" aria-label="BFF to BE" inkscape:label="BFF to BE" data-kind="connector">
+      <title>BFF to BE</title>
+      <path fill="none" stroke="#F7630C" stroke-width="4" d="M540 280 H760" id="p1-bff-be-line" />
+      <path id="p1-bff-be-end" d="M728 260 L768 280 L728 300 Z" fill="#F7630C" stroke="none" />
+    </g>
+    <g id="p1-be-voice-live" aria-label="BE to Voice Live" inkscape:label="BE to Voice Live" data-kind="connector">
+      <title>BE to Voice Live</title>
+      <path fill="none" stroke="#F7630C" stroke-width="4" d="M940 280 H1190" id="p1-be-voice-live-line" />
+      <path id="p1-be-voice-live-end" d="M1158 260 L1198 280 L1158 300 Z" fill="#F7630C" stroke="none" />
+    </g>
+  </g>
+  <g id="p2" aria-label="P2 BFFがVoice Live接続を保持" inkscape:label="P2 BFFがVoice Live接続を保持" data-kind="pattern">
+    <title>P2 BFFがVoice Live接続を保持</title>
+    <g id="p2-panel" aria-label="P2 background" inkscape:label="P2 background">
+      <title>P2 background</title>
+      <rect fill="#fff" stroke="#ADB5BD" stroke-width="1.5" x="35" y="375" width="1530" height="205" rx="12" />
+    </g>
+    <g id="p2-heading" aria-label="P2 title" inkscape:label="P2 title">
+      <title>P2 title</title>
+      <text font-family="Arial, &quot;Noto Sans JP&quot;, Meiryo, sans-serif" fill="#000" font-size="20px" font-weight="700" x="55" y="410">P2  BFF が Voice Live 接続を保持  |  ACA が保持: BFF のみ</text>
+    </g>
+    <g id="p2-aca-environment" aria-label="Azure Container Apps environment" inkscape:label="Azure Container Apps environment" data-kind="component" transform="translate(310 440)">
+      <title>Azure Container Apps environment</title>
+      <rect fill="none" stroke="#0078D4" stroke-width="2" stroke-dasharray="8 6" x="0" y="0" width="700" height="115" rx="12" id="p2-aca-environment-card" />
+      <g id="p2-aca-environment-icon" aria-label="Azure Container Apps environment official icon" inkscape:label="Azure Container Apps environment official icon" data-kind="official-icon" transform="translate(15 -2) scale(2.11111)">
+        <title>Azure Container Apps environment official icon</title>
+        <defs>
+          <linearGradient id="p2-aca-environment-icon-part-1" x1="11.729" y1="4.88" x2="11.729" y2="13.099" gradientUnits="userSpaceOnUse">
+            <stop offset="0.001" stop-color="#773adc" />
+            <stop offset="0.528" stop-color="#6635bb" />
+            <stop offset="1" stop-color="#552f99" />
+          </linearGradient>
+          <linearGradient id="p2-aca-environment-icon-part-2" x1="6.35" y1="13.914" x2="6.35" y2="4.198" gradientUnits="userSpaceOnUse">
+            <stop offset="0.001" stop-color="#773adc" />
+            <stop offset="0.307" stop-color="#793ddd" />
+            <stop offset="0.532" stop-color="#8046e1" />
+            <stop offset="0.731" stop-color="#8c56e7" />
+            <stop offset="0.915" stop-color="#9c6def" />
+            <stop offset="1" stop-color="#a67af4" />
+          </linearGradient>
+        </defs>
+        <g id="p2-aca-environment-icon-part-3">
+          <g>
+            <path d="M8.617,8.644H.639V1.784A1.16,1.16,0,0,1,1.788.624H8.617ZM1.63,7.653h6V1.594H1.788a.158.158,0,0,0-.158.158h0Z" fill="#949494" />
+            <path d="M17.5,8.644H9.523V.624h6.828A1.16,1.16,0,0,1,17.5,1.784Zm-6.987-.991h6V1.784a.157.157,0,0,0-.123-.187.2.2,0,0,0-.035,0H10.513Z" fill="#949494" />
+            <path d="M8.617,17.485H1.788A1.149,1.149,0,0,1,.639,16.347V9.476H8.617ZM1.63,10.467v5.88a.158.158,0,0,0,.158.158H7.626V10.467Z" fill="#949494" />
+            <path d="M16.351,17.485H9.523V9.476H17.5v6.871A1.149,1.149,0,0,1,16.351,17.485Zm-5.838-.991h5.838a.157.157,0,0,0,.158-.158V10.467h-6Z" fill="#949494" />
+            <path d="M14.6,6.294a.294.294,0,0,0-.2-.278L9.044,4.205A.128.128,0,0,0,9,4.2H9a.132.132,0,0,0-.133.133v9.445A.133.133,0,0,0,9,13.911H9a.138.138,0,0,0,.049-.01l5.365-2.145a.292.292,0,0,0,.184-.272Z" fill="url(#p2-aca-environment-icon-part-1)" />
+            <path d="M8.966,4.2l-5.293.966a.161.161,0,0,0-.13.158V12.63a.16.16,0,0,0,.126.157L8.962,13.91a.161.161,0,0,0,.191-.121.22.22,0,0,0,0-.036V4.358A.16.16,0,0,0,9,4.2.163.163,0,0,0,8.966,4.2Z" fill="url(#p2-aca-environment-icon-part-2)" />
+            <path d="M6.52,5.656v6.8l1.842.3V5.335Zm-2.262.367v5.955l1.6.326V5.754Z" fill="#b796f9" opacity="0.5" />
+          </g>
+        </g>
+      </g>
+      <text font-family="Arial, &quot;Noto Sans JP&quot;, Meiryo, sans-serif" fill="#000" font-size="14px" x="60" y="-5" id="p2-aca-environment-label">Azure Container Apps environment</text>
+    </g>
+    <g id="p2-browser" aria-label="Browser" inkscape:label="Browser" data-kind="component" transform="translate(75 465)">
+      <title>Browser</title>
+      <rect fill="#CFE4FA" stroke="#0078D4" stroke-width="2" x="0" y="0" width="160" height="70" rx="10" id="p2-browser-card" />
+      <text font-family="Arial, &quot;Noto Sans JP&quot;, Meiryo, sans-serif" fill="#000" font-size="17px" font-weight="600" text-anchor="middle" x="80" y="41" id="p2-browser-label">Browser</text>
+    </g>
+    <g id="p2-bff" aria-label="BFF (Azure Container Apps)" inkscape:label="BFF (Azure Container Apps)" data-kind="component" transform="translate(360 475)">
+      <title>BFF (Azure Container Apps)</title>
+      <rect fill="#CFE4FA" stroke="#0078D4" stroke-width="2" x="0" y="0" width="180" height="60" rx="10" id="p2-bff-card" />
+      <g id="p2-bff-icon" aria-label="Azure Container Apps official icon" inkscape:label="Azure Container Apps official icon" data-kind="official-icon" transform="translate(8 6) scale(2.66667)">
+        <title>Azure Container Apps official icon</title>
+        <defs>
+          <linearGradient id="p2-bff-icon-part-1" x1="8.798" y1="8.703" x2="14.683" y2="8.703" gradientUnits="userSpaceOnUse">
+            <stop offset="0.001" stop-color="#773adc" />
+            <stop offset="1" stop-color="#552f99" />
+          </linearGradient>
+          <linearGradient id="p2-bff-icon-part-2" x1="5.764" y1="3.777" x2="5.764" y2="13.78" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#a67af4" />
+            <stop offset="0.999" stop-color="#773adc" />
+          </linearGradient>
+        </defs>
+        <g id="p2-bff-icon-part-3">
+          <g>
+            <g>
+              <g>
+                <path d="M16.932,11.578a8.448,8.448,0,0,1-7.95,5.59,8.15,8.15,0,0,1-2.33-.33,2.133,2.133,0,0,0,.18-.83c.01,0,.03.01.04.01a7.422,7.422,0,0,0,2.11.3,7.646,7.646,0,0,0,6.85-4.28l.01-.01Z" fill="#32bedd" />
+                <path d="M3.582,14.068a2.025,2.025,0,0,0-.64.56,8.6,8.6,0,0,1-1.67-2.44l1.04.23v.26a.6.6,0,0,0,.47.59l.14.03a6.136,6.136,0,0,0,.62.73Z" fill="#32bedd" />
+                <path d="M12.352.958a2.28,2.28,0,0,0-.27.81c-.02-.01-.05-.02-.07-.03a7.479,7.479,0,0,0-3.03-.63,7.643,7.643,0,0,0-5.9,2.8l-.29.06a.6.6,0,0,0-.48.58v.46l-1.02.19A8.454,8.454,0,0,1,8.982.268,8.6,8.6,0,0,1,12.352.958Z" fill="#32bedd" />
+                <path d="M16.872,5.7l-1.09-.38a6.6,6.6,0,0,0-.72-1.16c-.02-.03-.04-.05-.05-.07a2.083,2.083,0,0,0,.72-.45A7.81,7.81,0,0,1,16.872,5.7Z" fill="#32bedd" />
+                <path d="M10.072,11.908l2.54.56L8.672,14.1c-.02,0-.03.01-.05.01a.154.154,0,0,1-.15-.15V3.448a.154.154,0,0,1,.15-.15.09.09,0,0,1,.05.01l4.46,1.56-3.05.57a.565.565,0,0,0-.44.54v5.4A.537.537,0,0,0,10.072,11.908Z" fill="#fff" />
+                <g>
+                  <g id="p2-bff-icon-part-4">
+                    <path d="M1.1,5.668l1.21-.23v6.55l-1.23-.27-.99-.22a.111.111,0,0,1-.09-.12v-5.4a.12.12,0,0,1,.09-.12Z" fill="#a67af4" />
+                  </g>
+                  <g>
+                    <g id="p2-bff-icon-part-5">
+                      <g>
+                        <path d="M10.072,11.908l2.54.56L8.672,14.1c-.02,0-.03.01-.05.01a.154.154,0,0,1-.15-.15V3.448a.154.154,0,0,1,.15-.15.09.09,0,0,1,.05.01l4.46,1.56-3.05.57a.565.565,0,0,0-.44.54v5.4A.537.537,0,0,0,10.072,11.908Z" fill="url(#p2-bff-icon-part-1)" />
+                        <path d="M8.586,3.3,2.878,4.378a.177.177,0,0,0-.14.175V12.68a.177.177,0,0,0,.137.174L8.581,14.1a.176.176,0,0,0,.21-.174V3.478A.175.175,0,0,0,8.619,3.3Z" fill="url(#p2-bff-icon-part-2)" />
+                      </g>
+                    </g>
+                    <polygon points="5.948 4.921 5.948 12.483 7.934 12.814 7.934 4.564 5.948 4.921" fill="#b796f9" opacity="0.5" />
+                    <polygon points="3.509 5.329 3.509 11.954 5.238 12.317 5.238 5.031 3.509 5.329" fill="#b796f9" opacity="0.5" />
+                  </g>
+                </g>
+              </g>
+              <path d="M16,2.048a1.755,1.755,0,1,1-1.76-1.76A1.756,1.756,0,0,1,16,2.048Z" fill="#32bedd" />
+              <circle cx="4.65" cy="15.973" r="1.759" fill="#32bedd" />
+            </g>
+            <path d="M18,6.689v3.844a.222.222,0,0,1-.133.2l-.766.316-3.07,1.268-.011,0a.126.126,0,0,1-.038,0,.1.1,0,0,1-.1-.1V5.234a.1.1,0,0,1,.054-.088l0,0,.019,0a.031.031,0,0,1,.019,0,.055.055,0,0,1,.034.008l.011,0,.012,0L17.05,6.2l.8.282A.213.213,0,0,1,18,6.689Z" fill="#773adc" />
+            <path d="M13.959,5.14l-3.8.715a.118.118,0,0,0-.093.117v5.409a.118.118,0,0,0,.091.116l3.8.831a.115.115,0,0,0,.137-.09.109.109,0,0,0,0-.026V5.256a.117.117,0,0,0-.115-.118A.082.082,0,0,0,13.959,5.14Z" fill="#a67af4" />
+          </g>
+        </g>
+      </g>
+      <text font-family="Arial, &quot;Noto Sans JP&quot;, Meiryo, sans-serif" fill="#000" font-size="17px" font-weight="600" text-anchor="middle" x="120" y="25" id="p2-bff-label">BFF<tspan font-size="14px" font-weight="400" x="120" dy="20">session host</tspan>
+      </text>
+    </g>
+    <g id="p2-be" aria-label="BE (Azure Container Apps)" inkscape:label="BE (Azure Container Apps)" data-kind="component" transform="translate(760 475)">
+      <title>BE (Azure Container Apps)</title>
+      <rect fill="#F3F2F1" stroke="#ADB5BD" stroke-width="2" x="0" y="0" width="180" height="60" rx="10" id="p2-be-card" />
+      <g id="p2-be-icon" aria-label="Azure Container Apps official icon" inkscape:label="Azure Container Apps official icon" data-kind="official-icon" transform="translate(8 6) scale(2.66667)">
+        <title>Azure Container Apps official icon</title>
+        <defs>
+          <linearGradient id="p2-be-icon-part-1" x1="8.798" y1="8.703" x2="14.683" y2="8.703" gradientUnits="userSpaceOnUse">
+            <stop offset="0.001" stop-color="#773adc" />
+            <stop offset="1" stop-color="#552f99" />
+          </linearGradient>
+          <linearGradient id="p2-be-icon-part-2" x1="5.764" y1="3.777" x2="5.764" y2="13.78" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#a67af4" />
+            <stop offset="0.999" stop-color="#773adc" />
+          </linearGradient>
+        </defs>
+        <g id="p2-be-icon-part-3">
+          <g>
+            <g>
+              <g>
+                <path d="M16.932,11.578a8.448,8.448,0,0,1-7.95,5.59,8.15,8.15,0,0,1-2.33-.33,2.133,2.133,0,0,0,.18-.83c.01,0,.03.01.04.01a7.422,7.422,0,0,0,2.11.3,7.646,7.646,0,0,0,6.85-4.28l.01-.01Z" fill="#32bedd" />
+                <path d="M3.582,14.068a2.025,2.025,0,0,0-.64.56,8.6,8.6,0,0,1-1.67-2.44l1.04.23v.26a.6.6,0,0,0,.47.59l.14.03a6.136,6.136,0,0,0,.62.73Z" fill="#32bedd" />
+                <path d="M12.352.958a2.28,2.28,0,0,0-.27.81c-.02-.01-.05-.02-.07-.03a7.479,7.479,0,0,0-3.03-.63,7.643,7.643,0,0,0-5.9,2.8l-.29.06a.6.6,0,0,0-.48.58v.46l-1.02.19A8.454,8.454,0,0,1,8.982.268,8.6,8.6,0,0,1,12.352.958Z" fill="#32bedd" />
+                <path d="M16.872,5.7l-1.09-.38a6.6,6.6,0,0,0-.72-1.16c-.02-.03-.04-.05-.05-.07a2.083,2.083,0,0,0,.72-.45A7.81,7.81,0,0,1,16.872,5.7Z" fill="#32bedd" />
+                <path d="M10.072,11.908l2.54.56L8.672,14.1c-.02,0-.03.01-.05.01a.154.154,0,0,1-.15-.15V3.448a.154.154,0,0,1,.15-.15.09.09,0,0,1,.05.01l4.46,1.56-3.05.57a.565.565,0,0,0-.44.54v5.4A.537.537,0,0,0,10.072,11.908Z" fill="#fff" />
+                <g>
+                  <g id="p2-be-icon-part-4">
+                    <path d="M1.1,5.668l1.21-.23v6.55l-1.23-.27-.99-.22a.111.111,0,0,1-.09-.12v-5.4a.12.12,0,0,1,.09-.12Z" fill="#a67af4" />
+                  </g>
+                  <g>
+                    <g id="p2-be-icon-part-5">
+                      <g>
+                        <path d="M10.072,11.908l2.54.56L8.672,14.1c-.02,0-.03.01-.05.01a.154.154,0,0,1-.15-.15V3.448a.154.154,0,0,1,.15-.15.09.09,0,0,1,.05.01l4.46,1.56-3.05.57a.565.565,0,0,0-.44.54v5.4A.537.537,0,0,0,10.072,11.908Z" fill="url(#p2-be-icon-part-1)" />
+                        <path d="M8.586,3.3,2.878,4.378a.177.177,0,0,0-.14.175V12.68a.177.177,0,0,0,.137.174L8.581,14.1a.176.176,0,0,0,.21-.174V3.478A.175.175,0,0,0,8.619,3.3Z" fill="url(#p2-be-icon-part-2)" />
+                      </g>
+                    </g>
+                    <polygon points="5.948 4.921 5.948 12.483 7.934 12.814 7.934 4.564 5.948 4.921" fill="#b796f9" opacity="0.5" />
+                    <polygon points="3.509 5.329 3.509 11.954 5.238 12.317 5.238 5.031 3.509 5.329" fill="#b796f9" opacity="0.5" />
+                  </g>
+                </g>
+              </g>
+              <path d="M16,2.048a1.755,1.755,0,1,1-1.76-1.76A1.756,1.756,0,0,1,16,2.048Z" fill="#32bedd" />
+              <circle cx="4.65" cy="15.973" r="1.759" fill="#32bedd" />
+            </g>
+            <path d="M18,6.689v3.844a.222.222,0,0,1-.133.2l-.766.316-3.07,1.268-.011,0a.126.126,0,0,1-.038,0,.1.1,0,0,1-.1-.1V5.234a.1.1,0,0,1,.054-.088l0,0,.019,0a.031.031,0,0,1,.019,0,.055.055,0,0,1,.034.008l.011,0,.012,0L17.05,6.2l.8.282A.213.213,0,0,1,18,6.689Z" fill="#773adc" />
+            <path d="M13.959,5.14l-3.8.715a.118.118,0,0,0-.093.117v5.409a.118.118,0,0,0,.091.116l3.8.831a.115.115,0,0,0,.137-.09.109.109,0,0,0,0-.026V5.256a.117.117,0,0,0-.115-.118A.082.082,0,0,0,13.959,5.14Z" fill="#a67af4" />
+          </g>
+        </g>
+      </g>
+      <text font-family="Arial, &quot;Noto Sans JP&quot;, Meiryo, sans-serif" fill="#000" font-size="17px" font-weight="600" text-anchor="middle" x="120" y="25" id="p2-be-label">BE<tspan font-size="14px" font-weight="400" x="120" dy="20">HTTP tools API</tspan>
+      </text>
+    </g>
+    <g id="p2-voice-live" aria-label="Voice Live (Azure AI Services)" inkscape:label="Voice Live (Azure AI Services)" data-kind="component" transform="translate(1190 465)">
+      <title>Voice Live (Azure AI Services)</title>
+      <rect fill="#DFF6DD" stroke="#107C10" stroke-width="2" x="0" y="0" width="250" height="70" rx="10" id="p2-voice-live-card" />
+      <g id="p2-voice-live-icon" aria-label="Azure AI Services official icon" inkscape:label="Azure AI Services official icon" data-kind="official-icon" transform="translate(8 13) scale(2.44444)">
+        <title>Azure AI Services official icon</title>
+        <defs>
+          <linearGradient id="p2-voice-live-icon-part-2" x1="9" y1="19.13" x2="9" y2="-0.29" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#0078d4" />
+            <stop offset="0.16" stop-color="#1380da" />
+            <stop offset="0.53" stop-color="#3c91e5" />
+            <stop offset="0.82" stop-color="#559cec" />
+            <stop offset="1" stop-color="#5ea0ef" />
+          </linearGradient>
+        </defs>
+        <path d="M18,11.38A4,4,0,0,0,14.49,7.5,5.1,5.1,0,0,0,9.24,2.62,5.25,5.25,0,0,0,4.22,6,4.8,4.8,0,0,0,0,10.67a4.9,4.9,0,0,0,5.07,4.71l.44,0h8.21a.78.78,0,0,0,.22,0A4.1,4.1,0,0,0,18,11.38Z" fill="url(#p2-voice-live-icon-part-2)" />
+        <path d="M5.42,10.39H4.54a1.09,1.09,0,1,0,0,.49h.88a.2.2,0,0,1,.2.2v4.3h.49v-4.3A.69.69,0,0,0,5.42,10.39Zm-1.95.88a.64.64,0,1,1,.64-.64A.64.64,0,0,1,3.47,11.27Z" fill="#9cebff" />
+        <path d="M8.94,10.61v-1a.7.7,0,0,0-.7-.7H6.69a.2.2,0,0,1-.2-.2V3.4l-.23.12L6,3.66v5a.69.69,0,0,0,.69.69H8.24a.21.21,0,0,1,.21.21v1a1.08,1.08,0,0,0-.85,1.06,1.09,1.09,0,1,0,1.34-1.06Zm-.25,1.7h0a.64.64,0,1,1,.64-.64A.64.64,0,0,1,8.69,12.31Z" fill="#f2f2f2" />
+        <path d="M14.53,8.5a1.09,1.09,0,0,0-.25,2.15v.2a.21.21,0,0,1-.21.21h-2V7.54a.69.69,0,0,0-.69-.69H10.35A1.08,1.08,0,0,0,9.29,6a1.09,1.09,0,1,0,1.06,1.34h1.07a.2.2,0,0,1,.2.2v7.84h.49V11.55h2a.7.7,0,0,0,.7-.7v-.2a1.09,1.09,0,0,0,.85-1.06h0A1.09,1.09,0,0,0,14.53,8.5ZM9.29,7.73h0a.64.64,0,1,1,.64-.64A.64.64,0,0,1,9.29,7.73Zm5.24,2.5h0a.64.64,0,1,1,.63-.64A.64.64,0,0,1,14.53,10.23Z" fill="#9cebff" />
+      </g>
+      <text font-family="Arial, &quot;Noto Sans JP&quot;, Meiryo, sans-serif" fill="#000" font-size="17px" font-weight="600" text-anchor="middle" x="154" y="41" id="p2-voice-live-label">Voice Live<tspan font-size="14px" font-weight="400" x="154" dy="19">Azure AI Services</tspan>
+      </text>
+    </g>
+    <g id="p2-browser-bff" aria-label="Browser to BFF" inkscape:label="Browser to BFF" data-kind="connector">
+      <title>Browser to BFF</title>
+      <path fill="none" stroke="#F7630C" stroke-width="4" d="M235 500 H360" id="p2-browser-bff-line" />
+      <path id="p2-browser-bff-end" d="M328 480 L368 500 L328 520 Z" fill="#F7630C" stroke="none" />
+    </g>
+    <g id="p2-bff-voice-live" aria-label="BFF to Voice Live" inkscape:label="BFF to Voice Live" data-kind="connector">
+      <title>BFF to Voice Live</title>
+      <path fill="none" stroke="#F7630C" stroke-width="4" d="M540 500 V460 H1190 V500" id="p2-bff-voice-live-line" />
+      <path id="p2-bff-voice-live-end" d="M1210 468 L1190 508 L1170 468 Z" fill="#F7630C" stroke="none" />
+      <text font-family="Arial, &quot;Noto Sans JP&quot;, Meiryo, sans-serif" fill="#000" font-size="14px" x="715" y="455" id="p2-bff-voice-live-label-1">Voice Live WebSocket</text>
+    </g>
+    <g id="p2-bff-be" aria-label="BFF to BE HTTP tools API" inkscape:label="BFF to BE HTTP tools API" data-kind="connector">
+      <title>BFF to BE HTTP tools API</title>
+      <path fill="none" stroke="#495057" stroke-width="2" stroke-dasharray="7 6" d="M540 520 H760" id="p2-bff-be-line" />
+      <path id="p2-bff-be-end" d="M744 510 L764 520 L744 530 Z" fill="#495057" stroke="none" />
+      <text font-family="Arial, &quot;Noto Sans JP&quot;, Meiryo, sans-serif" fill="#000" font-size="14px" x="580" y="548" id="p2-bff-be-label-1">短い要求のみ</text>
+    </g>
+  </g>
+  <g id="p3a" aria-label="P3a WebRTC直結、HTTP署名のみ" inkscape:label="P3a WebRTC直結、HTTP署名のみ" data-kind="pattern">
+    <title>P3a WebRTC直結、HTTP署名のみ</title>
+    <g id="p3a-panel" aria-label="P3A background" inkscape:label="P3A background">
+      <title>P3A background</title>
+      <rect fill="#fff" stroke="#ADB5BD" stroke-width="1.5" x="35" y="595" width="1530" height="205" rx="12" />
+    </g>
+    <g id="p3a-heading" aria-label="P3A title" inkscape:label="P3A title">
+      <title>P3A title</title>
+      <text font-family="Arial, &quot;Noto Sans JP&quot;, Meiryo, sans-serif" fill="#000" font-size="20px" font-weight="700" x="55" y="630">P3a  WebRTC 直結 + HTTP 署名のみ  |  ACA が保持: なし</text>
+    </g>
+    <g id="p3a-aca-environment" aria-label="Azure Container Apps environment" inkscape:label="Azure Container Apps environment" data-kind="component" transform="translate(310 665)">
+      <title>Azure Container Apps environment</title>
+      <rect fill="none" stroke="#0078D4" stroke-width="2" stroke-dasharray="8 6" x="0" y="0" width="700" height="115" rx="12" id="p3a-aca-environment-card" />
+      <g id="p3a-aca-environment-icon" aria-label="Azure Container Apps environment official icon" inkscape:label="Azure Container Apps environment official icon" data-kind="official-icon" transform="translate(15 -2) scale(2.11111)">
+        <title>Azure Container Apps environment official icon</title>
+        <defs>
+          <linearGradient id="p3a-aca-environment-icon-part-1" x1="11.729" y1="4.88" x2="11.729" y2="13.099" gradientUnits="userSpaceOnUse">
+            <stop offset="0.001" stop-color="#773adc" />
+            <stop offset="0.528" stop-color="#6635bb" />
+            <stop offset="1" stop-color="#552f99" />
+          </linearGradient>
+          <linearGradient id="p3a-aca-environment-icon-part-2" x1="6.35" y1="13.914" x2="6.35" y2="4.198" gradientUnits="userSpaceOnUse">
+            <stop offset="0.001" stop-color="#773adc" />
+            <stop offset="0.307" stop-color="#793ddd" />
+            <stop offset="0.532" stop-color="#8046e1" />
+            <stop offset="0.731" stop-color="#8c56e7" />
+            <stop offset="0.915" stop-color="#9c6def" />
+            <stop offset="1" stop-color="#a67af4" />
+          </linearGradient>
+        </defs>
+        <g id="p3a-aca-environment-icon-part-3">
+          <g>
+            <path d="M8.617,8.644H.639V1.784A1.16,1.16,0,0,1,1.788.624H8.617ZM1.63,7.653h6V1.594H1.788a.158.158,0,0,0-.158.158h0Z" fill="#949494" />
+            <path d="M17.5,8.644H9.523V.624h6.828A1.16,1.16,0,0,1,17.5,1.784Zm-6.987-.991h6V1.784a.157.157,0,0,0-.123-.187.2.2,0,0,0-.035,0H10.513Z" fill="#949494" />
+            <path d="M8.617,17.485H1.788A1.149,1.149,0,0,1,.639,16.347V9.476H8.617ZM1.63,10.467v5.88a.158.158,0,0,0,.158.158H7.626V10.467Z" fill="#949494" />
+            <path d="M16.351,17.485H9.523V9.476H17.5v6.871A1.149,1.149,0,0,1,16.351,17.485Zm-5.838-.991h5.838a.157.157,0,0,0,.158-.158V10.467h-6Z" fill="#949494" />
+            <path d="M14.6,6.294a.294.294,0,0,0-.2-.278L9.044,4.205A.128.128,0,0,0,9,4.2H9a.132.132,0,0,0-.133.133v9.445A.133.133,0,0,0,9,13.911H9a.138.138,0,0,0,.049-.01l5.365-2.145a.292.292,0,0,0,.184-.272Z" fill="url(#p3a-aca-environment-icon-part-1)" />
+            <path d="M8.966,4.2l-5.293.966a.161.161,0,0,0-.13.158V12.63a.16.16,0,0,0,.126.157L8.962,13.91a.161.161,0,0,0,.191-.121.22.22,0,0,0,0-.036V4.358A.16.16,0,0,0,9,4.2.163.163,0,0,0,8.966,4.2Z" fill="url(#p3a-aca-environment-icon-part-2)" />
+            <path d="M6.52,5.656v6.8l1.842.3V5.335Zm-2.262.367v5.955l1.6.326V5.754Z" fill="#b796f9" opacity="0.5" />
+          </g>
+        </g>
+      </g>
+      <text font-family="Arial, &quot;Noto Sans JP&quot;, Meiryo, sans-serif" fill="#000" font-size="14px" x="60" y="15" id="p3a-aca-environment-label">Azure Container Apps environment</text>
+    </g>
+    <g id="p3a-browser" aria-label="Browser" inkscape:label="Browser" data-kind="component" transform="translate(75 680)">
+      <title>Browser</title>
+      <rect fill="#CFE4FA" stroke="#0078D4" stroke-width="2" x="0" y="0" width="160" height="70" rx="10" id="p3a-browser-card" />
+      <text font-family="Arial, &quot;Noto Sans JP&quot;, Meiryo, sans-serif" fill="#000" font-size="17px" font-weight="600" text-anchor="middle" x="80" y="41" id="p3a-browser-label">Browser</text>
+    </g>
+    <g id="p3a-bff" aria-label="BFF (Azure Container Apps)" inkscape:label="BFF (Azure Container Apps)" data-kind="component" transform="translate(360 700)">
+      <title>BFF (Azure Container Apps)</title>
+      <rect fill="#CFE4FA" stroke="#0078D4" stroke-width="2" x="0" y="0" width="180" height="60" rx="10" id="p3a-bff-card" />
+      <g id="p3a-bff-icon" aria-label="Azure Container Apps official icon" inkscape:label="Azure Container Apps official icon" data-kind="official-icon" transform="translate(8 6) scale(2.66667)">
+        <title>Azure Container Apps official icon</title>
+        <defs>
+          <linearGradient id="p3a-bff-icon-part-1" x1="8.798" y1="8.703" x2="14.683" y2="8.703" gradientUnits="userSpaceOnUse">
+            <stop offset="0.001" stop-color="#773adc" />
+            <stop offset="1" stop-color="#552f99" />
+          </linearGradient>
+          <linearGradient id="p3a-bff-icon-part-2" x1="5.764" y1="3.777" x2="5.764" y2="13.78" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#a67af4" />
+            <stop offset="0.999" stop-color="#773adc" />
+          </linearGradient>
+        </defs>
+        <g id="p3a-bff-icon-part-3">
+          <g>
+            <g>
+              <g>
+                <path d="M16.932,11.578a8.448,8.448,0,0,1-7.95,5.59,8.15,8.15,0,0,1-2.33-.33,2.133,2.133,0,0,0,.18-.83c.01,0,.03.01.04.01a7.422,7.422,0,0,0,2.11.3,7.646,7.646,0,0,0,6.85-4.28l.01-.01Z" fill="#32bedd" />
+                <path d="M3.582,14.068a2.025,2.025,0,0,0-.64.56,8.6,8.6,0,0,1-1.67-2.44l1.04.23v.26a.6.6,0,0,0,.47.59l.14.03a6.136,6.136,0,0,0,.62.73Z" fill="#32bedd" />
+                <path d="M12.352.958a2.28,2.28,0,0,0-.27.81c-.02-.01-.05-.02-.07-.03a7.479,7.479,0,0,0-3.03-.63,7.643,7.643,0,0,0-5.9,2.8l-.29.06a.6.6,0,0,0-.48.58v.46l-1.02.19A8.454,8.454,0,0,1,8.982.268,8.6,8.6,0,0,1,12.352.958Z" fill="#32bedd" />
+                <path d="M16.872,5.7l-1.09-.38a6.6,6.6,0,0,0-.72-1.16c-.02-.03-.04-.05-.05-.07a2.083,2.083,0,0,0,.72-.45A7.81,7.81,0,0,1,16.872,5.7Z" fill="#32bedd" />
+                <path d="M10.072,11.908l2.54.56L8.672,14.1c-.02,0-.03.01-.05.01a.154.154,0,0,1-.15-.15V3.448a.154.154,0,0,1,.15-.15.09.09,0,0,1,.05.01l4.46,1.56-3.05.57a.565.565,0,0,0-.44.54v5.4A.537.537,0,0,0,10.072,11.908Z" fill="#fff" />
+                <g>
+                  <g id="p3a-bff-icon-part-4">
+                    <path d="M1.1,5.668l1.21-.23v6.55l-1.23-.27-.99-.22a.111.111,0,0,1-.09-.12v-5.4a.12.12,0,0,1,.09-.12Z" fill="#a67af4" />
+                  </g>
+                  <g>
+                    <g id="p3a-bff-icon-part-5">
+                      <g>
+                        <path d="M10.072,11.908l2.54.56L8.672,14.1c-.02,0-.03.01-.05.01a.154.154,0,0,1-.15-.15V3.448a.154.154,0,0,1,.15-.15.09.09,0,0,1,.05.01l4.46,1.56-3.05.57a.565.565,0,0,0-.44.54v5.4A.537.537,0,0,0,10.072,11.908Z" fill="url(#p3a-bff-icon-part-1)" />
+                        <path d="M8.586,3.3,2.878,4.378a.177.177,0,0,0-.14.175V12.68a.177.177,0,0,0,.137.174L8.581,14.1a.176.176,0,0,0,.21-.174V3.478A.175.175,0,0,0,8.619,3.3Z" fill="url(#p3a-bff-icon-part-2)" />
+                      </g>
+                    </g>
+                    <polygon points="5.948 4.921 5.948 12.483 7.934 12.814 7.934 4.564 5.948 4.921" fill="#b796f9" opacity="0.5" />
+                    <polygon points="3.509 5.329 3.509 11.954 5.238 12.317 5.238 5.031 3.509 5.329" fill="#b796f9" opacity="0.5" />
+                  </g>
+                </g>
+              </g>
+              <path d="M16,2.048a1.755,1.755,0,1,1-1.76-1.76A1.756,1.756,0,0,1,16,2.048Z" fill="#32bedd" />
+              <circle cx="4.65" cy="15.973" r="1.759" fill="#32bedd" />
+            </g>
+            <path d="M18,6.689v3.844a.222.222,0,0,1-.133.2l-.766.316-3.07,1.268-.011,0a.126.126,0,0,1-.038,0,.1.1,0,0,1-.1-.1V5.234a.1.1,0,0,1,.054-.088l0,0,.019,0a.031.031,0,0,1,.019,0,.055.055,0,0,1,.034.008l.011,0,.012,0L17.05,6.2l.8.282A.213.213,0,0,1,18,6.689Z" fill="#773adc" />
+            <path d="M13.959,5.14l-3.8.715a.118.118,0,0,0-.093.117v5.409a.118.118,0,0,0,.091.116l3.8.831a.115.115,0,0,0,.137-.09.109.109,0,0,0,0-.026V5.256a.117.117,0,0,0-.115-.118A.082.082,0,0,0,13.959,5.14Z" fill="#a67af4" />
+          </g>
+        </g>
+      </g>
+      <text font-family="Arial, &quot;Noto Sans JP&quot;, Meiryo, sans-serif" fill="#000" font-size="17px" font-weight="600" text-anchor="middle" x="120" y="25" id="p3a-bff-label">BFF<tspan font-size="14px" font-weight="400" x="120" dy="20">HTTP relay</tspan>
+      </text>
+    </g>
+    <g id="p3a-be" aria-label="BE (Azure Container Apps)" inkscape:label="BE (Azure Container Apps)" data-kind="component" transform="translate(760 700)">
+      <title>BE (Azure Container Apps)</title>
+      <rect fill="#CFE4FA" stroke="#0078D4" stroke-width="2" x="0" y="0" width="180" height="60" rx="10" id="p3a-be-card" />
+      <g id="p3a-be-icon" aria-label="Azure Container Apps official icon" inkscape:label="Azure Container Apps official icon" data-kind="official-icon" transform="translate(8 6) scale(2.66667)">
+        <title>Azure Container Apps official icon</title>
+        <defs>
+          <linearGradient id="p3a-be-icon-part-1" x1="8.798" y1="8.703" x2="14.683" y2="8.703" gradientUnits="userSpaceOnUse">
+            <stop offset="0.001" stop-color="#773adc" />
+            <stop offset="1" stop-color="#552f99" />
+          </linearGradient>
+          <linearGradient id="p3a-be-icon-part-2" x1="5.764" y1="3.777" x2="5.764" y2="13.78" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#a67af4" />
+            <stop offset="0.999" stop-color="#773adc" />
+          </linearGradient>
+        </defs>
+        <g id="p3a-be-icon-part-3">
+          <g>
+            <g>
+              <g>
+                <path d="M16.932,11.578a8.448,8.448,0,0,1-7.95,5.59,8.15,8.15,0,0,1-2.33-.33,2.133,2.133,0,0,0,.18-.83c.01,0,.03.01.04.01a7.422,7.422,0,0,0,2.11.3,7.646,7.646,0,0,0,6.85-4.28l.01-.01Z" fill="#32bedd" />
+                <path d="M3.582,14.068a2.025,2.025,0,0,0-.64.56,8.6,8.6,0,0,1-1.67-2.44l1.04.23v.26a.6.6,0,0,0,.47.59l.14.03a6.136,6.136,0,0,0,.62.73Z" fill="#32bedd" />
+                <path d="M12.352.958a2.28,2.28,0,0,0-.27.81c-.02-.01-.05-.02-.07-.03a7.479,7.479,0,0,0-3.03-.63,7.643,7.643,0,0,0-5.9,2.8l-.29.06a.6.6,0,0,0-.48.58v.46l-1.02.19A8.454,8.454,0,0,1,8.982.268,8.6,8.6,0,0,1,12.352.958Z" fill="#32bedd" />
+                <path d="M16.872,5.7l-1.09-.38a6.6,6.6,0,0,0-.72-1.16c-.02-.03-.04-.05-.05-.07a2.083,2.083,0,0,0,.72-.45A7.81,7.81,0,0,1,16.872,5.7Z" fill="#32bedd" />
+                <path d="M10.072,11.908l2.54.56L8.672,14.1c-.02,0-.03.01-.05.01a.154.154,0,0,1-.15-.15V3.448a.154.154,0,0,1,.15-.15.09.09,0,0,1,.05.01l4.46,1.56-3.05.57a.565.565,0,0,0-.44.54v5.4A.537.537,0,0,0,10.072,11.908Z" fill="#fff" />
+                <g>
+                  <g id="p3a-be-icon-part-4">
+                    <path d="M1.1,5.668l1.21-.23v6.55l-1.23-.27-.99-.22a.111.111,0,0,1-.09-.12v-5.4a.12.12,0,0,1,.09-.12Z" fill="#a67af4" />
+                  </g>
+                  <g>
+                    <g id="p3a-be-icon-part-5">
+                      <g>
+                        <path d="M10.072,11.908l2.54.56L8.672,14.1c-.02,0-.03.01-.05.01a.154.154,0,0,1-.15-.15V3.448a.154.154,0,0,1,.15-.15.09.09,0,0,1,.05.01l4.46,1.56-3.05.57a.565.565,0,0,0-.44.54v5.4A.537.537,0,0,0,10.072,11.908Z" fill="url(#p3a-be-icon-part-1)" />
+                        <path d="M8.586,3.3,2.878,4.378a.177.177,0,0,0-.14.175V12.68a.177.177,0,0,0,.137.174L8.581,14.1a.176.176,0,0,0,.21-.174V3.478A.175.175,0,0,0,8.619,3.3Z" fill="url(#p3a-be-icon-part-2)" />
+                      </g>
+                    </g>
+                    <polygon points="5.948 4.921 5.948 12.483 7.934 12.814 7.934 4.564 5.948 4.921" fill="#b796f9" opacity="0.5" />
+                    <polygon points="3.509 5.329 3.509 11.954 5.238 12.317 5.238 5.031 3.509 5.329" fill="#b796f9" opacity="0.5" />
+                  </g>
+                </g>
+              </g>
+              <path d="M16,2.048a1.755,1.755,0,1,1-1.76-1.76A1.756,1.756,0,0,1,16,2.048Z" fill="#32bedd" />
+              <circle cx="4.65" cy="15.973" r="1.759" fill="#32bedd" />
+            </g>
+            <path d="M18,6.689v3.844a.222.222,0,0,1-.133.2l-.766.316-3.07,1.268-.011,0a.126.126,0,0,1-.038,0,.1.1,0,0,1-.1-.1V5.234a.1.1,0,0,1,.054-.088l0,0,.019,0a.031.031,0,0,1,.019,0,.055.055,0,0,1,.034.008l.011,0,.012,0L17.05,6.2l.8.282A.213.213,0,0,1,18,6.689Z" fill="#773adc" />
+            <path d="M13.959,5.14l-3.8.715a.118.118,0,0,0-.093.117v5.409a.118.118,0,0,0,.091.116l3.8.831a.115.115,0,0,0,.137-.09.109.109,0,0,0,0-.026V5.256a.117.117,0,0,0-.115-.118A.082.082,0,0,0,13.959,5.14Z" fill="#a67af4" />
+          </g>
+        </g>
+      </g>
+      <text font-family="Arial, &quot;Noto Sans JP&quot;, Meiryo, sans-serif" fill="#000" font-size="17px" font-weight="600" text-anchor="middle" x="120" y="25" id="p3a-be-label">BE<tspan font-size="14px" font-weight="400" x="120" dy="20">HTTP signing</tspan>
+      </text>
+    </g>
+    <g id="p3a-voice-live" aria-label="Voice Live (Azure AI Services)" inkscape:label="Voice Live (Azure AI Services)" data-kind="component" transform="translate(1190 680)">
+      <title>Voice Live (Azure AI Services)</title>
+      <rect fill="#DFF6DD" stroke="#107C10" stroke-width="2" x="0" y="0" width="250" height="70" rx="10" id="p3a-voice-live-card" />
+      <g id="p3a-voice-live-icon" aria-label="Azure AI Services official icon" inkscape:label="Azure AI Services official icon" data-kind="official-icon" transform="translate(8 13) scale(2.44444)">
+        <title>Azure AI Services official icon</title>
+        <defs>
+          <linearGradient id="p3a-voice-live-icon-part-2" x1="9" y1="19.13" x2="9" y2="-0.29" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#0078d4" />
+            <stop offset="0.16" stop-color="#1380da" />
+            <stop offset="0.53" stop-color="#3c91e5" />
+            <stop offset="0.82" stop-color="#559cec" />
+            <stop offset="1" stop-color="#5ea0ef" />
+          </linearGradient>
+        </defs>
+        <path d="M18,11.38A4,4,0,0,0,14.49,7.5,5.1,5.1,0,0,0,9.24,2.62,5.25,5.25,0,0,0,4.22,6,4.8,4.8,0,0,0,0,10.67a4.9,4.9,0,0,0,5.07,4.71l.44,0h8.21a.78.78,0,0,0,.22,0A4.1,4.1,0,0,0,18,11.38Z" fill="url(#p3a-voice-live-icon-part-2)" />
+        <path d="M5.42,10.39H4.54a1.09,1.09,0,1,0,0,.49h.88a.2.2,0,0,1,.2.2v4.3h.49v-4.3A.69.69,0,0,0,5.42,10.39Zm-1.95.88a.64.64,0,1,1,.64-.64A.64.64,0,0,1,3.47,11.27Z" fill="#9cebff" />
+        <path d="M8.94,10.61v-1a.7.7,0,0,0-.7-.7H6.69a.2.2,0,0,1-.2-.2V3.4l-.23.12L6,3.66v5a.69.69,0,0,0,.69.69H8.24a.21.21,0,0,1,.21.21v1a1.08,1.08,0,0,0-.85,1.06,1.09,1.09,0,1,0,1.34-1.06Zm-.25,1.7h0a.64.64,0,1,1,.64-.64A.64.64,0,0,1,8.69,12.31Z" fill="#f2f2f2" />
+        <path d="M14.53,8.5a1.09,1.09,0,0,0-.25,2.15v.2a.21.21,0,0,1-.21.21h-2V7.54a.69.69,0,0,0-.69-.69H10.35A1.08,1.08,0,0,0,9.29,6a1.09,1.09,0,1,0,1.06,1.34h1.07a.2.2,0,0,1,.2.2v7.84h.49V11.55h2a.7.7,0,0,0,.7-.7v-.2a1.09,1.09,0,0,0,.85-1.06h0A1.09,1.09,0,0,0,14.53,8.5ZM9.29,7.73h0a.64.64,0,1,1,.64-.64A.64.64,0,0,1,9.29,7.73Zm5.24,2.5h0a.64.64,0,1,1,.63-.64A.64.64,0,0,1,14.53,10.23Z" fill="#9cebff" />
+      </g>
+      <text font-family="Arial, &quot;Noto Sans JP&quot;, Meiryo, sans-serif" fill="#000" font-size="17px" font-weight="600" text-anchor="middle" x="154" y="41" id="p3a-voice-live-label">Voice Live<tspan font-size="14px" font-weight="400" x="154" dy="19">Azure AI Services</tspan>
+      </text>
+    </g>
+    <g id="p3a-webrtc-audio" aria-label="Direct WebRTC audio" inkscape:label="Direct WebRTC audio" data-kind="connector">
+      <title>Direct WebRTC audio</title>
+      <path fill="none" stroke="#0078D4" stroke-width="4" stroke-dasharray="9 7" d="M235 715 V655 H1190 V715" id="p3a-webrtc-audio-line" />
+      <path id="p3a-webrtc-audio-start" d="M255 683 L235 723 L215 683 Z" fill="#0078D4" stroke="none" />
+      <path id="p3a-webrtc-audio-end" d="M1210 683 L1190 723 L1170 683 Z" fill="#0078D4" stroke="none" />
+    </g>
+    <g id="p3a-browser-bff" aria-label="Browser to BFF signaling" inkscape:label="Browser to BFF signaling" data-kind="connector">
+      <title>Browser to BFF signaling</title>
+      <path fill="none" stroke="#495057" stroke-width="2" stroke-dasharray="7 6" d="M235 740 H360" id="p3a-browser-bff-line" />
+      <path id="p3a-browser-bff-end" d="M344 730 L364 740 L344 750 Z" fill="#495057" stroke="none" />
+    </g>
+    <g id="p3a-bff-be" aria-label="BFF to BE signaling" inkscape:label="BFF to BE signaling" data-kind="connector">
+      <title>BFF to BE signaling</title>
+      <path fill="none" stroke="#495057" stroke-width="2" stroke-dasharray="7 6" d="M540 740 H760" id="p3a-bff-be-line" />
+      <path id="p3a-bff-be-end" d="M744 730 L764 740 L744 750 Z" fill="#495057" stroke="none" />
+    </g>
+    <g id="p3a-be-voice-live" aria-label="BE to Voice Live HTTP signaling" inkscape:label="BE to Voice Live HTTP signaling" data-kind="connector">
+      <title>BE to Voice Live HTTP signaling</title>
+      <path fill="none" stroke="#495057" stroke-width="2" stroke-dasharray="7 6" d="M940 740 H1190" id="p3a-be-voice-live-line" />
+      <path id="p3a-be-voice-live-end" d="M1174 730 L1194 740 L1174 750 Z" fill="#495057" stroke="none" />
+    </g>
+    <g id="p3a-signaling-note" aria-label="HTTP SDP signaling note" inkscape:label="HTTP SDP signaling note">
+      <title>HTTP SDP signaling note</title>
+      <text font-family="Arial, &quot;Noto Sans JP&quot;, Meiryo, sans-serif" fill="#000" font-size="14px" x="370" y="796">SDP 署名・交換は短時間の HTTP 要求</text>
+    </g>
+  </g>
+  <g id="p3b" aria-label="P3b WebRTC直結とBE sideband" inkscape:label="P3b WebRTC直結とBE sideband" data-kind="pattern">
+    <title>P3b WebRTC直結とBE sideband</title>
+    <g id="p3b-panel" aria-label="P3B background" inkscape:label="P3B background">
+      <title>P3B background</title>
+      <rect fill="#fff" stroke="#ADB5BD" stroke-width="1.5" x="35" y="815" width="1530" height="205" rx="12" />
+    </g>
+    <g id="p3b-heading" aria-label="P3B title" inkscape:label="P3B title">
+      <title>P3B title</title>
+      <text font-family="Arial, &quot;Noto Sans JP&quot;, Meiryo, sans-serif" fill="#000" font-size="20px" font-weight="700" x="55" y="850">P3b  WebRTC 直結 + sideband  |  ACA が保持: BE の制御 WebSocket</text>
+    </g>
+    <g id="p3b-aca-environment" aria-label="Azure Container Apps environment" inkscape:label="Azure Container Apps environment" data-kind="component" transform="translate(310 885)">
+      <title>Azure Container Apps environment</title>
+      <rect fill="none" stroke="#0078D4" stroke-width="2" stroke-dasharray="8 6" x="0" y="0" width="700" height="115" rx="12" id="p3b-aca-environment-card" />
+      <g id="p3b-aca-environment-icon" aria-label="Azure Container Apps environment official icon" inkscape:label="Azure Container Apps environment official icon" data-kind="official-icon" transform="translate(15 -2) scale(2.11111)">
+        <title>Azure Container Apps environment official icon</title>
+        <defs>
+          <linearGradient id="p3b-aca-environment-icon-part-1" x1="11.729" y1="4.88" x2="11.729" y2="13.099" gradientUnits="userSpaceOnUse">
+            <stop offset="0.001" stop-color="#773adc" />
+            <stop offset="0.528" stop-color="#6635bb" />
+            <stop offset="1" stop-color="#552f99" />
+          </linearGradient>
+          <linearGradient id="p3b-aca-environment-icon-part-2" x1="6.35" y1="13.914" x2="6.35" y2="4.198" gradientUnits="userSpaceOnUse">
+            <stop offset="0.001" stop-color="#773adc" />
+            <stop offset="0.307" stop-color="#793ddd" />
+            <stop offset="0.532" stop-color="#8046e1" />
+            <stop offset="0.731" stop-color="#8c56e7" />
+            <stop offset="0.915" stop-color="#9c6def" />
+            <stop offset="1" stop-color="#a67af4" />
+          </linearGradient>
+        </defs>
+        <g id="p3b-aca-environment-icon-part-3">
+          <g>
+            <path d="M8.617,8.644H.639V1.784A1.16,1.16,0,0,1,1.788.624H8.617ZM1.63,7.653h6V1.594H1.788a.158.158,0,0,0-.158.158h0Z" fill="#949494" />
+            <path d="M17.5,8.644H9.523V.624h6.828A1.16,1.16,0,0,1,17.5,1.784Zm-6.987-.991h6V1.784a.157.157,0,0,0-.123-.187.2.2,0,0,0-.035,0H10.513Z" fill="#949494" />
+            <path d="M8.617,17.485H1.788A1.149,1.149,0,0,1,.639,16.347V9.476H8.617ZM1.63,10.467v5.88a.158.158,0,0,0,.158.158H7.626V10.467Z" fill="#949494" />
+            <path d="M16.351,17.485H9.523V9.476H17.5v6.871A1.149,1.149,0,0,1,16.351,17.485Zm-5.838-.991h5.838a.157.157,0,0,0,.158-.158V10.467h-6Z" fill="#949494" />
+            <path d="M14.6,6.294a.294.294,0,0,0-.2-.278L9.044,4.205A.128.128,0,0,0,9,4.2H9a.132.132,0,0,0-.133.133v9.445A.133.133,0,0,0,9,13.911H9a.138.138,0,0,0,.049-.01l5.365-2.145a.292.292,0,0,0,.184-.272Z" fill="url(#p3b-aca-environment-icon-part-1)" />
+            <path d="M8.966,4.2l-5.293.966a.161.161,0,0,0-.13.158V12.63a.16.16,0,0,0,.126.157L8.962,13.91a.161.161,0,0,0,.191-.121.22.22,0,0,0,0-.036V4.358A.16.16,0,0,0,9,4.2.163.163,0,0,0,8.966,4.2Z" fill="url(#p3b-aca-environment-icon-part-2)" />
+            <path d="M6.52,5.656v6.8l1.842.3V5.335Zm-2.262.367v5.955l1.6.326V5.754Z" fill="#b796f9" opacity="0.5" />
+          </g>
+        </g>
+      </g>
+      <text font-family="Arial, &quot;Noto Sans JP&quot;, Meiryo, sans-serif" fill="#000" font-size="14px" x="60" y="15" id="p3b-aca-environment-label">Azure Container Apps environment</text>
+    </g>
+    <g id="p3b-browser" aria-label="Browser" inkscape:label="Browser" data-kind="component" transform="translate(75 900)">
+      <title>Browser</title>
+      <rect fill="#CFE4FA" stroke="#0078D4" stroke-width="2" x="0" y="0" width="160" height="70" rx="10" id="p3b-browser-card" />
+      <text font-family="Arial, &quot;Noto Sans JP&quot;, Meiryo, sans-serif" fill="#000" font-size="17px" font-weight="600" text-anchor="middle" x="80" y="41" id="p3b-browser-label">Browser</text>
+    </g>
+    <g id="p3b-bff" aria-label="BFF (Azure Container Apps)" inkscape:label="BFF (Azure Container Apps)" data-kind="component" transform="translate(360 920)">
+      <title>BFF (Azure Container Apps)</title>
+      <rect fill="#CFE4FA" stroke="#0078D4" stroke-width="2" x="0" y="0" width="180" height="60" rx="10" id="p3b-bff-card" />
+      <g id="p3b-bff-icon" aria-label="Azure Container Apps official icon" inkscape:label="Azure Container Apps official icon" data-kind="official-icon" transform="translate(8 6) scale(2.66667)">
+        <title>Azure Container Apps official icon</title>
+        <defs>
+          <linearGradient id="p3b-bff-icon-part-1" x1="8.798" y1="8.703" x2="14.683" y2="8.703" gradientUnits="userSpaceOnUse">
+            <stop offset="0.001" stop-color="#773adc" />
+            <stop offset="1" stop-color="#552f99" />
+          </linearGradient>
+          <linearGradient id="p3b-bff-icon-part-2" x1="5.764" y1="3.777" x2="5.764" y2="13.78" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#a67af4" />
+            <stop offset="0.999" stop-color="#773adc" />
+          </linearGradient>
+        </defs>
+        <g id="p3b-bff-icon-part-3">
+          <g>
+            <g>
+              <g>
+                <path d="M16.932,11.578a8.448,8.448,0,0,1-7.95,5.59,8.15,8.15,0,0,1-2.33-.33,2.133,2.133,0,0,0,.18-.83c.01,0,.03.01.04.01a7.422,7.422,0,0,0,2.11.3,7.646,7.646,0,0,0,6.85-4.28l.01-.01Z" fill="#32bedd" />
+                <path d="M3.582,14.068a2.025,2.025,0,0,0-.64.56,8.6,8.6,0,0,1-1.67-2.44l1.04.23v.26a.6.6,0,0,0,.47.59l.14.03a6.136,6.136,0,0,0,.62.73Z" fill="#32bedd" />
+                <path d="M12.352.958a2.28,2.28,0,0,0-.27.81c-.02-.01-.05-.02-.07-.03a7.479,7.479,0,0,0-3.03-.63,7.643,7.643,0,0,0-5.9,2.8l-.29.06a.6.6,0,0,0-.48.58v.46l-1.02.19A8.454,8.454,0,0,1,8.982.268,8.6,8.6,0,0,1,12.352.958Z" fill="#32bedd" />
+                <path d="M16.872,5.7l-1.09-.38a6.6,6.6,0,0,0-.72-1.16c-.02-.03-.04-.05-.05-.07a2.083,2.083,0,0,0,.72-.45A7.81,7.81,0,0,1,16.872,5.7Z" fill="#32bedd" />
+                <path d="M10.072,11.908l2.54.56L8.672,14.1c-.02,0-.03.01-.05.01a.154.154,0,0,1-.15-.15V3.448a.154.154,0,0,1,.15-.15.09.09,0,0,1,.05.01l4.46,1.56-3.05.57a.565.565,0,0,0-.44.54v5.4A.537.537,0,0,0,10.072,11.908Z" fill="#fff" />
+                <g>
+                  <g id="p3b-bff-icon-part-4">
+                    <path d="M1.1,5.668l1.21-.23v6.55l-1.23-.27-.99-.22a.111.111,0,0,1-.09-.12v-5.4a.12.12,0,0,1,.09-.12Z" fill="#a67af4" />
+                  </g>
+                  <g>
+                    <g id="p3b-bff-icon-part-5">
+                      <g>
+                        <path d="M10.072,11.908l2.54.56L8.672,14.1c-.02,0-.03.01-.05.01a.154.154,0,0,1-.15-.15V3.448a.154.154,0,0,1,.15-.15.09.09,0,0,1,.05.01l4.46,1.56-3.05.57a.565.565,0,0,0-.44.54v5.4A.537.537,0,0,0,10.072,11.908Z" fill="url(#p3b-bff-icon-part-1)" />
+                        <path d="M8.586,3.3,2.878,4.378a.177.177,0,0,0-.14.175V12.68a.177.177,0,0,0,.137.174L8.581,14.1a.176.176,0,0,0,.21-.174V3.478A.175.175,0,0,0,8.619,3.3Z" fill="url(#p3b-bff-icon-part-2)" />
+                      </g>
+                    </g>
+                    <polygon points="5.948 4.921 5.948 12.483 7.934 12.814 7.934 4.564 5.948 4.921" fill="#b796f9" opacity="0.5" />
+                    <polygon points="3.509 5.329 3.509 11.954 5.238 12.317 5.238 5.031 3.509 5.329" fill="#b796f9" opacity="0.5" />
+                  </g>
+                </g>
+              </g>
+              <path d="M16,2.048a1.755,1.755,0,1,1-1.76-1.76A1.756,1.756,0,0,1,16,2.048Z" fill="#32bedd" />
+              <circle cx="4.65" cy="15.973" r="1.759" fill="#32bedd" />
+            </g>
+            <path d="M18,6.689v3.844a.222.222,0,0,1-.133.2l-.766.316-3.07,1.268-.011,0a.126.126,0,0,1-.038,0,.1.1,0,0,1-.1-.1V5.234a.1.1,0,0,1,.054-.088l0,0,.019,0a.031.031,0,0,1,.019,0,.055.055,0,0,1,.034.008l.011,0,.012,0L17.05,6.2l.8.282A.213.213,0,0,1,18,6.689Z" fill="#773adc" />
+            <path d="M13.959,5.14l-3.8.715a.118.118,0,0,0-.093.117v5.409a.118.118,0,0,0,.091.116l3.8.831a.115.115,0,0,0,.137-.09.109.109,0,0,0,0-.026V5.256a.117.117,0,0,0-.115-.118A.082.082,0,0,0,13.959,5.14Z" fill="#a67af4" />
+          </g>
+        </g>
+      </g>
+      <text font-family="Arial, &quot;Noto Sans JP&quot;, Meiryo, sans-serif" fill="#000" font-size="17px" font-weight="600" text-anchor="middle" x="120" y="25" id="p3b-bff-label">BFF<tspan font-size="14px" font-weight="400" x="120" dy="20">HTTP relay</tspan>
+      </text>
+    </g>
+    <g id="p3b-be" aria-label="BE (Azure Container Apps)" inkscape:label="BE (Azure Container Apps)" data-kind="component" transform="translate(760 920)">
+      <title>BE (Azure Container Apps)</title>
+      <rect fill="#CFE4FA" stroke="#0078D4" stroke-width="2" x="0" y="0" width="180" height="60" rx="10" id="p3b-be-card" />
+      <g id="p3b-be-icon" aria-label="Azure Container Apps official icon" inkscape:label="Azure Container Apps official icon" data-kind="official-icon" transform="translate(8 6) scale(2.66667)">
+        <title>Azure Container Apps official icon</title>
+        <defs>
+          <linearGradient id="p3b-be-icon-part-1" x1="8.798" y1="8.703" x2="14.683" y2="8.703" gradientUnits="userSpaceOnUse">
+            <stop offset="0.001" stop-color="#773adc" />
+            <stop offset="1" stop-color="#552f99" />
+          </linearGradient>
+          <linearGradient id="p3b-be-icon-part-2" x1="5.764" y1="3.777" x2="5.764" y2="13.78" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#a67af4" />
+            <stop offset="0.999" stop-color="#773adc" />
+          </linearGradient>
+        </defs>
+        <g id="p3b-be-icon-part-3">
+          <g>
+            <g>
+              <g>
+                <path d="M16.932,11.578a8.448,8.448,0,0,1-7.95,5.59,8.15,8.15,0,0,1-2.33-.33,2.133,2.133,0,0,0,.18-.83c.01,0,.03.01.04.01a7.422,7.422,0,0,0,2.11.3,7.646,7.646,0,0,0,6.85-4.28l.01-.01Z" fill="#32bedd" />
+                <path d="M3.582,14.068a2.025,2.025,0,0,0-.64.56,8.6,8.6,0,0,1-1.67-2.44l1.04.23v.26a.6.6,0,0,0,.47.59l.14.03a6.136,6.136,0,0,0,.62.73Z" fill="#32bedd" />
+                <path d="M12.352.958a2.28,2.28,0,0,0-.27.81c-.02-.01-.05-.02-.07-.03a7.479,7.479,0,0,0-3.03-.63,7.643,7.643,0,0,0-5.9,2.8l-.29.06a.6.6,0,0,0-.48.58v.46l-1.02.19A8.454,8.454,0,0,1,8.982.268,8.6,8.6,0,0,1,12.352.958Z" fill="#32bedd" />
+                <path d="M16.872,5.7l-1.09-.38a6.6,6.6,0,0,0-.72-1.16c-.02-.03-.04-.05-.05-.07a2.083,2.083,0,0,0,.72-.45A7.81,7.81,0,0,1,16.872,5.7Z" fill="#32bedd" />
+                <path d="M10.072,11.908l2.54.56L8.672,14.1c-.02,0-.03.01-.05.01a.154.154,0,0,1-.15-.15V3.448a.154.154,0,0,1,.15-.15.09.09,0,0,1,.05.01l4.46,1.56-3.05.57a.565.565,0,0,0-.44.54v5.4A.537.537,0,0,0,10.072,11.908Z" fill="#fff" />
+                <g>
+                  <g id="p3b-be-icon-part-4">
+                    <path d="M1.1,5.668l1.21-.23v6.55l-1.23-.27-.99-.22a.111.111,0,0,1-.09-.12v-5.4a.12.12,0,0,1,.09-.12Z" fill="#a67af4" />
+                  </g>
+                  <g>
+                    <g id="p3b-be-icon-part-5">
+                      <g>
+                        <path d="M10.072,11.908l2.54.56L8.672,14.1c-.02,0-.03.01-.05.01a.154.154,0,0,1-.15-.15V3.448a.154.154,0,0,1,.15-.15.09.09,0,0,1,.05.01l4.46,1.56-3.05.57a.565.565,0,0,0-.44.54v5.4A.537.537,0,0,0,10.072,11.908Z" fill="url(#p3b-be-icon-part-1)" />
+                        <path d="M8.586,3.3,2.878,4.378a.177.177,0,0,0-.14.175V12.68a.177.177,0,0,0,.137.174L8.581,14.1a.176.176,0,0,0,.21-.174V3.478A.175.175,0,0,0,8.619,3.3Z" fill="url(#p3b-be-icon-part-2)" />
+                      </g>
+                    </g>
+                    <polygon points="5.948 4.921 5.948 12.483 7.934 12.814 7.934 4.564 5.948 4.921" fill="#b796f9" opacity="0.5" />
+                    <polygon points="3.509 5.329 3.509 11.954 5.238 12.317 5.238 5.031 3.509 5.329" fill="#b796f9" opacity="0.5" />
+                  </g>
+                </g>
+              </g>
+              <path d="M16,2.048a1.755,1.755,0,1,1-1.76-1.76A1.756,1.756,0,0,1,16,2.048Z" fill="#32bedd" />
+              <circle cx="4.65" cy="15.973" r="1.759" fill="#32bedd" />
+            </g>
+            <path d="M18,6.689v3.844a.222.222,0,0,1-.133.2l-.766.316-3.07,1.268-.011,0a.126.126,0,0,1-.038,0,.1.1,0,0,1-.1-.1V5.234a.1.1,0,0,1,.054-.088l0,0,.019,0a.031.031,0,0,1,.019,0,.055.055,0,0,1,.034.008l.011,0,.012,0L17.05,6.2l.8.282A.213.213,0,0,1,18,6.689Z" fill="#773adc" />
+            <path d="M13.959,5.14l-3.8.715a.118.118,0,0,0-.093.117v5.409a.118.118,0,0,0,.091.116l3.8.831a.115.115,0,0,0,.137-.09.109.109,0,0,0,0-.026V5.256a.117.117,0,0,0-.115-.118A.082.082,0,0,0,13.959,5.14Z" fill="#a67af4" />
+          </g>
+        </g>
+      </g>
+      <text font-family="Arial, &quot;Noto Sans JP&quot;, Meiryo, sans-serif" fill="#000" font-size="17px" font-weight="600" text-anchor="middle" x="120" y="25" id="p3b-be-label">BE<tspan font-size="14px" font-weight="400" x="120" dy="20">sideband control</tspan>
+      </text>
+    </g>
+    <g id="p3b-voice-live" aria-label="Voice Live (Azure AI Services)" inkscape:label="Voice Live (Azure AI Services)" data-kind="component" transform="translate(1190 900)">
+      <title>Voice Live (Azure AI Services)</title>
+      <rect fill="#DFF6DD" stroke="#107C10" stroke-width="2" x="0" y="0" width="250" height="70" rx="10" id="p3b-voice-live-card" />
+      <g id="p3b-voice-live-icon" aria-label="Azure AI Services official icon" inkscape:label="Azure AI Services official icon" data-kind="official-icon" transform="translate(8 13) scale(2.44444)">
+        <title>Azure AI Services official icon</title>
+        <defs>
+          <linearGradient id="p3b-voice-live-icon-part-2" x1="9" y1="19.13" x2="9" y2="-0.29" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#0078d4" />
+            <stop offset="0.16" stop-color="#1380da" />
+            <stop offset="0.53" stop-color="#3c91e5" />
+            <stop offset="0.82" stop-color="#559cec" />
+            <stop offset="1" stop-color="#5ea0ef" />
+          </linearGradient>
+        </defs>
+        <path d="M18,11.38A4,4,0,0,0,14.49,7.5,5.1,5.1,0,0,0,9.24,2.62,5.25,5.25,0,0,0,4.22,6,4.8,4.8,0,0,0,0,10.67a4.9,4.9,0,0,0,5.07,4.71l.44,0h8.21a.78.78,0,0,0,.22,0A4.1,4.1,0,0,0,18,11.38Z" fill="url(#p3b-voice-live-icon-part-2)" />
+        <path d="M5.42,10.39H4.54a1.09,1.09,0,1,0,0,.49h.88a.2.2,0,0,1,.2.2v4.3h.49v-4.3A.69.69,0,0,0,5.42,10.39Zm-1.95.88a.64.64,0,1,1,.64-.64A.64.64,0,0,1,3.47,11.27Z" fill="#9cebff" />
+        <path d="M8.94,10.61v-1a.7.7,0,0,0-.7-.7H6.69a.2.2,0,0,1-.2-.2V3.4l-.23.12L6,3.66v5a.69.69,0,0,0,.69.69H8.24a.21.21,0,0,1,.21.21v1a1.08,1.08,0,0,0-.85,1.06,1.09,1.09,0,1,0,1.34-1.06Zm-.25,1.7h0a.64.64,0,1,1,.64-.64A.64.64,0,0,1,8.69,12.31Z" fill="#f2f2f2" />
+        <path d="M14.53,8.5a1.09,1.09,0,0,0-.25,2.15v.2a.21.21,0,0,1-.21.21h-2V7.54a.69.69,0,0,0-.69-.69H10.35A1.08,1.08,0,0,0,9.29,6a1.09,1.09,0,1,0,1.06,1.34h1.07a.2.2,0,0,1,.2.2v7.84h.49V11.55h2a.7.7,0,0,0,.7-.7v-.2a1.09,1.09,0,0,0,.85-1.06h0A1.09,1.09,0,0,0,14.53,8.5ZM9.29,7.73h0a.64.64,0,1,1,.64-.64A.64.64,0,0,1,9.29,7.73Zm5.24,2.5h0a.64.64,0,1,1,.63-.64A.64.64,0,0,1,14.53,10.23Z" fill="#9cebff" />
+      </g>
+      <text font-family="Arial, &quot;Noto Sans JP&quot;, Meiryo, sans-serif" fill="#000" font-size="17px" font-weight="600" text-anchor="middle" x="154" y="41" id="p3b-voice-live-label">Voice Live<tspan font-size="14px" font-weight="400" x="154" dy="19">Azure AI Services</tspan>
+      </text>
+    </g>
+    <g id="p3b-webrtc-audio" aria-label="Direct WebRTC audio" inkscape:label="Direct WebRTC audio" data-kind="connector">
+      <title>Direct WebRTC audio</title>
+      <path fill="none" stroke="#0078D4" stroke-width="4" stroke-dasharray="9 7" d="M235 935 V875 H1190 V935" id="p3b-webrtc-audio-line" />
+      <path id="p3b-webrtc-audio-start" d="M255 903 L235 943 L215 903 Z" fill="#0078D4" stroke="none" />
+      <path id="p3b-webrtc-audio-end" d="M1210 903 L1190 943 L1170 903 Z" fill="#0078D4" stroke="none" />
+    </g>
+    <g id="p3b-browser-bff" aria-label="Browser to BFF signaling" inkscape:label="Browser to BFF signaling" data-kind="connector">
+      <title>Browser to BFF signaling</title>
+      <path fill="none" stroke="#495057" stroke-width="2" stroke-dasharray="7 6" d="M235 960 H360" id="p3b-browser-bff-line" />
+      <path id="p3b-browser-bff-end" d="M344 950 L364 960 L344 970 Z" fill="#495057" stroke="none" />
+    </g>
+    <g id="p3b-bff-be" aria-label="BFF to BE signaling" inkscape:label="BFF to BE signaling" data-kind="connector">
+      <title>BFF to BE signaling</title>
+      <path fill="none" stroke="#495057" stroke-width="2" stroke-dasharray="7 6" d="M540 960 H760" id="p3b-bff-be-line" />
+      <path id="p3b-bff-be-end" d="M744 950 L764 960 L744 970 Z" fill="#495057" stroke="none" />
+    </g>
+    <g id="p3b-sideband" aria-label="BE to Voice Live control WebSocket" inkscape:label="BE to Voice Live control WebSocket" data-kind="connector">
+      <title>BE to Voice Live control WebSocket</title>
+      <path fill="none" stroke="#F7630C" stroke-width="4" d="M940 950 H1190" id="p3b-sideband-line" />
+      <path id="p3b-sideband-end" d="M1158 930 L1198 950 L1158 970 Z" fill="#F7630C" stroke="none" />
+      <text font-family="Arial, &quot;Noto Sans JP&quot;, Meiryo, sans-serif" fill="#000" font-size="14px" x="975" y="922" id="p3b-sideband-label-1">制御 WebSocket</text>
+    </g>
+  </g>
+  <g id="p4" aria-label="P4 sidebandの付け替え構想" inkscape:label="P4 sidebandの付け替え構想" data-kind="pattern">
+    <title>P4 sidebandの付け替え構想</title>
+    <g id="p4-panel" aria-label="P4 background" inkscape:label="P4 background">
+      <title>P4 background</title>
+      <rect fill="#fff" stroke="#ADB5BD" stroke-width="1.5" x="35" y="1035" width="1530" height="235" rx="12" />
+    </g>
+    <g id="p4-heading" aria-label="P4 title" inkscape:label="P4 title">
+      <title>P4 title</title>
+      <text font-family="Arial, &quot;Noto Sans JP&quot;, Meiryo, sans-serif" fill="#000" font-size="20px" font-weight="700" x="55" y="1070">P4  P3b + sideband の付け替え  |  概念: 制御先を旧 BE から新 BE へ移す</text>
+    </g>
+    <g id="p4-aca-environment" aria-label="Azure Container Apps environment" inkscape:label="Azure Container Apps environment" data-kind="component" transform="translate(310 1115)">
+      <title>Azure Container Apps environment</title>
+      <rect fill="none" stroke="#0078D4" stroke-width="2" stroke-dasharray="8 6" x="0" y="0" width="700" height="130" rx="12" id="p4-aca-environment-card" />
+      <g id="p4-aca-environment-icon" aria-label="Azure Container Apps environment official icon" inkscape:label="Azure Container Apps environment official icon" data-kind="official-icon" transform="translate(15 -2) scale(2.11111)">
+        <title>Azure Container Apps environment official icon</title>
+        <defs>
+          <linearGradient id="p4-aca-environment-icon-part-1" x1="11.729" y1="4.88" x2="11.729" y2="13.099" gradientUnits="userSpaceOnUse">
+            <stop offset="0.001" stop-color="#773adc" />
+            <stop offset="0.528" stop-color="#6635bb" />
+            <stop offset="1" stop-color="#552f99" />
+          </linearGradient>
+          <linearGradient id="p4-aca-environment-icon-part-2" x1="6.35" y1="13.914" x2="6.35" y2="4.198" gradientUnits="userSpaceOnUse">
+            <stop offset="0.001" stop-color="#773adc" />
+            <stop offset="0.307" stop-color="#793ddd" />
+            <stop offset="0.532" stop-color="#8046e1" />
+            <stop offset="0.731" stop-color="#8c56e7" />
+            <stop offset="0.915" stop-color="#9c6def" />
+            <stop offset="1" stop-color="#a67af4" />
+          </linearGradient>
+        </defs>
+        <g id="p4-aca-environment-icon-part-3">
+          <g>
+            <path d="M8.617,8.644H.639V1.784A1.16,1.16,0,0,1,1.788.624H8.617ZM1.63,7.653h6V1.594H1.788a.158.158,0,0,0-.158.158h0Z" fill="#949494" />
+            <path d="M17.5,8.644H9.523V.624h6.828A1.16,1.16,0,0,1,17.5,1.784Zm-6.987-.991h6V1.784a.157.157,0,0,0-.123-.187.2.2,0,0,0-.035,0H10.513Z" fill="#949494" />
+            <path d="M8.617,17.485H1.788A1.149,1.149,0,0,1,.639,16.347V9.476H8.617ZM1.63,10.467v5.88a.158.158,0,0,0,.158.158H7.626V10.467Z" fill="#949494" />
+            <path d="M16.351,17.485H9.523V9.476H17.5v6.871A1.149,1.149,0,0,1,16.351,17.485Zm-5.838-.991h5.838a.157.157,0,0,0,.158-.158V10.467h-6Z" fill="#949494" />
+            <path d="M14.6,6.294a.294.294,0,0,0-.2-.278L9.044,4.205A.128.128,0,0,0,9,4.2H9a.132.132,0,0,0-.133.133v9.445A.133.133,0,0,0,9,13.911H9a.138.138,0,0,0,.049-.01l5.365-2.145a.292.292,0,0,0,.184-.272Z" fill="url(#p4-aca-environment-icon-part-1)" />
+            <path d="M8.966,4.2l-5.293.966a.161.161,0,0,0-.13.158V12.63a.16.16,0,0,0,.126.157L8.962,13.91a.161.161,0,0,0,.191-.121.22.22,0,0,0,0-.036V4.358A.16.16,0,0,0,9,4.2.163.163,0,0,0,8.966,4.2Z" fill="url(#p4-aca-environment-icon-part-2)" />
+            <path d="M6.52,5.656v6.8l1.842.3V5.335Zm-2.262.367v5.955l1.6.326V5.754Z" fill="#b796f9" opacity="0.5" />
+          </g>
+        </g>
+      </g>
+      <text font-family="Arial, &quot;Noto Sans JP&quot;, Meiryo, sans-serif" fill="#000" font-size="14px" x="60" y="20" id="p4-aca-environment-label">Azure Container Apps environment</text>
+    </g>
+    <g id="p4-browser" aria-label="Browser" inkscape:label="Browser" data-kind="component" transform="translate(75 1145)">
+      <title>Browser</title>
+      <rect fill="#CFE4FA" stroke="#0078D4" stroke-width="2" x="0" y="0" width="160" height="70" rx="10" id="p4-browser-card" />
+      <text font-family="Arial, &quot;Noto Sans JP&quot;, Meiryo, sans-serif" fill="#000" font-size="17px" font-weight="600" text-anchor="middle" x="80" y="41" id="p4-browser-label">Browser</text>
+    </g>
+    <g id="p4-bff" aria-label="BFF (Azure Container Apps)" inkscape:label="BFF (Azure Container Apps)" data-kind="component" transform="translate(350 1160)">
+      <title>BFF (Azure Container Apps)</title>
+      <rect fill="#CFE4FA" stroke="#0078D4" stroke-width="2" x="0" y="0" width="150" height="55" rx="10" id="p4-bff-card" />
+      <g id="p4-bff-icon" aria-label="Azure Container Apps official icon" inkscape:label="Azure Container Apps official icon" data-kind="official-icon" transform="translate(8 3) scale(2.66667)">
+        <title>Azure Container Apps official icon</title>
+        <defs>
+          <linearGradient id="p4-bff-icon-part-1" x1="8.798" y1="8.703" x2="14.683" y2="8.703" gradientUnits="userSpaceOnUse">
+            <stop offset="0.001" stop-color="#773adc" />
+            <stop offset="1" stop-color="#552f99" />
+          </linearGradient>
+          <linearGradient id="p4-bff-icon-part-2" x1="5.764" y1="3.777" x2="5.764" y2="13.78" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#a67af4" />
+            <stop offset="0.999" stop-color="#773adc" />
+          </linearGradient>
+        </defs>
+        <g id="p4-bff-icon-part-3">
+          <g>
+            <g>
+              <g>
+                <path d="M16.932,11.578a8.448,8.448,0,0,1-7.95,5.59,8.15,8.15,0,0,1-2.33-.33,2.133,2.133,0,0,0,.18-.83c.01,0,.03.01.04.01a7.422,7.422,0,0,0,2.11.3,7.646,7.646,0,0,0,6.85-4.28l.01-.01Z" fill="#32bedd" />
+                <path d="M3.582,14.068a2.025,2.025,0,0,0-.64.56,8.6,8.6,0,0,1-1.67-2.44l1.04.23v.26a.6.6,0,0,0,.47.59l.14.03a6.136,6.136,0,0,0,.62.73Z" fill="#32bedd" />
+                <path d="M12.352.958a2.28,2.28,0,0,0-.27.81c-.02-.01-.05-.02-.07-.03a7.479,7.479,0,0,0-3.03-.63,7.643,7.643,0,0,0-5.9,2.8l-.29.06a.6.6,0,0,0-.48.58v.46l-1.02.19A8.454,8.454,0,0,1,8.982.268,8.6,8.6,0,0,1,12.352.958Z" fill="#32bedd" />
+                <path d="M16.872,5.7l-1.09-.38a6.6,6.6,0,0,0-.72-1.16c-.02-.03-.04-.05-.05-.07a2.083,2.083,0,0,0,.72-.45A7.81,7.81,0,0,1,16.872,5.7Z" fill="#32bedd" />
+                <path d="M10.072,11.908l2.54.56L8.672,14.1c-.02,0-.03.01-.05.01a.154.154,0,0,1-.15-.15V3.448a.154.154,0,0,1,.15-.15.09.09,0,0,1,.05.01l4.46,1.56-3.05.57a.565.565,0,0,0-.44.54v5.4A.537.537,0,0,0,10.072,11.908Z" fill="#fff" />
+                <g>
+                  <g id="p4-bff-icon-part-4">
+                    <path d="M1.1,5.668l1.21-.23v6.55l-1.23-.27-.99-.22a.111.111,0,0,1-.09-.12v-5.4a.12.12,0,0,1,.09-.12Z" fill="#a67af4" />
+                  </g>
+                  <g>
+                    <g id="p4-bff-icon-part-5">
+                      <g>
+                        <path d="M10.072,11.908l2.54.56L8.672,14.1c-.02,0-.03.01-.05.01a.154.154,0,0,1-.15-.15V3.448a.154.154,0,0,1,.15-.15.09.09,0,0,1,.05.01l4.46,1.56-3.05.57a.565.565,0,0,0-.44.54v5.4A.537.537,0,0,0,10.072,11.908Z" fill="url(#p4-bff-icon-part-1)" />
+                        <path d="M8.586,3.3,2.878,4.378a.177.177,0,0,0-.14.175V12.68a.177.177,0,0,0,.137.174L8.581,14.1a.176.176,0,0,0,.21-.174V3.478A.175.175,0,0,0,8.619,3.3Z" fill="url(#p4-bff-icon-part-2)" />
+                      </g>
+                    </g>
+                    <polygon points="5.948 4.921 5.948 12.483 7.934 12.814 7.934 4.564 5.948 4.921" fill="#b796f9" opacity="0.5" />
+                    <polygon points="3.509 5.329 3.509 11.954 5.238 12.317 5.238 5.031 3.509 5.329" fill="#b796f9" opacity="0.5" />
+                  </g>
+                </g>
+              </g>
+              <path d="M16,2.048a1.755,1.755,0,1,1-1.76-1.76A1.756,1.756,0,0,1,16,2.048Z" fill="#32bedd" />
+              <circle cx="4.65" cy="15.973" r="1.759" fill="#32bedd" />
+            </g>
+            <path d="M18,6.689v3.844a.222.222,0,0,1-.133.2l-.766.316-3.07,1.268-.011,0a.126.126,0,0,1-.038,0,.1.1,0,0,1-.1-.1V5.234a.1.1,0,0,1,.054-.088l0,0,.019,0a.031.031,0,0,1,.019,0,.055.055,0,0,1,.034.008l.011,0,.012,0L17.05,6.2l.8.282A.213.213,0,0,1,18,6.689Z" fill="#773adc" />
+            <path d="M13.959,5.14l-3.8.715a.118.118,0,0,0-.093.117v5.409a.118.118,0,0,0,.091.116l3.8.831a.115.115,0,0,0,.137-.09.109.109,0,0,0,0-.026V5.256a.117.117,0,0,0-.115-.118A.082.082,0,0,0,13.959,5.14Z" fill="#a67af4" />
+          </g>
+        </g>
+      </g>
+      <text font-family="Arial, &quot;Noto Sans JP&quot;, Meiryo, sans-serif" fill="#000" font-size="17px" font-weight="600" text-anchor="middle" x="104" y="34" id="p4-bff-label">BFF</text>
+    </g>
+    <g id="p4-be-old" aria-label="Old BE replica (Azure Container Apps)" inkscape:label="Old BE replica (Azure Container Apps)" data-kind="component" transform="translate(570 1150)">
+      <title>Old BE replica (Azure Container Apps)</title>
+      <rect fill="#CFE4FA" stroke="#0078D4" stroke-width="2" x="0" y="0" width="170" height="55" rx="10" id="p4-be-old-card" />
+      <g id="p4-be-old-icon" aria-label="Azure Container Apps official icon" inkscape:label="Azure Container Apps official icon" data-kind="official-icon" transform="translate(8 3) scale(2.66667)">
+        <title>Azure Container Apps official icon</title>
+        <defs>
+          <linearGradient id="p4-be-old-icon-part-1" x1="8.798" y1="8.703" x2="14.683" y2="8.703" gradientUnits="userSpaceOnUse">
+            <stop offset="0.001" stop-color="#773adc" />
+            <stop offset="1" stop-color="#552f99" />
+          </linearGradient>
+          <linearGradient id="p4-be-old-icon-part-2" x1="5.764" y1="3.777" x2="5.764" y2="13.78" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#a67af4" />
+            <stop offset="0.999" stop-color="#773adc" />
+          </linearGradient>
+        </defs>
+        <g id="p4-be-old-icon-part-3">
+          <g>
+            <g>
+              <g>
+                <path d="M16.932,11.578a8.448,8.448,0,0,1-7.95,5.59,8.15,8.15,0,0,1-2.33-.33,2.133,2.133,0,0,0,.18-.83c.01,0,.03.01.04.01a7.422,7.422,0,0,0,2.11.3,7.646,7.646,0,0,0,6.85-4.28l.01-.01Z" fill="#32bedd" />
+                <path d="M3.582,14.068a2.025,2.025,0,0,0-.64.56,8.6,8.6,0,0,1-1.67-2.44l1.04.23v.26a.6.6,0,0,0,.47.59l.14.03a6.136,6.136,0,0,0,.62.73Z" fill="#32bedd" />
+                <path d="M12.352.958a2.28,2.28,0,0,0-.27.81c-.02-.01-.05-.02-.07-.03a7.479,7.479,0,0,0-3.03-.63,7.643,7.643,0,0,0-5.9,2.8l-.29.06a.6.6,0,0,0-.48.58v.46l-1.02.19A8.454,8.454,0,0,1,8.982.268,8.6,8.6,0,0,1,12.352.958Z" fill="#32bedd" />
+                <path d="M16.872,5.7l-1.09-.38a6.6,6.6,0,0,0-.72-1.16c-.02-.03-.04-.05-.05-.07a2.083,2.083,0,0,0,.72-.45A7.81,7.81,0,0,1,16.872,5.7Z" fill="#32bedd" />
+                <path d="M10.072,11.908l2.54.56L8.672,14.1c-.02,0-.03.01-.05.01a.154.154,0,0,1-.15-.15V3.448a.154.154,0,0,1,.15-.15.09.09,0,0,1,.05.01l4.46,1.56-3.05.57a.565.565,0,0,0-.44.54v5.4A.537.537,0,0,0,10.072,11.908Z" fill="#fff" />
+                <g>
+                  <g id="p4-be-old-icon-part-4">
+                    <path d="M1.1,5.668l1.21-.23v6.55l-1.23-.27-.99-.22a.111.111,0,0,1-.09-.12v-5.4a.12.12,0,0,1,.09-.12Z" fill="#a67af4" />
+                  </g>
+                  <g>
+                    <g id="p4-be-old-icon-part-5">
+                      <g>
+                        <path d="M10.072,11.908l2.54.56L8.672,14.1c-.02,0-.03.01-.05.01a.154.154,0,0,1-.15-.15V3.448a.154.154,0,0,1,.15-.15.09.09,0,0,1,.05.01l4.46,1.56-3.05.57a.565.565,0,0,0-.44.54v5.4A.537.537,0,0,0,10.072,11.908Z" fill="url(#p4-be-old-icon-part-1)" />
+                        <path d="M8.586,3.3,2.878,4.378a.177.177,0,0,0-.14.175V12.68a.177.177,0,0,0,.137.174L8.581,14.1a.176.176,0,0,0,.21-.174V3.478A.175.175,0,0,0,8.619,3.3Z" fill="url(#p4-be-old-icon-part-2)" />
+                      </g>
+                    </g>
+                    <polygon points="5.948 4.921 5.948 12.483 7.934 12.814 7.934 4.564 5.948 4.921" fill="#b796f9" opacity="0.5" />
+                    <polygon points="3.509 5.329 3.509 11.954 5.238 12.317 5.238 5.031 3.509 5.329" fill="#b796f9" opacity="0.5" />
+                  </g>
+                </g>
+              </g>
+              <path d="M16,2.048a1.755,1.755,0,1,1-1.76-1.76A1.756,1.756,0,0,1,16,2.048Z" fill="#32bedd" />
+              <circle cx="4.65" cy="15.973" r="1.759" fill="#32bedd" />
+            </g>
+            <path d="M18,6.689v3.844a.222.222,0,0,1-.133.2l-.766.316-3.07,1.268-.011,0a.126.126,0,0,1-.038,0,.1.1,0,0,1-.1-.1V5.234a.1.1,0,0,1,.054-.088l0,0,.019,0a.031.031,0,0,1,.019,0,.055.055,0,0,1,.034.008l.011,0,.012,0L17.05,6.2l.8.282A.213.213,0,0,1,18,6.689Z" fill="#773adc" />
+            <path d="M13.959,5.14l-3.8.715a.118.118,0,0,0-.093.117v5.409a.118.118,0,0,0,.091.116l3.8.831a.115.115,0,0,0,.137-.09.109.109,0,0,0,0-.026V5.256a.117.117,0,0,0-.115-.118A.082.082,0,0,0,13.959,5.14Z" fill="#a67af4" />
+          </g>
+        </g>
+      </g>
+      <text font-family="Arial, &quot;Noto Sans JP&quot;, Meiryo, sans-serif" fill="#000" font-size="17px" font-weight="600" text-anchor="middle" x="112" y="34" id="p4-be-old-label">旧 BE replica</text>
+    </g>
+    <g id="p4-be-new" aria-label="New BE replica (Azure Container Apps)" inkscape:label="New BE replica (Azure Container Apps)" data-kind="component" transform="translate(800 1180)">
+      <title>New BE replica (Azure Container Apps)</title>
+      <rect fill="#E8DAEF" stroke="#5C2D91" stroke-width="2" x="0" y="0" width="170" height="50" rx="10" id="p4-be-new-card" />
+      <g id="p4-be-new-icon" aria-label="Azure Container Apps official icon" inkscape:label="Azure Container Apps official icon" data-kind="official-icon" transform="translate(8 1) scale(2.66667)">
+        <title>Azure Container Apps official icon</title>
+        <defs>
+          <linearGradient id="p4-be-new-icon-part-1" x1="8.798" y1="8.703" x2="14.683" y2="8.703" gradientUnits="userSpaceOnUse">
+            <stop offset="0.001" stop-color="#773adc" />
+            <stop offset="1" stop-color="#552f99" />
+          </linearGradient>
+          <linearGradient id="p4-be-new-icon-part-2" x1="5.764" y1="3.777" x2="5.764" y2="13.78" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#a67af4" />
+            <stop offset="0.999" stop-color="#773adc" />
+          </linearGradient>
+        </defs>
+        <g id="p4-be-new-icon-part-3">
+          <g>
+            <g>
+              <g>
+                <path d="M16.932,11.578a8.448,8.448,0,0,1-7.95,5.59,8.15,8.15,0,0,1-2.33-.33,2.133,2.133,0,0,0,.18-.83c.01,0,.03.01.04.01a7.422,7.422,0,0,0,2.11.3,7.646,7.646,0,0,0,6.85-4.28l.01-.01Z" fill="#32bedd" />
+                <path d="M3.582,14.068a2.025,2.025,0,0,0-.64.56,8.6,8.6,0,0,1-1.67-2.44l1.04.23v.26a.6.6,0,0,0,.47.59l.14.03a6.136,6.136,0,0,0,.62.73Z" fill="#32bedd" />
+                <path d="M12.352.958a2.28,2.28,0,0,0-.27.81c-.02-.01-.05-.02-.07-.03a7.479,7.479,0,0,0-3.03-.63,7.643,7.643,0,0,0-5.9,2.8l-.29.06a.6.6,0,0,0-.48.58v.46l-1.02.19A8.454,8.454,0,0,1,8.982.268,8.6,8.6,0,0,1,12.352.958Z" fill="#32bedd" />
+                <path d="M16.872,5.7l-1.09-.38a6.6,6.6,0,0,0-.72-1.16c-.02-.03-.04-.05-.05-.07a2.083,2.083,0,0,0,.72-.45A7.81,7.81,0,0,1,16.872,5.7Z" fill="#32bedd" />
+                <path d="M10.072,11.908l2.54.56L8.672,14.1c-.02,0-.03.01-.05.01a.154.154,0,0,1-.15-.15V3.448a.154.154,0,0,1,.15-.15.09.09,0,0,1,.05.01l4.46,1.56-3.05.57a.565.565,0,0,0-.44.54v5.4A.537.537,0,0,0,10.072,11.908Z" fill="#fff" />
+                <g>
+                  <g id="p4-be-new-icon-part-4">
+                    <path d="M1.1,5.668l1.21-.23v6.55l-1.23-.27-.99-.22a.111.111,0,0,1-.09-.12v-5.4a.12.12,0,0,1,.09-.12Z" fill="#a67af4" />
+                  </g>
+                  <g>
+                    <g id="p4-be-new-icon-part-5">
+                      <g>
+                        <path d="M10.072,11.908l2.54.56L8.672,14.1c-.02,0-.03.01-.05.01a.154.154,0,0,1-.15-.15V3.448a.154.154,0,0,1,.15-.15.09.09,0,0,1,.05.01l4.46,1.56-3.05.57a.565.565,0,0,0-.44.54v5.4A.537.537,0,0,0,10.072,11.908Z" fill="url(#p4-be-new-icon-part-1)" />
+                        <path d="M8.586,3.3,2.878,4.378a.177.177,0,0,0-.14.175V12.68a.177.177,0,0,0,.137.174L8.581,14.1a.176.176,0,0,0,.21-.174V3.478A.175.175,0,0,0,8.619,3.3Z" fill="url(#p4-be-new-icon-part-2)" />
+                      </g>
+                    </g>
+                    <polygon points="5.948 4.921 5.948 12.483 7.934 12.814 7.934 4.564 5.948 4.921" fill="#b796f9" opacity="0.5" />
+                    <polygon points="3.509 5.329 3.509 11.954 5.238 12.317 5.238 5.031 3.509 5.329" fill="#b796f9" opacity="0.5" />
+                  </g>
+                </g>
+              </g>
+              <path d="M16,2.048a1.755,1.755,0,1,1-1.76-1.76A1.756,1.756,0,0,1,16,2.048Z" fill="#32bedd" />
+              <circle cx="4.65" cy="15.973" r="1.759" fill="#32bedd" />
+            </g>
+            <path d="M18,6.689v3.844a.222.222,0,0,1-.133.2l-.766.316-3.07,1.268-.011,0a.126.126,0,0,1-.038,0,.1.1,0,0,1-.1-.1V5.234a.1.1,0,0,1,.054-.088l0,0,.019,0a.031.031,0,0,1,.019,0,.055.055,0,0,1,.034.008l.011,0,.012,0L17.05,6.2l.8.282A.213.213,0,0,1,18,6.689Z" fill="#773adc" />
+            <path d="M13.959,5.14l-3.8.715a.118.118,0,0,0-.093.117v5.409a.118.118,0,0,0,.091.116l3.8.831a.115.115,0,0,0,.137-.09.109.109,0,0,0,0-.026V5.256a.117.117,0,0,0-.115-.118A.082.082,0,0,0,13.959,5.14Z" fill="#a67af4" />
+          </g>
+        </g>
+      </g>
+      <text font-family="Arial, &quot;Noto Sans JP&quot;, Meiryo, sans-serif" fill="#000" font-size="17px" font-weight="600" text-anchor="middle" x="112" y="31" id="p4-be-new-label">新 BE replica</text>
+    </g>
+    <g id="p4-voice-live" aria-label="Voice Live (Azure AI Services)" inkscape:label="Voice Live (Azure AI Services)" data-kind="component" transform="translate(1190 1145)">
+      <title>Voice Live (Azure AI Services)</title>
+      <rect fill="#DFF6DD" stroke="#107C10" stroke-width="2" x="0" y="0" width="250" height="70" rx="10" id="p4-voice-live-card" />
+      <g id="p4-voice-live-icon" aria-label="Azure AI Services official icon" inkscape:label="Azure AI Services official icon" data-kind="official-icon" transform="translate(8 13) scale(2.44444)">
+        <title>Azure AI Services official icon</title>
+        <defs>
+          <linearGradient id="p4-voice-live-icon-part-2" x1="9" y1="19.13" x2="9" y2="-0.29" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#0078d4" />
+            <stop offset="0.16" stop-color="#1380da" />
+            <stop offset="0.53" stop-color="#3c91e5" />
+            <stop offset="0.82" stop-color="#559cec" />
+            <stop offset="1" stop-color="#5ea0ef" />
+          </linearGradient>
+        </defs>
+        <path d="M18,11.38A4,4,0,0,0,14.49,7.5,5.1,5.1,0,0,0,9.24,2.62,5.25,5.25,0,0,0,4.22,6,4.8,4.8,0,0,0,0,10.67a4.9,4.9,0,0,0,5.07,4.71l.44,0h8.21a.78.78,0,0,0,.22,0A4.1,4.1,0,0,0,18,11.38Z" fill="url(#p4-voice-live-icon-part-2)" />
+        <path d="M5.42,10.39H4.54a1.09,1.09,0,1,0,0,.49h.88a.2.2,0,0,1,.2.2v4.3h.49v-4.3A.69.69,0,0,0,5.42,10.39Zm-1.95.88a.64.64,0,1,1,.64-.64A.64.64,0,0,1,3.47,11.27Z" fill="#9cebff" />
+        <path d="M8.94,10.61v-1a.7.7,0,0,0-.7-.7H6.69a.2.2,0,0,1-.2-.2V3.4l-.23.12L6,3.66v5a.69.69,0,0,0,.69.69H8.24a.21.21,0,0,1,.21.21v1a1.08,1.08,0,0,0-.85,1.06,1.09,1.09,0,1,0,1.34-1.06Zm-.25,1.7h0a.64.64,0,1,1,.64-.64A.64.64,0,0,1,8.69,12.31Z" fill="#f2f2f2" />
+        <path d="M14.53,8.5a1.09,1.09,0,0,0-.25,2.15v.2a.21.21,0,0,1-.21.21h-2V7.54a.69.69,0,0,0-.69-.69H10.35A1.08,1.08,0,0,0,9.29,6a1.09,1.09,0,1,0,1.06,1.34h1.07a.2.2,0,0,1,.2.2v7.84h.49V11.55h2a.7.7,0,0,0,.7-.7v-.2a1.09,1.09,0,0,0,.85-1.06h0A1.09,1.09,0,0,0,14.53,8.5ZM9.29,7.73h0a.64.64,0,1,1,.64-.64A.64.64,0,0,1,9.29,7.73Zm5.24,2.5h0a.64.64,0,1,1,.63-.64A.64.64,0,0,1,14.53,10.23Z" fill="#9cebff" />
+      </g>
+      <text font-family="Arial, &quot;Noto Sans JP&quot;, Meiryo, sans-serif" fill="#000" font-size="17px" font-weight="600" text-anchor="middle" x="154" y="41" id="p4-voice-live-label">Voice Live<tspan font-size="14px" font-weight="400" x="154" dy="19">Azure AI Services</tspan>
+      </text>
+    </g>
+    <g id="p4-webrtc-audio" aria-label="Direct WebRTC audio" inkscape:label="Direct WebRTC audio" data-kind="connector">
+      <title>Direct WebRTC audio</title>
+      <path fill="none" stroke="#0078D4" stroke-width="4" stroke-dasharray="9 7" d="M235 1180 V1105 H1190 V1160" id="p4-webrtc-audio-line" />
+      <path id="p4-webrtc-audio-start" d="M255 1148 L235 1188 L215 1148 Z" fill="#0078D4" stroke="none" />
+      <path id="p4-webrtc-audio-end" d="M1210 1128 L1190 1168 L1170 1128 Z" fill="#0078D4" stroke="none" />
+    </g>
+    <g id="p4-old-sideband" aria-label="Old BE control WebSocket" inkscape:label="Old BE control WebSocket" data-kind="connector">
+      <title>Old BE control WebSocket</title>
+      <path fill="none" stroke="#F7630C" stroke-width="4" d="M740 1178 H1190" id="p4-old-sideband-line" />
+      <path id="p4-old-sideband-end" d="M1158 1158 L1198 1178 L1158 1198 Z" fill="#F7630C" stroke="none" />
+    </g>
+    <g id="p4-new-sideband" aria-label="New BE attach (unsupported)" inkscape:label="New BE attach (unsupported)" data-kind="connector">
+      <title>New BE attach (unsupported)</title>
+      <path fill="none" stroke="#5C2D91" stroke-width="3" stroke-dasharray="7 6" d="M970 1205 H1190" id="p4-new-sideband-line" />
+      <path id="p4-new-sideband-end" d="M1166 1190 L1196 1205 L1166 1220 Z" fill="#5C2D91" stroke="none" />
+      <text font-family="Arial, &quot;Noto Sans JP&quot;, Meiryo, sans-serif" fill="#000" font-size="14px" x="985" y="1230" id="p4-new-sideband-label-1">attach（未対応）</text>
+    </g>
+  </g>
+  <g id="diagram-notes" aria-label="P4 limitations and connection legend" inkscape:label="P4 limitations and connection legend">
+    <title>P4 limitations and connection legend</title>
+    <text font-family="Arial, &quot;Noto Sans JP&quot;, Meiryo, sans-serif" fill="#000" font-size="15px" x="45" y="1305">
+      <tspan x="45" dy="0">P4 は制御 WebSocket をリリース時に新レプリカへ付け替える構想です。現行の対象 Voice Live API では attach を確認できず、実動作は P3b と同様に新しい通話へ移行します。</tspan>
+      <tspan x="45" dy="28">点線の境界は ACA 環境、橙色の線は ACA が保持する長寿命接続です。青い双方向の点線は Browser と Voice Live の WebRTC 音声経路です。</tspan>
+    </text>
+  </g>
+  <g id="shared-persistence" aria-label="Shared persistence: Table Storage by default and optional Cosmos DB" inkscape:label="Shared persistence: Table Storage by default and optional Cosmos DB" data-kind="shared-state">
+    <title>Shared persistence: Table Storage by default and optional Cosmos DB</title>
+    <rect id="shared-persistence-panel" x="35" y="1360" width="1530" height="190" rx="12" fill="#ffffff" stroke="#adb5bd" stroke-width="1.5" />
+    <text id="shared-persistence-heading" x="55" y="1390" font-family="Arial, 'Noto Sans JP', Meiryo, sans-serif" font-size="20px" font-weight="700" fill="#000000">共通の状態ストア | BFF / BE が全パターンで共有</text>
+    <text id="shared-persistence-note" x="55" y="1417" font-family="Arial, 'Noto Sans JP', Meiryo, sans-serif" font-size="14px" fill="#000000">既定の Azure デプロイは Table Storage を使用。Cosmos DB は明示設定時のみ有効になる任意構成。</text>
+    <g id="shared-aca-runtime" aria-label="ACA BFF / BE" inkscape:label="ACA BFF / BE" data-kind="component" transform="translate(85 1460)">
+      <title>ACA BFF / BE</title>
+      <rect id="shared-aca-runtime-card" x="0" y="0" width="280" height="75" rx="10" fill="#cfe4fa" stroke="#0078d4" stroke-width="2" />
+      <g id="shared-aca-runtime-icon" aria-label="Azure Container Apps official icon" inkscape:label="Azure Container Apps official icon" data-kind="official-icon" transform="translate(18 13.5) scale(2.66667)">
+        <title>Azure Container Apps official icon</title>
+        <defs>
+          <linearGradient id="shared-aca-runtime-icon-part-1" x1="8.798" y1="8.703" x2="14.683" y2="8.703" gradientUnits="userSpaceOnUse">
+            <stop offset="0.001" stop-color="#773adc" />
+            <stop offset="1" stop-color="#552f99" />
+          </linearGradient>
+          <linearGradient id="shared-aca-runtime-icon-part-2" x1="5.764" y1="3.777" x2="5.764" y2="13.78" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#a67af4" />
+            <stop offset="0.999" stop-color="#773adc" />
+          </linearGradient>
+        </defs>
+        <g id="shared-aca-runtime-icon-part-3">
+          <g>
+            <g>
+              <g>
+                <path d="M16.932,11.578a8.448,8.448,0,0,1-7.95,5.59,8.15,8.15,0,0,1-2.33-.33,2.133,2.133,0,0,0,.18-.83c.01,0,.03.01.04.01a7.422,7.422,0,0,0,2.11.3,7.646,7.646,0,0,0,6.85-4.28l.01-.01Z" fill="#32bedd" />
+                <path d="M3.582,14.068a2.025,2.025,0,0,0-.64.56,8.6,8.6,0,0,1-1.67-2.44l1.04.23v.26a.6.6,0,0,0,.47.59l.14.03a6.136,6.136,0,0,0,.62.73Z" fill="#32bedd" />
+                <path d="M12.352.958a2.28,2.28,0,0,0-.27.81c-.02-.01-.05-.02-.07-.03a7.479,7.479,0,0,0-3.03-.63,7.643,7.643,0,0,0-5.9,2.8l-.29.06a.6.6,0,0,0-.48.58v.46l-1.02.19A8.454,8.454,0,0,1,8.982.268,8.6,8.6,0,0,1,12.352.958Z" fill="#32bedd" />
+                <path d="M16.872,5.7l-1.09-.38a6.6,6.6,0,0,0-.72-1.16c-.02-.03-.04-.05-.05-.07a2.083,2.083,0,0,0,.72-.45A7.81,7.81,0,0,1,16.872,5.7Z" fill="#32bedd" />
+                <path d="M10.072,11.908l2.54.56L8.672,14.1c-.02,0-.03.01-.05.01a.154.154,0,0,1-.15-.15V3.448a.154.154,0,0,1,.15-.15.09.09,0,0,1,.05.01l4.46,1.56-3.05.57a.565.565,0,0,0-.44.54v5.4A.537.537,0,0,0,10.072,11.908Z" fill="#fff" />
+                <g>
+                  <g id="shared-aca-runtime-icon-part-4">
+                    <path d="M1.1,5.668l1.21-.23v6.55l-1.23-.27-.99-.22a.111.111,0,0,1-.09-.12v-5.4a.12.12,0,0,1,.09-.12Z" fill="#a67af4" />
+                  </g>
+                  <g>
+                    <g id="shared-aca-runtime-icon-part-5">
+                      <g>
+                        <path d="M10.072,11.908l2.54.56L8.672,14.1c-.02,0-.03.01-.05.01a.154.154,0,0,1-.15-.15V3.448a.154.154,0,0,1,.15-.15.09.09,0,0,1,.05.01l4.46,1.56-3.05.57a.565.565,0,0,0-.44.54v5.4A.537.537,0,0,0,10.072,11.908Z" fill="url(#shared-aca-runtime-icon-part-1)" />
+                        <path d="M8.586,3.3,2.878,4.378a.177.177,0,0,0-.14.175V12.68a.177.177,0,0,0,.137.174L8.581,14.1a.176.176,0,0,0,.21-.174V3.478A.175.175,0,0,0,8.619,3.3Z" fill="url(#shared-aca-runtime-icon-part-2)" />
+                      </g>
+                    </g>
+                    <polygon points="5.948 4.921 5.948 12.483 7.934 12.814 7.934 4.564 5.948 4.921" fill="#b796f9" opacity="0.5" />
+                    <polygon points="3.509 5.329 3.509 11.954 5.238 12.317 5.238 5.031 3.509 5.329" fill="#b796f9" opacity="0.5" />
+                  </g>
+                </g>
+              </g>
+              <path d="M16,2.048a1.755,1.755,0,1,1-1.76-1.76A1.756,1.756,0,0,1,16,2.048Z" fill="#32bedd" />
+              <circle cx="4.65" cy="15.973" r="1.759" fill="#32bedd" />
+            </g>
+            <path d="M18,6.689v3.844a.222.222,0,0,1-.133.2l-.766.316-3.07,1.268-.011,0a.126.126,0,0,1-.038,0,.1.1,0,0,1-.1-.1V5.234a.1.1,0,0,1,.054-.088l0,0,.019,0a.031.031,0,0,1,.019,0,.055.055,0,0,1,.034.008l.011,0,.012,0L17.05,6.2l.8.282A.213.213,0,0,1,18,6.689Z" fill="#773adc" />
+            <path d="M13.959,5.14l-3.8.715a.118.118,0,0,0-.093.117v5.409a.118.118,0,0,0,.091.116l3.8.831a.115.115,0,0,0,.137-.09.109.109,0,0,0,0-.026V5.256a.117.117,0,0,0-.115-.118A.082.082,0,0,0,13.959,5.14Z" fill="#a67af4" />
+          </g>
+        </g>
+      </g>
+      <text id="shared-aca-runtime-label-1" x="82" y="30" font-family="Arial, 'Noto Sans JP', Meiryo, sans-serif" font-size="17px" fill="#000000" font-weight="600">ACA BFF / BE</text>
+      <text id="shared-aca-runtime-label-2" x="82" y="53" font-family="Arial, 'Noto Sans JP', Meiryo, sans-serif" font-size="14px" fill="#000000" font-weight="400">会話・セッションの共有状態</text>
+    </g>
+    <g id="shared-table-storage" aria-label="Azure Storage Account — Table service (default)" inkscape:label="Azure Storage Account — Table service (default)" data-kind="component" transform="translate(550 1460)">
+      <title>Azure Storage Account — Table service (default)</title>
+      <rect id="shared-table-storage-card" x="0" y="0" width="490" height="75" rx="10" fill="#cfe4fa" stroke="#0078d4" stroke-width="2" />
+      <g id="shared-table-storage-icon" aria-label="Azure Storage Account official icon" inkscape:label="Azure Storage Account official icon" data-kind="official-icon" transform="translate(18 13.5) scale(2.66667)">
+        <title>Azure Storage Account official icon</title>
+        <defs>
+          <linearGradient id="shared-table-storage-icon-part-2" x1="9" y1="15.83" x2="9" y2="5.79" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#b3b3b3" />
+            <stop offset="0.26" stop-color="#c1c1c1" />
+            <stop offset="1" stop-color="#e6e6e6" />
+          </linearGradient>
+        </defs>
+        <path d="M.5,5.79h17a0,0,0,0,1,0,0v9.48a.57.57,0,0,1-.57.57H1.07a.57.57,0,0,1-.57-.57V5.79A0,0,0,0,1,.5,5.79Z" fill="url(#shared-table-storage-icon-part-2)" />
+        <path d="M1.07,2.17H16.93a.57.57,0,0,1,.57.57V5.79a0,0,0,0,1,0,0H.5a0,0,0,0,1,0,0V2.73A.57.57,0,0,1,1.07,2.17Z" fill="#37c2b1" />
+        <path d="M2.81,6.89H15.18a.27.27,0,0,1,.26.27v1.4a.27.27,0,0,1-.26.27H2.81a.27.27,0,0,1-.26-.27V7.16A.27.27,0,0,1,2.81,6.89Z" fill="#fff" />
+        <path d="M2.82,9.68H15.19a.27.27,0,0,1,.26.27v1.41a.27.27,0,0,1-.26.27H2.82a.27.27,0,0,1-.26-.27V10A.27.27,0,0,1,2.82,9.68Z" fill="#37c2b1" />
+        <path d="M2.82,12.5H15.19a.27.27,0,0,1,.26.27v1.41a.27.27,0,0,1-.26.27H2.82a.27.27,0,0,1-.26-.27V12.77A.27.27,0,0,1,2.82,12.5Z" fill="#258277" />
+      </g>
+      <text id="shared-table-storage-label-1" x="82" y="24" font-family="Arial, 'Noto Sans JP', Meiryo, sans-serif" font-size="16px" fill="#000000" font-weight="600">Azure Storage Account | Table service（既定）</text>
+      <text id="shared-table-storage-label-2" x="82" y="45" font-family="Arial, 'Noto Sans JP', Meiryo, sans-serif" font-size="13px" fill="#000000" font-weight="400">conversations / sessions / revisions</text>
+      <text id="shared-table-storage-label-3" x="82" y="64" font-family="Arial, 'Noto Sans JP', Meiryo, sans-serif" font-size="13px" fill="#000000" font-weight="400">sidebandleases / tooloperations</text>
+    </g>
+    <g id="shared-cosmos-db" aria-label="Azure Cosmos DB (optional; cx-* conversations and checkpoints)" inkscape:label="Azure Cosmos DB (optional; cx-* conversations and checkpoints)" data-kind="component" transform="translate(1160 1460)">
+      <title>Azure Cosmos DB (optional; cx-* conversations and checkpoints)</title>
+      <rect id="shared-cosmos-db-card" x="0" y="0" width="350" height="75" rx="10" fill="#ffffff" stroke="#5c2d91" stroke-width="2" stroke-dasharray="7 5" />
+      <g id="shared-cosmos-db-icon" aria-label="Azure Cosmos DB official icon" inkscape:label="Azure Cosmos DB official icon" data-kind="official-icon" transform="translate(18 13.5) scale(2.66667)">
+        <title>Azure Cosmos DB official icon</title>
+        <defs>
+          <radialGradient id="shared-cosmos-db-icon-part-2" cx="-105.006" cy="-10.409" r="5.954" gradientTransform="translate(117.739 19.644) scale(1.036 1.027)" gradientUnits="userSpaceOnUse">
+            <stop offset="0.183" stop-color="#5ea0ef" />
+            <stop offset="1" stop-color="#0078d4" />
+          </radialGradient>
+          <clipPath id="shared-cosmos-db-icon-part-3">
+            <path d="M14.969,7.53A6.137,6.137,0,1,1,7.574,2.987,6.137,6.137,0,0,1,14.969,7.53Z" fill="none" />
+          </clipPath>
+        </defs>
+        <path d="M2.954,5.266a.175.175,0,0,1-.176-.176h0A2.012,2.012,0,0,0,.769,3.081a.176.176,0,0,1-.176-.175h0a.176.176,0,0,1,.176-.176A2.012,2.012,0,0,0,2.778.72.175.175,0,0,1,2.954.544h0A.175.175,0,0,1,3.13.72h0A2.012,2.012,0,0,0,5.139,2.729a.175.175,0,0,1,.176.176h0a.175.175,0,0,1-.176.176h0A2.011,2.011,0,0,0,3.13,5.09.177.177,0,0,1,2.954,5.266Z" fill="#50e6ff" />
+        <path d="M15.611,17.456a.141.141,0,0,1-.141-.141h0a1.609,1.609,0,0,0-1.607-1.607.141.141,0,0,1-.141-.14h0a.141.141,0,0,1,.141-.141h0a1.608,1.608,0,0,0,1.607-1.607.141.141,0,0,1,.141-.141h0a.141.141,0,0,1,.141.141h0a1.608,1.608,0,0,0,1.607,1.607.141.141,0,1,1,0,.282h0a1.609,1.609,0,0,0-1.607,1.607A.141.141,0,0,1,15.611,17.456Z" fill="#50e6ff" />
+        <g>
+          <path d="M14.969,7.53A6.137,6.137,0,1,1,7.574,2.987,6.137,6.137,0,0,1,14.969,7.53Z" fill="url(#shared-cosmos-db-icon-part-2)" />
+          <g clip-path="url(#shared-cosmos-db-icon-part-3)">
+            <path d="M5.709,13.115A1.638,1.638,0,1,0,5.714,9.84,1.307,1.307,0,0,0,5.721,9.7,1.651,1.651,0,0,0,4.06,8.064H2.832a6.251,6.251,0,0,0,1.595,5.051Z" fill="#f2f2f2" />
+            <path d="M15.045,7.815c0-.015,0-.03-.007-.044a5.978,5.978,0,0,0-1.406-2.88,1.825,1.825,0,0,0-.289-.09,1.806,1.806,0,0,0-2.3,1.663,2,2,0,0,0-.2-.013,1.737,1.737,0,0,0-.581,3.374,1.451,1.451,0,0,0,.541.1h2.03A13.453,13.453,0,0,0,15.045,7.815Z" fill="#f2f2f2" />
+          </g>
+        </g>
+        <path d="M17.191,3.832c-.629-1.047-2.1-1.455-4.155-1.149a14.606,14.606,0,0,0-2.082.452,6.456,6.456,0,0,1,1.528.767c.241-.053.483-.116.715-.151A7.49,7.49,0,0,1,14.3,3.662a2.188,2.188,0,0,1,1.959.725h0c.383.638.06,1.729-.886,3a16.723,16.723,0,0,1-4.749,4.051A16.758,16.758,0,0,1,4.8,13.7c-1.564.234-2.682,0-3.065-.636s-.06-1.73.886-2.995c.117-.157.146-.234.279-.392a6.252,6.252,0,0,1,.026-1.63A11.552,11.552,0,0,0,1.756,9.419C.517,11.076.181,12.566.809,13.613a3.165,3.165,0,0,0,2.9,1.249,8.434,8.434,0,0,0,1.251-.1,17.855,17.855,0,0,0,6.219-2.4,17.808,17.808,0,0,0,5.061-4.332C17.483,6.369,17.819,4.88,17.191,3.832Z" fill="#50e6ff" />
+      </g>
+      <text id="shared-cosmos-db-label-1" x="82" y="28" font-family="Arial, 'Noto Sans JP', Meiryo, sans-serif" font-size="16px" fill="#000000" font-weight="600">Azure Cosmos DB（任意）</text>
+      <text id="shared-cosmos-db-label-2" x="82" y="52" font-family="Arial, 'Noto Sans JP', Meiryo, sans-serif" font-size="13px" fill="#000000" font-weight="400">cx-* 会話 / tool checkpoints</text>
+    </g>
+    <g id="shared-aca-to-table" aria-label="ACA BFF / BE to default Azure Table Storage" inkscape:label="ACA BFF / BE to default Azure Table Storage" data-kind="connector">
+      <title>ACA BFF / BE to default Azure Table Storage</title>
+      <path id="shared-aca-to-table-line" d="M365 1498 L550 1498" fill="none" stroke="#0078d4" stroke-width="3" />
+      <path id="shared-aca-to-table-arrowhead" d="M550.000 1498.000 L538.000 1505.000 L538.000 1491.000 Z" fill="#0078d4" stroke="none" />
+    </g>
+    <g id="shared-aca-to-cosmos" aria-label="ACA BFF / BE to optional Cosmos DB" inkscape:label="ACA BFF / BE to optional Cosmos DB" data-kind="connector">
+      <title>ACA BFF / BE to optional Cosmos DB</title>
+      <path id="shared-aca-to-cosmos-line" d="M345 1460 L345 1443 L1335 1443 L1335 1460" fill="none" stroke="#5c2d91" stroke-width="2.5" stroke-dasharray="7 5" />
+      <path id="shared-aca-to-cosmos-arrowhead" d="M1335.000 1460.000 L1328.000 1448.000 L1342.000 1448.000 Z" fill="#5c2d91" stroke="none" />
+    </g>
+  </g>
+</svg>

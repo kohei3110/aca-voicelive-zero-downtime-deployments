@@ -1,0 +1,2072 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "copilot",
+  "elements": [
+    {
+      "id": "title",
+      "type": "text",
+      "x": 40,
+      "y": 24,
+      "width": 1050,
+      "height": 70,
+      "text": "Azure Container Apps × Voice Live | 接続パターン比較",
+      "fontSize": 24,
+      "fontFamily": 2,
+      "strokeColor": "#000000",
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "subtitle",
+      "type": "text",
+      "x": 40,
+      "y": 78,
+      "width": 980,
+      "height": 45,
+      "text": "音声経路と、ACA が会話中に保持する接続をパターン別に表示",
+      "fontSize": 16,
+      "fontFamily": 2,
+      "strokeColor": "#000000",
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "legend-aca-icon",
+      "type": "image",
+      "x": 1132,
+      "y": 15,
+      "width": 40,
+      "height": 40,
+      "fileId": "official-app",
+      "status": "saved",
+      "scale": [
+        1,
+        1
+      ],
+      "strokeColor": "transparent",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "opacity": 100,
+      "angle": 0,
+      "groupIds": [],
+      "isDeleted": false,
+      "version": 1,
+      "versionNonce": 1,
+      "seed": 1,
+      "updated": 1,
+      "boundElements": null,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "legend-aca-text",
+      "type": "text",
+      "x": 1182,
+      "y": 25,
+      "width": 340,
+      "height": 35,
+      "text": "ACA アプリ",
+      "fontSize": 16,
+      "fontFamily": 2,
+      "strokeColor": "#000000",
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "legend-long",
+      "type": "arrow",
+      "x": 1140,
+      "y": 75,
+      "width": 75,
+      "height": 0,
+      "strokeColor": "#F7630C",
+      "strokeWidth": 4,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          75,
+          0
+        ]
+      ],
+      "endArrowhead": "triangle"
+    },
+    {
+      "id": "legend-long-text",
+      "type": "text",
+      "x": 1225,
+      "y": 60,
+      "width": 330,
+      "height": 45,
+      "text": "長寿命 WebSocket",
+      "fontSize": 16,
+      "fontFamily": 2,
+      "strokeColor": "#000000",
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "legend-http",
+      "type": "arrow",
+      "x": 1140,
+      "y": 115,
+      "width": 75,
+      "height": 0,
+      "strokeColor": "#495057",
+      "strokeWidth": 2,
+      "strokeStyle": "dashed",
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          75,
+          0
+        ]
+      ],
+      "endArrowhead": "triangle"
+    },
+    {
+      "id": "legend-http-text",
+      "type": "text",
+      "x": 1225,
+      "y": 100,
+      "width": 330,
+      "height": 45,
+      "text": "短時間の HTTP / シグナリング",
+      "fontSize": 16,
+      "fontFamily": 2,
+      "strokeColor": "#000000",
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "p1-panel",
+      "type": "rectangle",
+      "x": 35,
+      "y": 155,
+      "width": 1530,
+      "height": 205,
+      "strokeColor": "#ADB5BD",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "p1-title",
+      "type": "text",
+      "x": 55,
+      "y": 165,
+      "width": 720,
+      "height": 45,
+      "text": "P1  WebSocket 3 段中継  |  ACA が保持: BFF + BE",
+      "fontSize": 20,
+      "fontFamily": 2,
+      "strokeColor": "#000000",
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "p1-browser",
+      "type": "rectangle",
+      "x": 75,
+      "y": 245,
+      "width": 160,
+      "height": 70,
+      "strokeColor": "#0078D4",
+      "backgroundColor": "#CFE4FA",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "p1-browser-text",
+      "type": "text",
+      "x": 88,
+      "y": 264,
+      "width": 135,
+      "height": 45,
+      "text": "Browser",
+      "fontSize": 18,
+      "fontFamily": 2,
+      "strokeColor": "#000000",
+      "textAlign": "center",
+      "verticalAlign": "middle"
+    },
+    {
+      "id": "p1-aca",
+      "type": "rectangle",
+      "x": 310,
+      "y": 220,
+      "width": 700,
+      "height": 115,
+      "strokeColor": "#0078D4",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "dashed",
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "p1-aca-label-icon",
+      "type": "image",
+      "x": 325,
+      "y": 218,
+      "width": 36,
+      "height": 36,
+      "fileId": "official-env",
+      "status": "saved",
+      "scale": [
+        1,
+        1
+      ],
+      "strokeColor": "transparent",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "opacity": 100,
+      "angle": 0,
+      "groupIds": [],
+      "isDeleted": false,
+      "version": 1,
+      "versionNonce": 1,
+      "seed": 1,
+      "updated": 1,
+      "boundElements": null,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "p1-aca-label",
+      "type": "text",
+      "x": 369,
+      "y": 218,
+      "width": 631,
+      "height": 35,
+      "text": "Azure Container Apps environment",
+      "fontSize": 14,
+      "fontFamily": 2,
+      "strokeColor": "#000000",
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "p1-bff",
+      "type": "rectangle",
+      "x": 360,
+      "y": 255,
+      "width": 180,
+      "height": 60,
+      "strokeColor": "#0078D4",
+      "backgroundColor": "#CFE4FA",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "p1-bff-icon",
+      "type": "image",
+      "x": 368,
+      "y": 261.0,
+      "width": 48,
+      "height": 48,
+      "fileId": "official-app",
+      "status": "saved",
+      "scale": [
+        1,
+        1
+      ],
+      "strokeColor": "transparent",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "opacity": 100,
+      "angle": 0,
+      "groupIds": [],
+      "isDeleted": false,
+      "version": 1,
+      "versionNonce": 1,
+      "seed": 1,
+      "updated": 1,
+      "boundElements": null,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "p1-bff-text",
+      "type": "text",
+      "x": 416,
+      "y": 264,
+      "width": 116,
+      "height": 48,
+      "text": "BFF\nexternal ingress",
+      "fontSize": 16,
+      "fontFamily": 2,
+      "strokeColor": "#000000",
+      "textAlign": "center",
+      "verticalAlign": "middle"
+    },
+    {
+      "id": "p1-be",
+      "type": "rectangle",
+      "x": 760,
+      "y": 255,
+      "width": 180,
+      "height": 60,
+      "strokeColor": "#0078D4",
+      "backgroundColor": "#CFE4FA",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "p1-be-icon",
+      "type": "image",
+      "x": 768,
+      "y": 261.0,
+      "width": 48,
+      "height": 48,
+      "fileId": "official-app",
+      "status": "saved",
+      "scale": [
+        1,
+        1
+      ],
+      "strokeColor": "transparent",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "opacity": 100,
+      "angle": 0,
+      "groupIds": [],
+      "isDeleted": false,
+      "version": 1,
+      "versionNonce": 1,
+      "seed": 1,
+      "updated": 1,
+      "boundElements": null,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "p1-be-text",
+      "type": "text",
+      "x": 816,
+      "y": 264,
+      "width": 116,
+      "height": 48,
+      "text": "BE\ninternal ingress",
+      "fontSize": 16,
+      "fontFamily": 2,
+      "strokeColor": "#000000",
+      "textAlign": "center",
+      "verticalAlign": "middle"
+    },
+    {
+      "id": "p1-vl",
+      "type": "rectangle",
+      "x": 1190,
+      "y": 245,
+      "width": 250,
+      "height": 70,
+      "strokeColor": "#107C10",
+      "backgroundColor": "#DFF6DD",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "p1-vl-icon",
+      "type": "image",
+      "x": 1198,
+      "y": 258.0,
+      "width": 44,
+      "height": 44,
+      "fileId": "official-ai",
+      "status": "saved",
+      "scale": [
+        1,
+        1
+      ],
+      "strokeColor": "transparent",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "opacity": 100,
+      "angle": 0,
+      "groupIds": [],
+      "isDeleted": false,
+      "version": 1,
+      "versionNonce": 1,
+      "seed": 1,
+      "updated": 1,
+      "boundElements": null,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "p1-vl-text",
+      "type": "text",
+      "x": 1242,
+      "y": 264,
+      "width": 190,
+      "height": 75,
+      "text": "Voice Live\nAzure AI Services",
+      "fontSize": 15,
+      "fontFamily": 2,
+      "strokeColor": "#000000",
+      "textAlign": "center",
+      "verticalAlign": "middle"
+    },
+    {
+      "id": "p1-a1",
+      "type": "arrow",
+      "x": 235,
+      "y": 280,
+      "width": 125,
+      "height": 0,
+      "strokeColor": "#F7630C",
+      "strokeWidth": 4,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          125,
+          0
+        ]
+      ],
+      "endArrowhead": "triangle"
+    },
+    {
+      "id": "p1-a2",
+      "type": "arrow",
+      "x": 540,
+      "y": 280,
+      "width": 220,
+      "height": 0,
+      "strokeColor": "#F7630C",
+      "strokeWidth": 4,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          220,
+          0
+        ]
+      ],
+      "endArrowhead": "triangle"
+    },
+    {
+      "id": "p1-a3",
+      "type": "arrow",
+      "x": 940,
+      "y": 280,
+      "width": 250,
+      "height": 0,
+      "strokeColor": "#F7630C",
+      "strokeWidth": 4,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          250,
+          0
+        ]
+      ],
+      "endArrowhead": "triangle"
+    },
+    {
+      "id": "p2-panel",
+      "type": "rectangle",
+      "x": 35,
+      "y": 375,
+      "width": 1530,
+      "height": 205,
+      "strokeColor": "#ADB5BD",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "p2-title",
+      "type": "text",
+      "x": 55,
+      "y": 385,
+      "width": 720,
+      "height": 45,
+      "text": "P2  BFF が Voice Live 接続を保持  |  ACA が保持: BFF のみ",
+      "fontSize": 20,
+      "fontFamily": 2,
+      "strokeColor": "#000000",
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "p2-browser",
+      "type": "rectangle",
+      "x": 75,
+      "y": 465,
+      "width": 160,
+      "height": 70,
+      "strokeColor": "#0078D4",
+      "backgroundColor": "#CFE4FA",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "p2-browser-text",
+      "type": "text",
+      "x": 88,
+      "y": 484,
+      "width": 135,
+      "height": 45,
+      "text": "Browser",
+      "fontSize": 18,
+      "fontFamily": 2,
+      "strokeColor": "#000000",
+      "textAlign": "center",
+      "verticalAlign": "middle"
+    },
+    {
+      "id": "p2-aca",
+      "type": "rectangle",
+      "x": 310,
+      "y": 440,
+      "width": 700,
+      "height": 115,
+      "strokeColor": "#0078D4",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "dashed",
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "p2-aca-label-icon",
+      "type": "image",
+      "x": 325,
+      "y": 438,
+      "width": 36,
+      "height": 36,
+      "fileId": "official-env",
+      "status": "saved",
+      "scale": [
+        1,
+        1
+      ],
+      "strokeColor": "transparent",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "opacity": 100,
+      "angle": 0,
+      "groupIds": [],
+      "isDeleted": false,
+      "version": 1,
+      "versionNonce": 1,
+      "seed": 1,
+      "updated": 1,
+      "boundElements": null,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "p2-aca-label",
+      "type": "text",
+      "x": 369,
+      "y": 438,
+      "width": 631,
+      "height": 35,
+      "text": "Azure Container Apps environment",
+      "fontSize": 14,
+      "fontFamily": 2,
+      "strokeColor": "#000000",
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "p2-bff",
+      "type": "rectangle",
+      "x": 360,
+      "y": 475,
+      "width": 180,
+      "height": 60,
+      "strokeColor": "#0078D4",
+      "backgroundColor": "#CFE4FA",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "p2-bff-icon",
+      "type": "image",
+      "x": 368,
+      "y": 481.0,
+      "width": 48,
+      "height": 48,
+      "fileId": "official-app",
+      "status": "saved",
+      "scale": [
+        1,
+        1
+      ],
+      "strokeColor": "transparent",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "opacity": 100,
+      "angle": 0,
+      "groupIds": [],
+      "isDeleted": false,
+      "version": 1,
+      "versionNonce": 1,
+      "seed": 1,
+      "updated": 1,
+      "boundElements": null,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "p2-bff-text",
+      "type": "text",
+      "x": 416,
+      "y": 484,
+      "width": 116,
+      "height": 48,
+      "text": "BFF\nセッションホスト",
+      "fontSize": 16,
+      "fontFamily": 2,
+      "strokeColor": "#000000",
+      "textAlign": "center",
+      "verticalAlign": "middle"
+    },
+    {
+      "id": "p2-be",
+      "type": "rectangle",
+      "x": 760,
+      "y": 475,
+      "width": 180,
+      "height": 60,
+      "strokeColor": "#ADB5BD",
+      "backgroundColor": "#F3F2F1",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "p2-be-icon",
+      "type": "image",
+      "x": 768,
+      "y": 481.0,
+      "width": 48,
+      "height": 48,
+      "fileId": "official-app",
+      "status": "saved",
+      "scale": [
+        1,
+        1
+      ],
+      "strokeColor": "transparent",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "opacity": 100,
+      "angle": 0,
+      "groupIds": [],
+      "isDeleted": false,
+      "version": 1,
+      "versionNonce": 1,
+      "seed": 1,
+      "updated": 1,
+      "boundElements": null,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "p2-be-text",
+      "type": "text",
+      "x": 816,
+      "y": 484,
+      "width": 116,
+      "height": 48,
+      "text": "BE\nHTTP ツール API",
+      "fontSize": 16,
+      "fontFamily": 2,
+      "strokeColor": "#000000",
+      "textAlign": "center",
+      "verticalAlign": "middle"
+    },
+    {
+      "id": "p2-vl",
+      "type": "rectangle",
+      "x": 1190,
+      "y": 465,
+      "width": 250,
+      "height": 70,
+      "strokeColor": "#107C10",
+      "backgroundColor": "#DFF6DD",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "p2-vl-icon",
+      "type": "image",
+      "x": 1198,
+      "y": 478.0,
+      "width": 44,
+      "height": 44,
+      "fileId": "official-ai",
+      "status": "saved",
+      "scale": [
+        1,
+        1
+      ],
+      "strokeColor": "transparent",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "opacity": 100,
+      "angle": 0,
+      "groupIds": [],
+      "isDeleted": false,
+      "version": 1,
+      "versionNonce": 1,
+      "seed": 1,
+      "updated": 1,
+      "boundElements": null,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "p2-vl-text",
+      "type": "text",
+      "x": 1242,
+      "y": 484,
+      "width": 190,
+      "height": 75,
+      "text": "Voice Live\nAzure AI Services",
+      "fontSize": 15,
+      "fontFamily": 2,
+      "strokeColor": "#000000",
+      "textAlign": "center",
+      "verticalAlign": "middle"
+    },
+    {
+      "id": "p2-a1",
+      "type": "arrow",
+      "x": 235,
+      "y": 500,
+      "width": 125,
+      "height": 0,
+      "strokeColor": "#F7630C",
+      "strokeWidth": 4,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          125,
+          0
+        ]
+      ],
+      "endArrowhead": "triangle"
+    },
+    {
+      "id": "p2-a2",
+      "type": "arrow",
+      "x": 540,
+      "y": 460,
+      "width": 650,
+      "height": 40,
+      "strokeColor": "#F7630C",
+      "strokeWidth": 4,
+      "points": [
+        [
+          0,
+          40
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          650,
+          0
+        ],
+        [
+          650,
+          40
+        ]
+      ],
+      "endArrowhead": "triangle"
+    },
+    {
+      "id": "p2-a3",
+      "type": "arrow",
+      "x": 540,
+      "y": 520,
+      "width": 220,
+      "height": 0,
+      "strokeColor": "#495057",
+      "strokeWidth": 2,
+      "strokeStyle": "dashed",
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          220,
+          0
+        ]
+      ],
+      "endArrowhead": "triangle"
+    },
+    {
+      "id": "p2-be-label",
+      "type": "text",
+      "x": 575,
+      "y": 525,
+      "width": 175,
+      "height": 35,
+      "text": "短い要求のみ",
+      "fontSize": 13,
+      "fontFamily": 2,
+      "strokeColor": "#000000",
+      "textAlign": "center",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "p3a-panel",
+      "type": "rectangle",
+      "x": 35,
+      "y": 595,
+      "width": 1530,
+      "height": 205,
+      "strokeColor": "#ADB5BD",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "p3a-title",
+      "type": "text",
+      "x": 55,
+      "y": 605,
+      "width": 720,
+      "height": 45,
+      "text": "P3a  WebRTC 直結 + HTTP 署名のみ  |  ACA が保持: なし",
+      "fontSize": 20,
+      "fontFamily": 2,
+      "strokeColor": "#000000",
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "p3a-browser",
+      "type": "rectangle",
+      "x": 75,
+      "y": 680,
+      "width": 160,
+      "height": 70,
+      "strokeColor": "#0078D4",
+      "backgroundColor": "#CFE4FA",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "p3a-browser-text",
+      "type": "text",
+      "x": 88,
+      "y": 699,
+      "width": 135,
+      "height": 45,
+      "text": "Browser",
+      "fontSize": 18,
+      "fontFamily": 2,
+      "strokeColor": "#000000",
+      "textAlign": "center",
+      "verticalAlign": "middle"
+    },
+    {
+      "id": "p3a-aca",
+      "type": "rectangle",
+      "x": 310,
+      "y": 665,
+      "width": 700,
+      "height": 115,
+      "strokeColor": "#0078D4",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "dashed",
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "p3a-aca-label-icon",
+      "type": "image",
+      "x": 325,
+      "y": 663,
+      "width": 36,
+      "height": 36,
+      "fileId": "official-env",
+      "status": "saved",
+      "scale": [
+        1,
+        1
+      ],
+      "strokeColor": "transparent",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "opacity": 100,
+      "angle": 0,
+      "groupIds": [],
+      "isDeleted": false,
+      "version": 1,
+      "versionNonce": 1,
+      "seed": 1,
+      "updated": 1,
+      "boundElements": null,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "p3a-aca-label",
+      "type": "text",
+      "x": 369,
+      "y": 663,
+      "width": 631,
+      "height": 35,
+      "text": "Azure Container Apps environment",
+      "fontSize": 14,
+      "fontFamily": 2,
+      "strokeColor": "#000000",
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "p3a-bff",
+      "type": "rectangle",
+      "x": 360,
+      "y": 700,
+      "width": 180,
+      "height": 60,
+      "strokeColor": "#0078D4",
+      "backgroundColor": "#CFE4FA",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "p3a-bff-icon",
+      "type": "image",
+      "x": 368,
+      "y": 706.0,
+      "width": 48,
+      "height": 48,
+      "fileId": "official-app",
+      "status": "saved",
+      "scale": [
+        1,
+        1
+      ],
+      "strokeColor": "transparent",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "opacity": 100,
+      "angle": 0,
+      "groupIds": [],
+      "isDeleted": false,
+      "version": 1,
+      "versionNonce": 1,
+      "seed": 1,
+      "updated": 1,
+      "boundElements": null,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "p3a-bff-text",
+      "type": "text",
+      "x": 416,
+      "y": 709,
+      "width": 116,
+      "height": 48,
+      "text": "BFF\nHTTP 中継",
+      "fontSize": 16,
+      "fontFamily": 2,
+      "strokeColor": "#000000",
+      "textAlign": "center",
+      "verticalAlign": "middle"
+    },
+    {
+      "id": "p3a-be",
+      "type": "rectangle",
+      "x": 760,
+      "y": 700,
+      "width": 180,
+      "height": 60,
+      "strokeColor": "#0078D4",
+      "backgroundColor": "#CFE4FA",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "p3a-be-icon",
+      "type": "image",
+      "x": 768,
+      "y": 706.0,
+      "width": 48,
+      "height": 48,
+      "fileId": "official-app",
+      "status": "saved",
+      "scale": [
+        1,
+        1
+      ],
+      "strokeColor": "transparent",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "opacity": 100,
+      "angle": 0,
+      "groupIds": [],
+      "isDeleted": false,
+      "version": 1,
+      "versionNonce": 1,
+      "seed": 1,
+      "updated": 1,
+      "boundElements": null,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "p3a-be-text",
+      "type": "text",
+      "x": 816,
+      "y": 709,
+      "width": 116,
+      "height": 48,
+      "text": "BE\nHTTP 署名",
+      "fontSize": 16,
+      "fontFamily": 2,
+      "strokeColor": "#000000",
+      "textAlign": "center",
+      "verticalAlign": "middle"
+    },
+    {
+      "id": "p3a-vl",
+      "type": "rectangle",
+      "x": 1190,
+      "y": 680,
+      "width": 250,
+      "height": 70,
+      "strokeColor": "#107C10",
+      "backgroundColor": "#DFF6DD",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "p3a-vl-icon",
+      "type": "image",
+      "x": 1198,
+      "y": 693.0,
+      "width": 44,
+      "height": 44,
+      "fileId": "official-ai",
+      "status": "saved",
+      "scale": [
+        1,
+        1
+      ],
+      "strokeColor": "transparent",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "opacity": 100,
+      "angle": 0,
+      "groupIds": [],
+      "isDeleted": false,
+      "version": 1,
+      "versionNonce": 1,
+      "seed": 1,
+      "updated": 1,
+      "boundElements": null,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "p3a-vl-text",
+      "type": "text",
+      "x": 1242,
+      "y": 699,
+      "width": 190,
+      "height": 75,
+      "text": "Voice Live\nAzure AI Services",
+      "fontSize": 15,
+      "fontFamily": 2,
+      "strokeColor": "#000000",
+      "textAlign": "center",
+      "verticalAlign": "middle"
+    },
+    {
+      "id": "p3a-audio",
+      "type": "arrow",
+      "x": 235,
+      "y": 655,
+      "width": 955,
+      "height": 60,
+      "strokeColor": "#0078D4",
+      "strokeWidth": 4,
+      "strokeStyle": "dashed",
+      "points": [
+        [
+          0,
+          60
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          955,
+          0
+        ],
+        [
+          955,
+          60
+        ]
+      ],
+      "startArrowhead": "triangle",
+      "endArrowhead": "triangle"
+    },
+    {
+      "id": "p3a-signal",
+      "type": "text",
+      "x": 350,
+      "y": 764,
+      "width": 660,
+      "height": 35,
+      "text": "SDP 署名・交換は短時間の HTTP 要求",
+      "fontSize": 13,
+      "fontFamily": 2,
+      "strokeColor": "#000000",
+      "textAlign": "center",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "p3b-panel",
+      "type": "rectangle",
+      "x": 35,
+      "y": 815,
+      "width": 1530,
+      "height": 205,
+      "strokeColor": "#ADB5BD",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "p3b-title",
+      "type": "text",
+      "x": 55,
+      "y": 825,
+      "width": 720,
+      "height": 45,
+      "text": "P3b  WebRTC 直結 + sideband  |  ACA が保持: BE の制御 WebSocket",
+      "fontSize": 20,
+      "fontFamily": 2,
+      "strokeColor": "#000000",
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "p3b-browser",
+      "type": "rectangle",
+      "x": 75,
+      "y": 900,
+      "width": 160,
+      "height": 70,
+      "strokeColor": "#0078D4",
+      "backgroundColor": "#CFE4FA",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "p3b-browser-text",
+      "type": "text",
+      "x": 88,
+      "y": 919,
+      "width": 135,
+      "height": 45,
+      "text": "Browser",
+      "fontSize": 18,
+      "fontFamily": 2,
+      "strokeColor": "#000000",
+      "textAlign": "center",
+      "verticalAlign": "middle"
+    },
+    {
+      "id": "p3b-aca",
+      "type": "rectangle",
+      "x": 310,
+      "y": 885,
+      "width": 700,
+      "height": 115,
+      "strokeColor": "#0078D4",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "dashed",
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "p3b-aca-label-icon",
+      "type": "image",
+      "x": 325,
+      "y": 883,
+      "width": 36,
+      "height": 36,
+      "fileId": "official-env",
+      "status": "saved",
+      "scale": [
+        1,
+        1
+      ],
+      "strokeColor": "transparent",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "opacity": 100,
+      "angle": 0,
+      "groupIds": [],
+      "isDeleted": false,
+      "version": 1,
+      "versionNonce": 1,
+      "seed": 1,
+      "updated": 1,
+      "boundElements": null,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "p3b-aca-label",
+      "type": "text",
+      "x": 369,
+      "y": 883,
+      "width": 631,
+      "height": 35,
+      "text": "Azure Container Apps environment",
+      "fontSize": 14,
+      "fontFamily": 2,
+      "strokeColor": "#000000",
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "p3b-bff",
+      "type": "rectangle",
+      "x": 360,
+      "y": 920,
+      "width": 180,
+      "height": 60,
+      "strokeColor": "#0078D4",
+      "backgroundColor": "#CFE4FA",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "p3b-bff-icon",
+      "type": "image",
+      "x": 368,
+      "y": 926.0,
+      "width": 48,
+      "height": 48,
+      "fileId": "official-app",
+      "status": "saved",
+      "scale": [
+        1,
+        1
+      ],
+      "strokeColor": "transparent",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "opacity": 100,
+      "angle": 0,
+      "groupIds": [],
+      "isDeleted": false,
+      "version": 1,
+      "versionNonce": 1,
+      "seed": 1,
+      "updated": 1,
+      "boundElements": null,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "p3b-bff-text",
+      "type": "text",
+      "x": 416,
+      "y": 929,
+      "width": 116,
+      "height": 48,
+      "text": "BFF\nHTTP 中継",
+      "fontSize": 16,
+      "fontFamily": 2,
+      "strokeColor": "#000000",
+      "textAlign": "center",
+      "verticalAlign": "middle"
+    },
+    {
+      "id": "p3b-be",
+      "type": "rectangle",
+      "x": 760,
+      "y": 920,
+      "width": 180,
+      "height": 60,
+      "strokeColor": "#0078D4",
+      "backgroundColor": "#CFE4FA",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "p3b-be-icon",
+      "type": "image",
+      "x": 768,
+      "y": 926.0,
+      "width": 48,
+      "height": 48,
+      "fileId": "official-app",
+      "status": "saved",
+      "scale": [
+        1,
+        1
+      ],
+      "strokeColor": "transparent",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "opacity": 100,
+      "angle": 0,
+      "groupIds": [],
+      "isDeleted": false,
+      "version": 1,
+      "versionNonce": 1,
+      "seed": 1,
+      "updated": 1,
+      "boundElements": null,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "p3b-be-text",
+      "type": "text",
+      "x": 816,
+      "y": 929,
+      "width": 116,
+      "height": 48,
+      "text": "BE\nsideband 制御",
+      "fontSize": 16,
+      "fontFamily": 2,
+      "strokeColor": "#000000",
+      "textAlign": "center",
+      "verticalAlign": "middle"
+    },
+    {
+      "id": "p3b-vl",
+      "type": "rectangle",
+      "x": 1190,
+      "y": 900,
+      "width": 250,
+      "height": 70,
+      "strokeColor": "#107C10",
+      "backgroundColor": "#DFF6DD",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "p3b-vl-icon",
+      "type": "image",
+      "x": 1198,
+      "y": 913.0,
+      "width": 44,
+      "height": 44,
+      "fileId": "official-ai",
+      "status": "saved",
+      "scale": [
+        1,
+        1
+      ],
+      "strokeColor": "transparent",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "opacity": 100,
+      "angle": 0,
+      "groupIds": [],
+      "isDeleted": false,
+      "version": 1,
+      "versionNonce": 1,
+      "seed": 1,
+      "updated": 1,
+      "boundElements": null,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "p3b-vl-text",
+      "type": "text",
+      "x": 1242,
+      "y": 919,
+      "width": 190,
+      "height": 75,
+      "text": "Voice Live\nAzure AI Services",
+      "fontSize": 15,
+      "fontFamily": 2,
+      "strokeColor": "#000000",
+      "textAlign": "center",
+      "verticalAlign": "middle"
+    },
+    {
+      "id": "p3b-audio",
+      "type": "arrow",
+      "x": 235,
+      "y": 875,
+      "width": 955,
+      "height": 60,
+      "strokeColor": "#0078D4",
+      "strokeWidth": 4,
+      "strokeStyle": "dashed",
+      "points": [
+        [
+          0,
+          60
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          955,
+          0
+        ],
+        [
+          955,
+          60
+        ]
+      ],
+      "startArrowhead": "triangle",
+      "endArrowhead": "triangle"
+    },
+    {
+      "id": "p3b-control",
+      "type": "arrow",
+      "x": 940,
+      "y": 950,
+      "width": 250,
+      "height": 0,
+      "strokeColor": "#F7630C",
+      "strokeWidth": 4,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          250,
+          0
+        ]
+      ],
+      "endArrowhead": "triangle"
+    },
+    {
+      "id": "p3b-control-label",
+      "type": "text",
+      "x": 975,
+      "y": 917,
+      "width": 180,
+      "height": 30,
+      "text": "制御 WebSocket",
+      "fontSize": 13,
+      "fontFamily": 2,
+      "strokeColor": "#000000",
+      "textAlign": "center",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "p4-panel",
+      "type": "rectangle",
+      "x": 35,
+      "y": 1035,
+      "width": 1530,
+      "height": 235,
+      "strokeColor": "#ADB5BD",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "p4-title",
+      "type": "text",
+      "x": 55,
+      "y": 1045,
+      "width": 1000,
+      "height": 45,
+      "text": "P4  P3b + sideband の付け替え  |  概念: 制御先を旧 BE から新 BE へ移す",
+      "fontSize": 20,
+      "fontFamily": 2,
+      "strokeColor": "#000000",
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "p4-browser",
+      "type": "rectangle",
+      "x": 75,
+      "y": 1145,
+      "width": 160,
+      "height": 70,
+      "strokeColor": "#0078D4",
+      "backgroundColor": "#CFE4FA",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "p4-browser-text",
+      "type": "text",
+      "x": 88,
+      "y": 1164,
+      "width": 135,
+      "height": 45,
+      "text": "Browser",
+      "fontSize": 18,
+      "fontFamily": 2,
+      "strokeColor": "#000000",
+      "textAlign": "center",
+      "verticalAlign": "middle"
+    },
+    {
+      "id": "p4-aca",
+      "type": "rectangle",
+      "x": 310,
+      "y": 1115,
+      "width": 700,
+      "height": 130,
+      "strokeColor": "#0078D4",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "dashed",
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "p4-aca-label-icon",
+      "type": "image",
+      "x": 325,
+      "y": 1113,
+      "width": 36,
+      "height": 36,
+      "fileId": "official-env",
+      "status": "saved",
+      "scale": [
+        1,
+        1
+      ],
+      "strokeColor": "transparent",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "opacity": 100,
+      "angle": 0,
+      "groupIds": [],
+      "isDeleted": false,
+      "version": 1,
+      "versionNonce": 1,
+      "seed": 1,
+      "updated": 1,
+      "boundElements": null,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "p4-aca-label",
+      "type": "text",
+      "x": 369,
+      "y": 1113,
+      "width": 631,
+      "height": 35,
+      "text": "Azure Container Apps environment",
+      "fontSize": 14,
+      "fontFamily": 2,
+      "strokeColor": "#000000",
+      "textAlign": "left",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "p4-bff",
+      "type": "rectangle",
+      "x": 350,
+      "y": 1160,
+      "width": 150,
+      "height": 55,
+      "strokeColor": "#0078D4",
+      "backgroundColor": "#CFE4FA",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "p4-bff-icon",
+      "type": "image",
+      "x": 358,
+      "y": 1163.5,
+      "width": 48,
+      "height": 48,
+      "fileId": "official-app",
+      "status": "saved",
+      "scale": [
+        1,
+        1
+      ],
+      "strokeColor": "transparent",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "opacity": 100,
+      "angle": 0,
+      "groupIds": [],
+      "isDeleted": false,
+      "version": 1,
+      "versionNonce": 1,
+      "seed": 1,
+      "updated": 1,
+      "boundElements": null,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "p4-bff-text",
+      "type": "text",
+      "x": 406,
+      "y": 1173,
+      "width": 86,
+      "height": 36,
+      "text": "BFF",
+      "fontSize": 16,
+      "fontFamily": 2,
+      "strokeColor": "#000000",
+      "textAlign": "center",
+      "verticalAlign": "middle"
+    },
+    {
+      "id": "p4-be-old",
+      "type": "rectangle",
+      "x": 570,
+      "y": 1150,
+      "width": 170,
+      "height": 55,
+      "strokeColor": "#0078D4",
+      "backgroundColor": "#CFE4FA",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "p4-be-old-icon",
+      "type": "image",
+      "x": 578,
+      "y": 1153.5,
+      "width": 48,
+      "height": 48,
+      "fileId": "official-app",
+      "status": "saved",
+      "scale": [
+        1,
+        1
+      ],
+      "strokeColor": "transparent",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "opacity": 100,
+      "angle": 0,
+      "groupIds": [],
+      "isDeleted": false,
+      "version": 1,
+      "versionNonce": 1,
+      "seed": 1,
+      "updated": 1,
+      "boundElements": null,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "p4-be-old-text",
+      "type": "text",
+      "x": 626,
+      "y": 1163,
+      "width": 106,
+      "height": 36,
+      "text": "旧 BE replica",
+      "fontSize": 15,
+      "fontFamily": 2,
+      "strokeColor": "#000000",
+      "textAlign": "center",
+      "verticalAlign": "middle"
+    },
+    {
+      "id": "p4-be-new",
+      "type": "rectangle",
+      "x": 800,
+      "y": 1180,
+      "width": 170,
+      "height": 50,
+      "strokeColor": "#5C2D91",
+      "backgroundColor": "#E8DAEF",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "p4-be-new-icon",
+      "type": "image",
+      "x": 808,
+      "y": 1181.0,
+      "width": 48,
+      "height": 48,
+      "fileId": "official-app",
+      "status": "saved",
+      "scale": [
+        1,
+        1
+      ],
+      "strokeColor": "transparent",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "opacity": 100,
+      "angle": 0,
+      "groupIds": [],
+      "isDeleted": false,
+      "version": 1,
+      "versionNonce": 1,
+      "seed": 1,
+      "updated": 1,
+      "boundElements": null,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "p4-be-new-text",
+      "type": "text",
+      "x": 856,
+      "y": 1191,
+      "width": 106,
+      "height": 35,
+      "text": "新 BE replica",
+      "fontSize": 15,
+      "fontFamily": 2,
+      "strokeColor": "#000000",
+      "textAlign": "center",
+      "verticalAlign": "middle"
+    },
+    {
+      "id": "p4-vl",
+      "type": "rectangle",
+      "x": 1190,
+      "y": 1145,
+      "width": 250,
+      "height": 70,
+      "strokeColor": "#107C10",
+      "backgroundColor": "#DFF6DD",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roundness": {
+        "type": 3
+      }
+    },
+    {
+      "id": "p4-vl-icon",
+      "type": "image",
+      "x": 1198,
+      "y": 1158.0,
+      "width": 44,
+      "height": 44,
+      "fileId": "official-ai",
+      "status": "saved",
+      "scale": [
+        1,
+        1
+      ],
+      "strokeColor": "transparent",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 0,
+      "opacity": 100,
+      "angle": 0,
+      "groupIds": [],
+      "isDeleted": false,
+      "version": 1,
+      "versionNonce": 1,
+      "seed": 1,
+      "updated": 1,
+      "boundElements": null,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "p4-vl-text",
+      "type": "text",
+      "x": 1242,
+      "y": 1164,
+      "width": 190,
+      "height": 75,
+      "text": "Voice Live\nAzure AI Services",
+      "fontSize": 15,
+      "fontFamily": 2,
+      "strokeColor": "#000000",
+      "textAlign": "center",
+      "verticalAlign": "middle"
+    },
+    {
+      "id": "p4-audio",
+      "type": "arrow",
+      "x": 235,
+      "y": 1105,
+      "width": 955,
+      "height": 75,
+      "strokeColor": "#0078D4",
+      "strokeWidth": 4,
+      "strokeStyle": "dashed",
+      "points": [
+        [
+          0,
+          75
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          955,
+          0
+        ],
+        [
+          955,
+          55
+        ]
+      ],
+      "startArrowhead": "triangle",
+      "endArrowhead": "triangle"
+    },
+    {
+      "id": "p4-old-control",
+      "type": "arrow",
+      "x": 740,
+      "y": 1178,
+      "width": 450,
+      "height": 0,
+      "strokeColor": "#F7630C",
+      "strokeWidth": 4,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          450,
+          0
+        ]
+      ],
+      "endArrowhead": "triangle"
+    },
+    {
+      "id": "p4-new-control",
+      "type": "arrow",
+      "x": 970,
+      "y": 1205,
+      "width": 220,
+      "height": 0,
+      "strokeColor": "#5C2D91",
+      "strokeWidth": 3,
+      "strokeStyle": "dashed",
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          220,
+          0
+        ]
+      ],
+      "endArrowhead": "triangle"
+    },
+    {
+      "id": "p4-attach-label",
+      "type": "text",
+      "x": 980,
+      "y": 1213,
+      "width": 200,
+      "height": 35,
+      "text": "attach（未対応）",
+      "fontSize": 13,
+      "fontFamily": 2,
+      "strokeColor": "#000000",
+      "textAlign": "center",
+      "verticalAlign": "top"
+    },
+    {
+      "id": "footnote",
+      "type": "text",
+      "x": 45,
+      "y": 1285,
+      "width": 1490,
+      "height": 100,
+      "text": "P4 は P3b の制御 WebSocket をリリース時に新レプリカへ付け替える構想です。現行の対象 Voice Live API では attach を確認できず、実動作は P3b と同様に新しい通話へ移行します。\n点線の境界は ACA 環境、橙色の線は ACA が保持する長寿命接続を示します。P3a / P3b の青い双方向線はブラウザーと Voice Live の WebRTC 音声経路です。",
+      "fontSize": 15,
+      "fontFamily": 2,
+      "strokeColor": "#000000",
+      "textAlign": "left",
+      "verticalAlign": "top"
+    }
+  ],
+  "appState": {
+    "viewBackgroundColor": "#ffffff"
+  },
+  "files": {
+    "official-app": {
+      "mimeType": "image/svg+xml",
+      "id": "official-app",
+      "dataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOCAxOCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiMjdmMWFkMC03ZDExLTQyNDctOWRhMy05MWJjZTYyMTFmMzIiIHgxPSI4Ljc5OCIgeTE9IjguNzAzIiB4Mj0iMTQuNjgzIiB5Mj0iOC43MDMiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9IjAuMDAxIiBzdG9wLWNvbG9yPSIjNzczYWRjIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNTUyZjk5Ii8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImIyZjkyMTEyLTRjYTktNGIxNy1hMDE5LWM5ZjI2YzFhNGE4ZiIgeDE9IjUuNzY0IiB5MT0iMy43NzciIHgyPSI1Ljc2NCIgeTI9IjEzLjc4IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjYTY3YWY0Ii8+PHN0b3Agb2Zmc2V0PSIwLjk5OSIgc3RvcC1jb2xvcj0iIzc3M2FkYyIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxnIGlkPSJiOGEwNDg2YS01NTAxLTRkOTItYjU0MC1hNzY2YzRiM2I1NDgiPjxnPjxnPjxnPjxwYXRoIGQ9Ik0xNi45MzIsMTEuNTc4YTguNDQ4LDguNDQ4LDAsMCwxLTcuOTUsNS41OSw4LjE1LDguMTUsMCwwLDEtMi4zMy0uMzMsMi4xMzMsMi4xMzMsMCwwLDAsLjE4LS44M2MuMDEsMCwuMDMuMDEuMDQuMDFhNy40MjIsNy40MjIsMCwwLDAsMi4xMS4zLDcuNjQ2LDcuNjQ2LDAsMCwwLDYuODUtNC4yOGwuMDEtLjAxWiIgZmlsbD0iIzMyYmVkZCIvPjxwYXRoIGQ9Ik0zLjU4MiwxNC4wNjhhMi4wMjUsMi4wMjUsMCwwLDAtLjY0LjU2LDguNiw4LjYsMCwwLDEtMS42Ny0yLjQ0bDEuMDQuMjN2LjI2YS42LjYsMCwwLDAsLjQ3LjU5bC4xNC4wM2E2LjEzNiw2LjEzNiwwLDAsMCwuNjIuNzNaIiBmaWxsPSIjMzJiZWRkIi8+PHBhdGggZD0iTTEyLjM1Mi45NThhMi4yOCwyLjI4LDAsMCwwLS4yNy44MWMtLjAyLS4wMS0uMDUtLjAyLS4wNy0uMDNhNy40NzksNy40NzksMCwwLDAtMy4wMy0uNjMsNy42NDMsNy42NDMsMCwwLDAtNS45LDIuOGwtLjI5LjA2YS42LjYsMCwwLDAtLjQ4LjU4di40NmwtMS4wMi4xOUE4LjQ1NCw4LjQ1NCwwLDAsMSw4Ljk4Mi4yNjgsOC42LDguNiwwLDAsMSwxMi4zNTIuOTU4WiIgZmlsbD0iIzMyYmVkZCIvPjxwYXRoIGQ9Ik0xNi44NzIsNS43bC0xLjA5LS4zOGE2LjYsNi42LDAsMCwwLS43Mi0xLjE2Yy0uMDItLjAzLS4wNC0uMDUtLjA1LS4wN2EyLjA4MywyLjA4MywwLDAsMCwuNzItLjQ1QTcuODEsNy44MSwwLDAsMSwxNi44NzIsNS43WiIgZmlsbD0iIzMyYmVkZCIvPjxwYXRoIGQ9Ik0xMC4wNzIsMTEuOTA4bDIuNTQuNTZMOC42NzIsMTQuMWMtLjAyLDAtLjAzLjAxLS4wNS4wMWEuMTU0LjE1NCwwLDAsMS0uMTUtLjE1VjMuNDQ4YS4xNTQuMTU0LDAsMCwxLC4xNS0uMTUuMDkuMDksMCwwLDEsLjA1LjAxbDQuNDYsMS41Ni0zLjA1LjU3YS41NjUuNTY1LDAsMCwwLS40NC41NHY1LjRBLjUzNy41MzcsMCwwLDAsMTAuMDcyLDExLjkwOFoiIGZpbGw9IiNmZmYiLz48Zz48ZyBpZD0iZTkxOGYyODYtNTAzMi00OTQyLWFkMjktZWExN2U2ZjFjYzkwIj48cGF0aCBkPSJNMS4xLDUuNjY4bDEuMjEtLjIzdjYuNTVsLTEuMjMtLjI3LS45OS0uMjJhLjExMS4xMTEsMCwwLDEtLjA5LS4xMnYtNS40YS4xMi4xMiwwLDAsMSwuMDktLjEyWiIgZmlsbD0iI2E2N2FmNCIvPjwvZz48Zz48ZyBpZD0iYTQ3YTk5ZGQtNGQ0Ny00YzcwLThjNDItYzVhYzI3NGNlNDk2Ij48Zz48cGF0aCBkPSJNMTAuMDcyLDExLjkwOGwyLjU0LjU2TDguNjcyLDE0LjFjLS4wMiwwLS4wMy4wMS0uMDUuMDFhLjE1NC4xNTQsMCwwLDEtLjE1LS4xNVYzLjQ0OGEuMTU0LjE1NCwwLDAsMSwuMTUtLjE1LjA5LjA5LDAsMCwxLC4wNS4wMWw0LjQ2LDEuNTYtMy4wNS41N2EuNTY1LjU2NSwwLDAsMC0uNDQuNTR2NS40QS41MzcuNTM3LDAsMCwwLDEwLjA3MiwxMS45MDhaIiBmaWxsPSJ1cmwoI2IyN2YxYWQwLTdkMTEtNDI0Ny05ZGEzLTkxYmNlNjIxMWYzMikiLz48cGF0aCBkPSJNOC41ODYsMy4zLDIuODc4LDQuMzc4YS4xNzcuMTc3LDAsMCwwLS4xNC4xNzVWMTIuNjhhLjE3Ny4xNzcsMCwwLDAsLjEzNy4xNzRMOC41ODEsMTQuMWEuMTc2LjE3NiwwLDAsMCwuMjEtLjE3NFYzLjQ3OEEuMTc1LjE3NSwwLDAsMCw4LjYxOSwzLjNaIiBmaWxsPSJ1cmwoI2IyZjkyMTEyLTRjYTktNGIxNy1hMDE5LWM5ZjI2YzFhNGE4ZikiLz48L2c+PC9nPjxwb2x5Z29uIHBvaW50cz0iNS45NDggNC45MjEgNS45NDggMTIuNDgzIDcuOTM0IDEyLjgxNCA3LjkzNCA0LjU2NCA1Ljk0OCA0LjkyMSIgZmlsbD0iI2I3OTZmOSIgb3BhY2l0eT0iMC41Ii8+PHBvbHlnb24gcG9pbnRzPSIzLjUwOSA1LjMyOSAzLjUwOSAxMS45NTQgNS4yMzggMTIuMzE3IDUuMjM4IDUuMDMxIDMuNTA5IDUuMzI5IiBmaWxsPSIjYjc5NmY5IiBvcGFjaXR5PSIwLjUiLz48L2c+PC9nPjwvZz48cGF0aCBkPSJNMTYsMi4wNDhhMS43NTUsMS43NTUsMCwxLDEtMS43Ni0xLjc2QTEuNzU2LDEuNzU2LDAsMCwxLDE2LDIuMDQ4WiIgZmlsbD0iIzMyYmVkZCIvPjxjaXJjbGUgY3g9IjQuNjUiIGN5PSIxNS45NzMiIHI9IjEuNzU5IiBmaWxsPSIjMzJiZWRkIi8+PC9nPjxwYXRoIGQ9Ik0xOCw2LjY4OXYzLjg0NGEuMjIyLjIyMiwwLDAsMS0uMTMzLjJsLS43NjYuMzE2LTMuMDcsMS4yNjgtLjAxMSwwYS4xMjYuMTI2LDAsMCwxLS4wMzgsMCwuMS4xLDAsMCwxLS4xLS4xVjUuMjM0YS4xLjEsMCwwLDEsLjA1NC0uMDg4bDAsMCwuMDE5LDBhLjAzMS4wMzEsMCwwLDEsLjAxOSwwLC4wNTUuMDU1LDAsMCwxLC4wMzQuMDA4bC4wMTEsMCwuMDEyLDBMMTcuMDUsNi4ybC44LjI4MkEuMjEzLjIxMywwLDAsMSwxOCw2LjY4OVoiIGZpbGw9IiM3NzNhZGMiLz48cGF0aCBkPSJNMTMuOTU5LDUuMTRsLTMuOC43MTVhLjExOC4xMTgsMCwwLDAtLjA5My4xMTd2NS40MDlhLjExOC4xMTgsMCwwLDAsLjA5MS4xMTZsMy44LjgzMWEuMTE1LjExNSwwLDAsMCwuMTM3LS4wOS4xMDkuMTA5LDAsMCwwLDAtLjAyNlY1LjI1NmEuMTE3LjExNywwLDAsMC0uMTE1LS4xMThBLjA4Mi4wODIsMCwwLDAsMTMuOTU5LDUuMTRaIiBmaWxsPSIjYTY3YWY0Ii8+PC9nPjwvZz48L3N2Zz4=",
+      "created": 0,
+      "lastRetrieved": 0
+    },
+    "official-env": {
+      "mimeType": "image/svg+xml",
+      "id": "official-env",
+      "dataURL": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOCIgaGVpZ2h0PSIxOCIgdmlld0JveD0iMCAwIDE4IDE4Ij48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImEzYTQ0MDkzLWIxNTctNDI2ZS1hOGZlLWNlYzlmOWMyMzk3OCIgeDE9IjExLjcyOSIgeTE9IjQuODgiIHgyPSIxMS43MjkiIHkyPSIxMy4wOTkiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9IjAuMDAxIiBzdG9wLWNvbG9yPSIjNzczYWRjIiAvPjxzdG9wIG9mZnNldD0iMC41MjgiIHN0b3AtY29sb3I9IiM2NjM1YmIiIC8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNTUyZjk5IiAvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJhZDgzODg1OS0wM2Y0LTQ3MmYtODFiYy1lYmM5MjFkNzEzMzUiIHgxPSI2LjM1IiB5MT0iMTMuOTE0IiB4Mj0iNi4zNSIgeTI9IjQuMTk4IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agb2Zmc2V0PSIwLjAwMSIgc3RvcC1jb2xvcj0iIzc3M2FkYyIgLz48c3RvcCBvZmZzZXQ9IjAuMzA3IiBzdG9wLWNvbG9yPSIjNzkzZGRkIiAvPjxzdG9wIG9mZnNldD0iMC41MzIiIHN0b3AtY29sb3I9IiM4MDQ2ZTEiIC8+PHN0b3Agb2Zmc2V0PSIwLjczMSIgc3RvcC1jb2xvcj0iIzhjNTZlNyIgLz48c3RvcCBvZmZzZXQ9IjAuOTE1IiBzdG9wLWNvbG9yPSIjOWM2ZGVmIiAvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2E2N2FmNCIgLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBpZD0iYWU4MjQ3MGQtN2E2Yy00ZGZlLTg1MzMtNTlkOGZmOTQ4NjI5Ij48Zz48cGF0aCBkPSJNOC42MTcsOC42NDRILjYzOVYxLjc4NEExLjE2LDEuMTYsMCwwLDEsMS43ODguNjI0SDguNjE3Wk0xLjYzLDcuNjUzaDZWMS41OTRIMS43ODhhLjE1OC4xNTgsMCwwLDAtLjE1OC4xNThoMFoiIGZpbGw9IiM5NDk0OTQiIC8+PHBhdGggZD0iTTE3LjUsOC42NDRIOS41MjNWLjYyNGg2LjgyOEExLjE2LDEuMTYsMCwwLDEsMTcuNSwxLjc4NFptLTYuOTg3LS45OTFoNlYxLjc4NGEuMTU3LjE1NywwLDAsMC0uMTIzLS4xODcuMi4yLDAsMCwwLS4wMzUsMEgxMC41MTNaIiBmaWxsPSIjOTQ5NDk0IiAvPjxwYXRoIGQ9Ik04LjYxNywxNy40ODVIMS43ODhBMS4xNDksMS4xNDksMCwwLDEsLjYzOSwxNi4zNDdWOS40NzZIOC42MTdaTTEuNjMsMTAuNDY3djUuODhhLjE1OC4xNTgsMCwwLDAsLjE1OC4xNThINy42MjZWMTAuNDY3WiIgZmlsbD0iIzk0OTQ5NCIgLz48cGF0aCBkPSJNMTYuMzUxLDE3LjQ4NUg5LjUyM1Y5LjQ3NkgxNy41djYuODcxQTEuMTQ5LDEuMTQ5LDAsMCwxLDE2LjM1MSwxNy40ODVabS01LjgzOC0uOTkxaDUuODM4YS4xNTcuMTU3LDAsMCwwLC4xNTgtLjE1OFYxMC40NjdoLTZaIiBmaWxsPSIjOTQ5NDk0IiAvPjxwYXRoIGQ9Ik0xNC42LDYuMjk0YS4yOTQuMjk0LDAsMCwwLS4yLS4yNzhMOS4wNDQsNC4yMDVBLjEyOC4xMjgsMCwwLDAsOSw0LjJIOWEuMTMyLjEzMiwwLDAsMC0uMTMzLjEzM3Y5LjQ0NUEuMTMzLjEzMywwLDAsMCw5LDEzLjkxMUg5YS4xMzguMTM4LDAsMCwwLC4wNDktLjAxbDUuMzY1LTIuMTQ1YS4yOTIuMjkyLDAsMCwwLC4xODQtLjI3MloiIGZpbGw9InVybCgjYTNhNDQwOTMtYjE1Ny00MjZlLWE4ZmUtY2VjOWY5YzIzOTc4KSIgLz48cGF0aCBkPSJNOC45NjYsNC4ybC01LjI5My45NjZhLjE2MS4xNjEsMCwwLDAtLjEzLjE1OFYxMi42M2EuMTYuMTYsMCwwLDAsLjEyNi4xNTdMOC45NjIsMTMuOTFhLjE2MS4xNjEsMCwwLDAsLjE5MS0uMTIxLjIyLjIyLDAsMCwwLDAtLjAzNlY0LjM1OEEuMTYuMTYsMCwwLDAsOSw0LjIuMTYzLjE2MywwLDAsMCw4Ljk2Niw0LjJaIiBmaWxsPSJ1cmwoI2FkODM4ODU5LTAzZjQtNDcyZi04MWJjLWViYzkyMWQ3MTMzNSkiIC8+PHBhdGggZD0iTTYuNTIsNS42NTZ2Ni44bDEuODQyLjNWNS4zMzVabS0yLjI2Mi4zNjd2NS45NTVsMS42LjMyNlY1Ljc1NFoiIGZpbGw9IiNiNzk2ZjkiIG9wYWNpdHk9IjAuNSIgLz48L2c+PC9nPjwvc3ZnPg==",
+      "created": 0,
+      "lastRetrieved": 0
+    },
+    "official-ai": {
+      "mimeType": "image/svg+xml",
+      "id": "official-ai",
+      "dataURL": "data:image/svg+xml;base64,PHN2ZyBpZD0iZjc4ZjUxMTUtYmU4OC00ZDQ0LWIzNGUtM2Y2ZWE3NDMxMjVjIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOCIgaGVpZ2h0PSIxOCIgdmlld0JveD0iMCAwIDE4IDE4Ij48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImI2YzQzYmQ5LWUzN2YtNDE5MS05M2MyLWQzYTdhODRjNTA1ZSIgeDE9IjkiIHkxPSIxOS4xMyIgeDI9IjkiIHkyPSItMC4yOSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzAwNzhkNCIgLz48c3RvcCBvZmZzZXQ9IjAuMTYiIHN0b3AtY29sb3I9IiMxMzgwZGEiIC8+PHN0b3Agb2Zmc2V0PSIwLjUzIiBzdG9wLWNvbG9yPSIjM2M5MWU1IiAvPjxzdG9wIG9mZnNldD0iMC44MiIgc3RvcC1jb2xvcj0iIzU1OWNlYyIgLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM1ZWEwZWYiIC8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHRpdGxlPkljb24tbWFjaGluZWxlYXJuaW5nLTE2MjwvdGl0bGU+PHBhdGggZD0iTTE4LDExLjM4QTQsNCwwLDAsMCwxNC40OSw3LjUsNS4xLDUuMSwwLDAsMCw5LjI0LDIuNjIsNS4yNSw1LjI1LDAsMCwwLDQuMjIsNiw0LjgsNC44LDAsMCwwLDAsMTAuNjdhNC45LDQuOSwwLDAsMCw1LjA3LDQuNzFsLjQ0LDBoOC4yMWEuNzguNzgsMCwwLDAsLjIyLDBBNC4xLDQuMSwwLDAsMCwxOCwxMS4zOFoiIGZpbGw9InVybCgjYjZjNDNiZDktZTM3Zi00MTkxLTkzYzItZDNhN2E4NGM1MDVlKSIgLz48cGF0aCBkPSJNNS40MiwxMC4zOUg0LjU0YTEuMDksMS4wOSwwLDEsMCwwLC40OWguODhhLjIuMiwwLDAsMSwuMi4ydjQuM2guNDl2LTQuM0EuNjkuNjksMCwwLDAsNS40MiwxMC4zOVptLTEuOTUuODhhLjY0LjY0LDAsMSwxLC42NC0uNjRBLjY0LjY0LDAsMCwxLDMuNDcsMTEuMjdaIiBmaWxsPSIjOWNlYmZmIiAvPjxwYXRoIGQ9Ik04Ljk0LDEwLjYxdi0xYS43LjcsMCwwLDAtLjctLjdINi42OWEuMi4yLDAsMCwxLS4yLS4yVjMuNGwtLjIzLjEyTDYsMy42NnY1YS42OS42OSwwLDAsMCwuNjkuNjlIOC4yNGEuMjEuMjEsMCwwLDEsLjIxLjIxdjFhMS4wOCwxLjA4LDAsMCwwLS44NSwxLjA2LDEuMDksMS4wOSwwLDEsMCwxLjM0LTEuMDZabS0uMjUsMS43aDBhLjY0LjY0LDAsMSwxLC42NC0uNjRBLjY0LjY0LDAsMCwxLDguNjksMTIuMzFaIiBmaWxsPSIjZjJmMmYyIiAvPjxwYXRoIGQ9Ik0xNC41Myw4LjVhMS4wOSwxLjA5LDAsMCwwLS4yNSwyLjE1di4yYS4yMS4yMSwwLDAsMS0uMjEuMjFoLTJWNy41NGEuNjkuNjksMCwwLDAtLjY5LS42OUgxMC4zNUExLjA4LDEuMDgsMCwwLDAsOS4yOSw2YTEuMDksMS4wOSwwLDEsMCwxLjA2LDEuMzRoMS4wN2EuMi4yLDAsMCwxLC4yLjJ2Ny44NGguNDlWMTEuNTVoMmEuNy43LDAsMCwwLC43LS43di0uMmExLjA5LDEuMDksMCwwLDAsLjg1LTEuMDZoMEExLjA5LDEuMDksMCwwLDAsMTQuNTMsOC41Wk05LjI5LDcuNzNoMGEuNjQuNjQsMCwxLDEsLjY0LS42NEEuNjQuNjQsMCwwLDEsOS4yOSw3LjczWm01LjI0LDIuNWgwYS42NC42NCwwLDEsMSwuNjMtLjY0QS42NC42NCwwLDAsMSwxNC41MywxMC4yM1oiIGZpbGw9IiM5Y2ViZmYiIC8+PC9zdmc+",
+      "created": 0,
+      "lastRetrieved": 0
+    }
+  }
+}
