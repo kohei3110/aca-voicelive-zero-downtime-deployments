@@ -10,4 +10,3 @@ docs
 *.parameters.json
 *-parameters.json
 tests
-!tests/oom_worker.py

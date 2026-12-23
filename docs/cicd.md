@@ -5,7 +5,7 @@
 ## 初回セットアップ
 
 1. Stg / Prod に別リソースグループ、会話と drain 用の別 Storage アカウント、別の Voice Live リソースを用意します。既存の ACA Environment を共用するか分離するかは、ネットワーク・障害境界・コストに基づき決めます。Storage がプライベートの場合は両 Environment の DNS と経路を確認します。ACR は共用し、データ・シークレットは共用しません。
-2. 初回のベースラインイメージを digest で指定し、`infra/release-subscription.bicep` を **Bootstrap として**環境ごとに実行します。最初は `deployApps=false` で各環境の Storage・Voice Live・App Configuration・ID・権限を準備し、権限伝播を確認してから `deployApps=true` でアプリを作成します。事前に各段階の ARM validation と what-if を実施します。`releaseEnvironment` はそれぞれ `stg` / `prod`、`environmentDomain` は対象 ACA Environment の既定ドメインです。各環境で `voice-<env>-front`、内部専用の `voice-<env>-relay` が作られます。`auditWorkspaceId` に指定した Log Analytics に Flag の監査ログを出力します。**このテンプレートを日常リリースには使いません。再適用すると Bootstrap 用の配信先設定も適用されます。**
+2. 初回のベースラインイメージを digest で指定し、`python/infra/release-subscription.bicep` を **Bootstrap として**環境ごとに実行します。最初は `deployApps=false` で各環境の Storage・Voice Live・App Configuration・ID・権限を準備し、権限伝播を確認してから `deployApps=true` でアプリを作成します。事前に各段階の ARM validation と what-if を実施します。`releaseEnvironment` はそれぞれ `stg` / `prod`、`environmentDomain` は対象 ACA Environment の既定ドメインです。各環境で `voice-<env>-front`、内部専用の `voice-<env>-relay` が作られます。`auditWorkspaceId` に指定した Log Analytics に Flag の監査ログを出力します。**このテンプレートを日常リリースには使いません。再適用すると Bootstrap 用の配信先設定も適用されます。**
 3. 環境ごとに独立した 32 文字以上のランダムな `relayToken` と、後述の `releaseUsers` を安全なパラメータファイルまたはシークレット管理基盤から渡します。front は `/login` で個別デモトークンを受け付け、アプリ・API・WebSocket はサーバー側で認証します。Stg は社外ユーザーを拒否します。ログイン画面とプラットフォーム用の `/health`、`/ready` だけが未認証で応答します。直接のリビジョン URL にも同じ認可が適用されます。
 4. GitHub Environments `voice-publish`、`stg`、`prod` を作り、**すべて `main` からのみ配備可能**にします。このデモでは依頼により Prod の required reviewers は設定しません。人手による承認待ちや自己承認の防止はありません。Prod の準備が完了するまではリポジトリ変数 `VOICE_PROD_PROMOTION_ENABLED` を設定しないでください。
 
@@ -56,7 +56,7 @@ GitHub Actions の hosted runner でテストとイメージ作成を実行し�
 3. Job を実行単位のテンプレートで起動し、イメージはタグではなく digest で固定する。
 4. Job が Blob のアプリ単位ロックを取得し、現在 100% 配信中のリビジョンと更新先を journal に保存する。
 5. 旧版のテンプレートからイメージと revision suffix だけ変更する。秘密値は取得せず、secretRef、環境変数、プローブ、リソース設定は引き継ぐ。
-6. 新版が Healthy、1 レプリカ以上、drain 未開始になってから `retire_revision.py` の処理を呼ぶ。新版へ 100% 切替し、旧版の新規受付を止め、全接続・処理が 0 になってから旧版だけ停止する。
+6. 新版が Healthy、1 レプリカ以上、drain 未開始になってから `python/retire_revision.py` の処理を呼ぶ。新版へ 100% 切替し、旧版の新規受付を止め、全接続・処理が 0 になってから旧版だけ停止する。
 7. Actions は起動した execution ID の完了を待ち、digest・release・execution ID を artifact に残す。
 
 Readiness はアプリ起動と drain 状態の確認で、Voice Live の応答品質や新旧 API の互換性を保証しません。互換性のない更新や DB スキーマの破壊的変更は対象外です。
@@ -91,7 +91,7 @@ STORAGE='<existing-private-storage-name>'
 GITHUB_SUBJECT='<exact OIDC sub for this repository and Environment>'
 
 az acr build --subscription "$SUBSCRIPTION" --resource-group "$GROUP" --registry "$REGISTRY" \
-  --image voice-deployer:bootstrap --file Dockerfile.deploy .
+  --image voice-deployer:bootstrap --file Dockerfile.deploy python
 
 REGISTRY_SERVER=$(az acr show --subscription "$SUBSCRIPTION" \
   --resource-group "$GROUP" --name "$REGISTRY" --query loginServer -o tsv)
@@ -99,7 +99,7 @@ CONTROLLER_DIGEST=$(az acr repository show --subscription "$SUBSCRIPTION" \
   --resource-group "$GROUP" --name "$REGISTRY" --image voice-deployer:bootstrap --query digest -o tsv)
 
 az deployment group what-if --subscription "$SUBSCRIPTION" \
-  --resource-group "$GROUP" --template-file infra/deployment-job.bicep \
+  --resource-group "$GROUP" --template-file python/infra/deployment-job.bicep \
   --parameters environmentId="$ENVIRONMENT_ID" registryName="$REGISTRY" \
   registryServer="$REGISTRY_SERVER" storageName="$STORAGE" \
   githubSubject="$GITHUB_SUBJECT" \
@@ -147,7 +147,7 @@ GitHub に `azure-feature-demo` Environment を作り、**deployment branch を 
 手動再開時は、artifact の値をそのまま指定します。`az containerapp job start --yaml` をサポートする Azure CLI が必要です（制御用イメージは 2.84.0）。ローカル端末から private Blob への接続は不要です。
 
 ```bash
-python3 run_deployment_job.py \
+python3 python/run_deployment_job.py \
   --subscription '<subscription-id>' --group '<resource-group>' \
   --job 'voice-feature-deploy' \
   --image '<recorded-backend-image@sha256:...>' \

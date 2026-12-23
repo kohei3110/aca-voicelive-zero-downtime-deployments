@@ -3,7 +3,7 @@ const {readFileSync} = require("node:fs");
 const {test} = require("node:test");
 const vm = require("node:vm");
 
-const html = readFileSync(new URL("../demo.html", `file://${__filename}`), "utf8");
+const html = readFileSync(new URL("../../demo.html", `file://${__filename}`), "utf8");
 const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].at(-1)[1];
 const tick = () => new Promise(resolve => setImmediate(resolve));
 

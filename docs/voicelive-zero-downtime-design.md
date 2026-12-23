@@ -148,7 +148,7 @@ resource bff 'Microsoft.App/containerApps@2025-07-01' = {
 | 会話ストア | 会話 ID、所有者、確定済みの発話（順序番号付き）、設定バージョン、スキーマバージョン | C# サンプルの既定は Azure Table Storage の `conversations` テーブル。`COSMOS_ENDPOINT` を設定した任意構成では、`cx-` で始まる会話とツール実行チェックポイントを Cosmos DB に保存し、既存の会話は Table Storage に残す。 |
 | セッション・運用台帳 | セッション、sideband 所有者リース、ツール実行チェックポイント、リビジョン状態 | C# サンプルは Table Storage の `sessions`、`sidebandleases`、`tooloperations`、`revisions` テーブルを使う。レプリカがリースを更新し、Release Controller がリビジョン状態を更新する。 |
 
-既定の Azure デプロイは Table Storage を構成し、Cosmos DB は含めない。Cosmos DB は `infra/recovery.bicep` で別途構成し、アプリに `COSMOS_ENDPOINT` を渡した場合に限り有効になる。構成図は、この既定構成と任意構成を分けて示す。
+既定の Azure デプロイは Table Storage を構成し、Cosmos DB は含めない。Cosmos DB は `.NET` サンプルの `dotnet/infra/recovery.bicep` で別途構成し、アプリに `COSMOS_ENDPOINT` を渡した場合に限り有効になる。構成図は、この既定構成と任意構成を分けて示す。
 
 履歴を取得する経路はパターンで異なる（P1/P2 は中継点で取得できる。P3 は [§5.3](#53-p3-webrtc-直結--sideband) を参照）。
 
@@ -466,8 +466,8 @@ P4 でのみ使う。新レプリカが同じ通話へ attach し、ツール実
 
 C# サンプルは [`dotnet/README.md`](../dotnet/README.md) に記載する。P1、P2、P3a、P3b、P4 の各パターン、ファイル／Table ストア、管理 API、`zdd-ctl` リリースコントローラー、単体テスト、Playwright E2E を含む。
 
-- **単体テスト:** `dotnet test tests/Zdd.Tests` は 30 件が成功した。停止通知の重複防止も含む。
-- **ローカル実 Voice Live E2E:** 5 パターンの音声応答、履歴復元、P1 / P2 / P3a / P3b / P4 の通話移行を確認した。`dotnet test tests/Zdd.E2E` は 8 件のローカルパターンテストと、Azure 設定がない場合にスキップする 2 件のリリーステストを検出する。
+- **単体テスト:** `dotnet test dotnet/tests/Zdd.Tests` は 30 件が成功した。停止通知の重複防止も含む。
+- **ローカル実 Voice Live E2E:** 5 パターンの音声応答、履歴復元、P1 / P2 / P3a / P3b / P4 の通話移行を確認した。`dotnet test dotnet/tests/Zdd.E2E` は 8 件のローカルパターンテストと、Azure 設定がない場合にスキップする 2 件のリリーステストを検出する。
 - **Azure migrate リリース:** Japan East の環境で、P1 / P2 / P3a / P3b / P4 のセッションを開いたまま BE と BFF を順に更新した。新リビジョンが Healthy になった後にトラフィックを移し、旧リビジョンの依存セッションが 0 になってから停止した。各パターンは移行後も接続状態を保ち、追加の会話に応答し、WebSocket の再接続カウンターは 0 だった。P3a は BE のリビジョンに依存しないため、BE drain 時に通話を移行しなかった。
 - **Azure wait リリース:** P2 の会話中に BFF の新リビジョンへトラフィックを移した。セッションが続いている間は旧リビジョンを稼働させ、ユーザーが会話を終了した後に旧リビジョンを停止した。
 - **Azure 実スケールイン:** 同一リビジョンの BFF / BE をそれぞれ2→1へ縮退させ、全5パターン18会話と、別の P1 / P2 の音声5会話で継続を確認した。会話 ID を維持し、再接続カウンターは0だった。検証後は2レプリカ固定と元の期限設定へ戻した。[実測報告](voicelive-scale-in-results.md)に、音声欠落を保証しない測定限界と連続ツール呼び出しの未解決競合も記載する。

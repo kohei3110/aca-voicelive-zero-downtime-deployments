@@ -11,7 +11,7 @@ import deploy_backend
 import retire_revision
 import run_deployment_job
 from revision_drain import RevisionDrain
-from test_revision_drain import MemoryBlob
+from tests.unit.test_revision_drain import MemoryBlob
 
 
 class DeploymentBlob(MemoryBlob):

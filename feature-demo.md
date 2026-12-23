@@ -46,12 +46,12 @@ v1 には要約機能がないため、公開フラグを ON にしても要約�
 
 ### 実装ファイル
 
-- `feature_demo.py` — 認証、契約と公開フラグの判定、設定更新、要約 API
-- `demo.html` — 会話、要約、設定の反映状況を確認する画面（外部 CDN は不使用）
-- `demo_control.py` — Azure CLI と SDK を使う管理コマンド。画面から Azure の設定は変更できません
-- `infra/feature-demo.bicep` — App Configuration、専用 ID、Blob コンテナ、RBAC
-- `infra/feature-demo-apps.bicep` — デモ用 BFF と relay
-- `tests/test_feature_demo.py` — 公開条件、契約判定、設定更新、障害時の挙動、認証のテスト
+- `python/feature_demo.py` — 認証、契約と公開フラグの判定、設定更新、要約 API
+- `python/demo.html` — 会話、要約、設定の反映状況を確認する画面（外部 CDN は不使用）
+- `python/demo_control.py` — Azure CLI と SDK を使う管理コマンド。画面から Azure の設定は変更できません
+- `python/infra/feature-demo.bicep` — App Configuration、専用 ID、Blob コンテナ、RBAC
+- `python/infra/feature-demo-apps.bicep` — デモ用 BFF と relay
+- `python/tests/unit/test_feature_demo.py` — 公開条件、契約判定、設定更新、障害時の挙動、認証のテスト
 
 `FEATURE_DEMO_ENABLED=true` のアプリだけがデモのルートを登録します。既存の `/ws/{session_id}`、
 既存の Blob コンテナ、既存アプリのトラフィック設定はそのままです。
@@ -90,7 +90,7 @@ Voice Live との WebSocket 接続は専用タスクで受信を続け、有界�
 
 応答待ち・音声再生中は入力を取り込まず、再生完了後に自動で待機へ戻ります。これはスピーカー音の再送を抑える交互通話で、応答への割り込みには対応しません。「マイクをミュート」は送信せずに未確定の音声を破棄します。会話終了・ログアウト・切断でもマイクと再生を停止します。マイクを許可しない場合もテキスト入力は利用できます。
 
-音声は発話単位で既存の `audio` イベント（モノラル・24 kHz・PCM16）として送信し、応答全体を受信してから再生します。常時ストリーミング方式への変更ではありません。VAD の閾値は `demo.html` の `vad` に定義しています。音量ベースのため、雑音や小さな声での精度は実機での調整・確認が必要です。マイクの利用には HTTPS（ローカルは localhost）と対応ブラウザーが必要です。
+音声は発話単位で既存の `audio` イベント（モノラル・24 kHz・PCM16）として送信し、応答全体を受信してから再生します。常時ストリーミング方式への変更ではありません。VAD の閾値は `python/demo.html` の `vad` に定義しています。音量ベースのため、雑音や小さな声での精度は実機での調整・確認が必要です。マイクの利用には HTTPS（ローカルは localhost）と対応ブラウザーが必要です。
 
 ## Azure での準備とデモの進め方
 
@@ -101,26 +101,26 @@ Voice Live との WebSocket 接続は専用タスクで受信を続け、有界�
 配置には Azure CLI と Bicep を使います。対象サブスクリプションを確認し、専用のリソースグループを用意してください。適用前に `validate` と `what-if` を実行します。既存アプリにこのテンプレートを適用しないでください。
 
 1. `Microsoft.AppConfiguration` の登録状態、Japan East の利用可否、既存 ACA 環境の空き容量を確認します。
-2. `infra/feature-demo.bicep` に既存の `registryName`、`storageName`、`voiceName`、
+2. `python/infra/feature-demo.bicep` に既存の `registryName`、`storageName`、`voiceName`、
    操作担当者の `operatorPrincipalId` を渡して配置します。既存リソースは参照のみです。
    Object ID は対象サブスクリプションのディレクトリのものを使います。
    複数テナントにログインしている場合、CLI の既定ディレクトリのユーザー ID を流用しないでください。
 3. アクセストークンをランダムに生成し、ソース管理外の `chmod 600` のファイルに保存します。
-   下記の管理設定を作り、`demo_control.py init` で 3 フラグを作成します。
+   下記の管理設定を作り、`python/demo_control.py init` で 3 フラグを作成します。
    `init` はストアの専用タグを確認しますが、BFF が存在することは要求しません。
 4. 2 イメージを ACR でビルドします。共通のベースレイヤーをキャッシュできる順番で実行します。
 
 ```bash
 az acr build --subscription "$SUBSCRIPTION" --resource-group "$RESOURCE_GROUP" --registry "$REGISTRY" \
   --image voice-feature-demo:v1 --build-arg DEMO_RELEASE=v1 \
-  --build-arg RELEASE_VERSION=feature-demo-v1 .
+  --build-arg RELEASE_VERSION=feature-demo-v1 --file Dockerfile python
 
 az acr build --subscription "$SUBSCRIPTION" --resource-group "$RESOURCE_GROUP" --registry "$REGISTRY" \
   --image voice-feature-demo:v2 --build-arg DEMO_RELEASE=v2 \
-  --build-arg RELEASE_VERSION=feature-demo-v2 .
+  --build-arg RELEASE_VERSION=feature-demo-v2 --file Dockerfile python
 ```
 
-5. `infra/feature-demo-apps.bicep` に基盤の出力、既存 ACA 環境の ID / ドメイン、
+5. `python/infra/feature-demo-apps.bicep` に基盤の出力、既存 ACA 環境の ID / ドメイン、
    `frontImage=<registry>/voice-feature-demo:v1` と `relayImage=<registry>/voice-feature-demo:v2`、
    `testToken` を保護されたパラメータファイルで渡します。初期状態は front の v1 が 100% です。
 6. 同じ front に v2 を作成し、candidate ラベルを付けます。通常トラフィックは v1 に固定したままにします。
@@ -162,8 +162,8 @@ az containerapp revision label add --subscription "$SUBSCRIPTION" \
 ファイルのアクセス権を `chmod 600 <settings-file>` に制限してください。管理 CLI は変更の前に `demo_kind` とリビジョンの所属、Azure リソースの `purpose=appconfig-feature-demo` タグを確認します。`verify` 以外のコマンドでは Azure の設定が変わるので、実行前に対象を確認してください。
 
 ```bash
-python3 demo_control.py --settings "$SETTINGS" init
-python3 demo_control.py --settings "$SETTINGS" verify
+python3 python/demo_control.py --settings "$SETTINGS" init
+python3 python/demo_control.py --settings "$SETTINGS" verify
 ```
 
 ストアのローカルキー認証は無効です。担当者に付与する App Configuration Data Owner と、BFF に付与する App Configuration Data Reader の権限が使えるようになるまで、時間がかかる場合があります。
@@ -176,16 +176,16 @@ python3 demo_control.py --settings "$SETTINGS" verify
 #### 1. v2 にトラフィックを移す
 
 ```bash
-python3 demo_control.py --settings "$SETTINGS" audience off
-python3 demo_control.py --settings "$SETTINGS" traffic 0
+python3 python/demo_control.py --settings "$SETTINGS" audience off
+python3 python/demo_control.py --settings "$SETTINGS" traffic 0
 ```
 
 A 社で会話を開始します。架空の予約について相談し、会話接続を保持したまま配信割合を変えます。
 
 ```bash
-python3 demo_control.py --settings "$SETTINGS" traffic 10
-python3 demo_control.py --settings "$SETTINGS" traffic 50
-python3 demo_control.py --settings "$SETTINGS" traffic 100
+python3 python/demo_control.py --settings "$SETTINGS" traffic 10
+python3 python/demo_control.py --settings "$SETTINGS" traffic 50
+python3 python/demo_control.py --settings "$SETTINGS" traffic 100
 ```
 
 画面で HTTP 要求の処理先と会話の接続先を見比べてください。トラフィックを v2 に切り替えても、接続中の WebSocket は v1 に残ります。要約はまだ公開しません。配信割合は確率で決まるため、少ない要求では設定した割合と実際の件数が一致しないことがあります。
@@ -193,8 +193,8 @@ python3 demo_control.py --settings "$SETTINGS" traffic 100
 #### 2. A 社から要約を公開する
 
 ```bash
-python3 demo_control.py --settings "$SETTINGS" audience pilot
-python3 demo_control.py --settings "$SETTINGS" audience all
+python3 python/demo_control.py --settings "$SETTINGS" audience pilot
+python3 python/demo_control.py --settings "$SETTINGS" audience all
 ```
 
 `pilot` にすると A 社だけが、`all` にすると A 社と B 社が要約を使えます。C 社は公開フラグが ON でも契約がないため使えません。A 社に戻り、会話を終了してから要約を生成します。
@@ -202,13 +202,13 @@ python3 demo_control.py --settings "$SETTINGS" audience all
 #### 3. 要約だけを止める
 
 ```bash
-python3 demo_control.py --settings "$SETTINGS" fault summary on
+python3 python/demo_control.py --settings "$SETTINGS" fault summary on
 ```
 
 「要約の障害注入」が ON になったら、要約が失敗し、疎通確認は成功することを確かめます。次に公開フラグを OFF にします。
 
 ```bash
-python3 demo_control.py --settings "$SETTINGS" audience off
+python3 python/demo_control.py --settings "$SETTINGS" audience off
 ```
 
 障害注入時の要約は HTTP 503、機能 OFF 反映後は HTTP 409 です。
@@ -217,14 +217,14 @@ python3 demo_control.py --settings "$SETTINGS" audience off
 #### 4. v1 に戻す
 
 ```bash
-python3 demo_control.py --settings "$SETTINGS" fault summary off
-python3 demo_control.py --settings "$SETTINGS" fault app on
+python3 python/demo_control.py --settings "$SETTINGS" fault summary off
+python3 python/demo_control.py --settings "$SETTINGS" fault app on
 ```
 
 「v2全体の障害注入」が ON になったら、疎通確認が HTTP 503 になることを確かめ、v1 に戻します。
 
 ```bash
-python3 demo_control.py --settings "$SETTINGS" traffic 0
+python3 python/demo_control.py --settings "$SETTINGS" traffic 0
 ```
 
 v2 への新しい会話と疎通確認は HTTP 503 になります。v1 に戻したら、新しい会話と疎通確認が成功することを確かめてください。状態表示用の API と readiness には障害を注入しません。この操作で実際にプロセスが停止するわけではありません。
@@ -232,10 +232,10 @@ v2 への新しい会話と疎通確認は HTTP 503 になります。v1 に戻�
 #### デモ環境を元に戻す
 
 ```bash
-python3 demo_control.py --settings "$SETTINGS" fault app off
-python3 demo_control.py --settings "$SETTINGS" fault summary off
-python3 demo_control.py --settings "$SETTINGS" audience pilot
-python3 demo_control.py --settings "$SETTINGS" traffic 100
+python3 python/demo_control.py --settings "$SETTINGS" fault app off
+python3 python/demo_control.py --settings "$SETTINGS" fault summary off
+python3 python/demo_control.py --settings "$SETTINGS" audience pilot
+python3 python/demo_control.py --settings "$SETTINGS" traffic 100
 ```
 
 ### 自動シナリオ
@@ -245,10 +245,10 @@ python3 demo_control.py --settings "$SETTINGS" traffic 100
 終了コードと結果を確認してください。復元自体の失敗を無視しないでください。
 
 ```bash
-python3 -m unittest discover -s tests -v
-node --test tests/test_demo_audio.js
+python3 -m unittest discover -s python/tests/unit -t python -v
+node --test python/tests/browser/test_demo_audio.js
 
-python3 demo_control.py --settings "$SETTINGS" scenario \
+python3 python/demo_control.py --settings "$SETTINGS" scenario \
   --confirm-demo-mutations --output /path/outside/repository/scenario-result.json
 ```
 
